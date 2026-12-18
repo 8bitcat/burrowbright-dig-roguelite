@@ -124,7 +124,7 @@ export const KOK = {
 };
 
 // ---------- köpen (App Store) ----------
-// id i App Store Connect: io.eightbitcat.burrowbright.<nyckel>. Alla är engångsköp och går att återställa.
+// id i App Store Connect: io.eightbitcat.burrowbright.<nyckel>. forbruk = förbrukningsköp, resten är engångsköp som går att återställa.
 // sek = sekundär prisvisning när App Store inte svarat (webben, proven); riktiga priser kommer från StoreKit.
 export const KOP = {
   allt: { namn: ['Whole Burrow Bundle', 'Hela grytet'], text: ['Everything below in one bundle: Glowy, 1,500 glimmer, an extra upgrade choice, the double shed and the Crystal Drill.', 'Allt nedan i ett paket: Glödis, 1 500 glimmer, ett extra uppgraderingsval, dubbel svampbod och Kristallborren.'], sek: '129 kr', usd: '$12.99' },

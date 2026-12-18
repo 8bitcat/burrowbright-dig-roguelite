@@ -1,6 +1,6 @@
-// Combhollow Hive köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
-// santa-surfer/app/tools/asc-iap.mjs. Priser i USD med USA som basland (Apple räknar om övriga länder), närmaste nivå
-// till kronpriserna i KONCEPT.md (12/25/59/119/249 kr, BESLUT.md). Alla länder utom Kina. Spelets sida: js/state.js (PRODUCTS) + js/shop.js.
+// Burrowbrights köp i App Store Connect via App Store Connect API – kopierad från combhollow-hive 2026-12-18.
+// Priser i USD med USA som basland (Apple räknar om övriga länder), samma som js/data.js KOP (BESLUT.md 18 dec).
+// Alla länder utom Kina. Spelets sida: js/data.js (KOP) + js/shop.js. Namn och text: tools/i18n/butik-*.json.
 // Nyckelfilen läses bara här för att signera anropen – den skrivs aldrig ut. Verktyget skickar aldrig in något
 // (köpen följer med 1.0 i samma reviewSubmission: node app/tools/asc-app.mjs skicka).
 //   node app/tools/asc-iap.mjs lista            vad som finns: produkter, språk, pris, länder, bild
@@ -14,10 +14,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR, '..', 'store');
-const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6847474246';   // Combhollow Hive
+const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6849147299';   // Burrowbright: Dig Roguelite
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, 1242×2208 (node tools/storebilder.mjs iap)
-const REVIEW = 'Open the shop with the Shop tab (third of the four tabs at the bottom of the hive screen). A drop of nectar (consumable): fills the honey stores right away; it is also offered in autumn when the honey is close to the winter goal. Starter swarm: +5 worker bees for good, a free wax workshop and 300 honey; offered once after the first won winter for 72 hours. Great honey store: doubles every store and what the bees collect while the app is closed. Key to the Heather Heath: opens the fourth meadow zone (Meadow tab, zone tab Heath) and the heather honey vault cell in the Build list right away instead of in year 4. The whole tree: all meadow zones, double nectar on every flight, a golden comb and 20 extra bees. Flower rain (consumable, 1.1): double nectar from every meadow for 2 hours, also while the app is closed; the meadow bar on the hive screen shows the time left. Rose wax, Dark heather wax and Moon wax (one-time, 1.1): colours for the honeycomb, bought and chosen in Settings (gear, top right) > Hive decor > Wax colour. All but the nectar and the flower rain are one-time purchases. No ads, no loot boxes. Restore purchases is in the shop and in the settings.';
+const REVIEW = "Open the shop with the Shop tab (second of the four tabs at the bottom of the village screen). Whole Burrow Bundle (one-time): everything in the three bundles below in one purchase. Digger's Crate (one-time, starter pack): the beetle friend Glowy, 1,500 glimmer and one extra upgrade pick in every dive; it is also offered once, from the third session, for 72 hours. Double Mushroom Shed (one-time): the mushroom shed grows glimmer twice as fast and holds twice as much. Crystal Drill (one-time): a new drill with five upgrade steps in the Smithy (Smithy building > Crystal Drill); every hit splits into shards. Treasure Chest (consumable): 40,000 glimmer. Glimmer Pouch (consumable): 2,000 glimmer. Glimmer is spent in Grandma's Kitchen and the Smithy. Everything in the game can also be earned by playing. No ads, no loot boxes, no random rewards for money. Restore purchases is at the bottom of the shop and in Settings (gear, top right).";
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -48,32 +48,19 @@ async function call1(method, p, body) {
 async function alla(p) { const out = []; let next = p; while (next) { const j = await call('GET', next); out.push(...(j.data || [])); next = j.links?.next || null; } return out; }
 const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; throw e; });
 
-// ---------- köpen (1.0, 2026-12-15; innehållet som i js/data.js PRODUCTS). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
-const PFX = 'io.eightbitcat.combhollowhive.';
+// ---------- köpen (1.0, 2026-12-18; innehållet som i js/data.js KOP). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
+const PFX = 'io.eightbitcat.burrowbright.';
 const PRODUKTER = [
-  { sku: PFX + 'nectar', typ: 'CONSUMABLE', usd: 0.99, loc: {
-    'en-US': ['A drop of nectar', 'Fills your honey stores right now'], sv: ['En droppe nektar', 'Fyller honungsförrådet direkt'] } },
-  { sku: PFX + 'starter', typ: 'NON_CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Starter swarm', '5 extra bees, a wax workshop, 300 honey'], sv: ['Startsvärm', '5 extra bin, vaxverkstad och 300 honung'] } },
-  { sku: PFX + 'bigstore', typ: 'NON_CONSUMABLE', usd: 4.99, loc: {
-    'en-US': ['Great honey store', 'Double stores and double away-collecting'], sv: ['Stort honungsförråd', 'Dubbla förråd och dubbel insamling borta'] } },
-  { sku: PFX + 'heath', typ: 'NON_CONSUMABLE', usd: 9.99, loc: {
-    'en-US': ['Key to the Heather Heath', 'Opens the heath and its honey vault now'], sv: ['Ljunghedens nyckel', 'Öppnar Ljungheden och dess valv direkt'] } },
-  { sku: PFX + 'tree', typ: 'NON_CONSUMABLE', usd: 19.99, loc: {
-    'en-US': ['The whole tree', 'All meadows, double nectar, 20 bees'], sv: ['Hela trädet', 'Alla ängar, dubbel nektar, 20 bin'] } },
-  // 1.1 (rapporten 18 dec): p5 Blomsterregn och p6 vaxets färger
-  { sku: PFX + 'bloom', typ: 'CONSUMABLE', usd: 0.99, loc: {
-    'en-US': ['Flower rain', 'Double nectar for 2 hours, even away'], sv: ['Blomsterregn', 'Dubbel nektar i 2 timmar, även borta'] } },
-  { sku: PFX + 'rosewax', typ: 'NON_CONSUMABLE', usd: 0.99, loc: {
-    'en-US': ['Rose wax', 'A soft pink honeycomb for your hive'], sv: ['Rosenvax', 'En mjukt rosa vaxkaka till kupan'] } },
-  { sku: PFX + 'heatherwax', typ: 'NON_CONSUMABLE', usd: 0.99, loc: {
-    'en-US': ['Dark heather wax', 'A deep purple honeycomb for your hive'], sv: ['Mörk ljung', 'En djupt lila vaxkaka till kupan'] } },
-  { sku: PFX + 'moonwax', typ: 'NON_CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Moon wax', 'A shimmering silver honeycomb'], sv: ['Månvax', 'En skimrande silverkaka till kupan'] } },
+  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 12.99, loc: { 'en-US': ["Whole Burrow Bundle", "Every bundle: Glowy, shed, drill"], sv: ["Hela grytet", "Alla paket: Glödis, bod och borr"] } },
+  { sku: PFX + 'gravarlada', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ["Digger's Crate", "Glowy, 1,500 glimmer, extra pick"], sv: ["Grävarlådan", "Glödis, 1 500 glimmer, extra val"] } },
+  { sku: PFX + 'dubbelbod', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ["Double Mushroom Shed", "The shed grows twice as fast"], sv: ["Dubbel svampbod", "Boden odlar dubbelt så fort"] } },
+  { sku: PFX + 'kristallborr', typ: 'NON_CONSUMABLE', usd: 7.99, loc: { 'en-US': ["Crystal Drill", "A new drill with five upgrades"], sv: ["Kristallborren", "En ny borr med fem steg"] } },
+  { sku: PFX + 'skattkista', typ: 'CONSUMABLE', usd: 19.99, loc: { 'en-US': ["Treasure Chest", "40,000 glimmer"], sv: ["Skattkistan", "40 000 glimmer"] } },
+  { sku: PFX + 'glimmerpung', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ["Glimmer Pouch", "2,000 glimmer"], sv: ["Glimmerpung", "2 000 glimmer"] } },
 ];
 // 1.2: köpens namn och text på de övriga 13 språken ur tools/i18n/butik-<id>.json
 {
-  const LOKAL = { de: 'de-DE', fr: 'fr-FR', es: 'es-ES', it: 'it', pt: 'pt-BR', nl: 'nl-NL', nb: 'no', da: 'da', fi: 'fi', pl: 'pl', tr: 'tr', id: 'id', cs: 'cs' };
+  const LOKAL = { de: 'de-DE', fr: 'fr-FR', es: 'es-ES', it: 'it', pt: 'pt-BR', nl: 'nl-NL', nb: 'no', da: 'da', fi: 'fi', pl: 'pl', tr: 'tr', id: 'id', ms: 'ms' };
   for (const [id, loc] of Object.entries(LOKAL)) {
     const f = new URL(`../../tools/i18n/butik-${id}.json`, import.meta.url);
     if (!fs.existsSync(f)) continue;

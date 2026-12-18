@@ -462,20 +462,20 @@ function smedja() {
   y += 16;
   for (const b of Object.keys(BORRAR)) {
     const def = BORRAR[b], har = harBorr(b), st = S.borrsteg[b], kost = BORRSTEG[st]?.kost, vald = S.val.borr === b;
-    rad(r.ix - 2, y, r.iw + 4, 44, vald);
+    rad(r.ix - 2, y, r.iw + 4, 48, vald);
     g.drawImage(RT.ikon(har ? 'borr' : 'las'), r.ix + 1, y + 3);
     skriv(T(def.namn), r.ix + 18, y + 4, { color: ink });
     if (har) {
       pips(r.ix + 18, y + 15, st);
       skriv(st < 5 ? T(BORRSTEG[st].namn) : T(['All steps done', 'Alla steg klara']), r.ix + 52, y + 15, { color: ink2 });
-      if (kost != null) knapp('borr_' + b, r.ix + r.iw - 64, y + 22, 64, 18, tal(kost), () => { if (kopBorr(b)) H.kopt?.(); else H.saknas?.(); }, { farg: S.glimmer >= kost ? 'gron' : 'gra', ikon: RT.ikon('glimmer'), ljud: null });
-      if (!vald) knapp('valj_' + b, r.ix + r.iw - 132, y + 22, 64, 18, T(['Use', 'Använd']), () => { S.val.borr = b; spara(); }, { farg: 'tra' });
-      else skriv(T(['In use', 'Används']), r.ix + r.iw - 100, y + 27, { align: 'c', color: PAL.gras3 });
+      if (kost != null) knapp('borr_' + b, r.ix + r.iw - 64, y + 26, 64, 18, tal(kost), () => { if (kopBorr(b)) H.kopt?.(); else H.saknas?.(); }, { farg: S.glimmer >= kost ? 'gron' : 'gra', ikon: RT.ikon('glimmer'), ljud: null });
+      if (!vald) knapp('valj_' + b, r.ix + r.iw - 132, y + 26, 64, 18, T(['Use', 'Använd']), () => { S.val.borr = b; spara(); }, { farg: 'tra' });
+      else skriv(T(['In use', 'Används']), r.ix + r.iw - 100, y + 31, { align: 'c', color: PAL.gras3 });
     } else if (b === 'kristall') {
-      skriv(T(def.text), r.ix + 18, y + 15, { color: ink2 });
-      knapp('borr_kop', r.ix + r.iw - 64, y + 22, 64, 18, H.pris?.('kristallborr') || KOP.kristallborr.usd, () => ovanpa('erbjudande', { k: 'kristallborr' }), { farg: 'rod' });
+      stycke(T(def.text), r.ix + 18, y + 15, r.iw - 88, { color: ink2 });
+      knapp('borr_kop', r.ix + r.iw - 64, y + 26, 64, 18, H.pris?.('kristallborr') || KOP.kristallborr.usd, () => ovanpa('erbjudande', { k: 'kristallborr' }), { farg: 'rod' });
     } else skriv(T(['Smithy level {0} needed', 'Kräver smedja nivå {0}'], def.las === 'smedja2' ? 2 : 3), r.ix + 18, y + 16, { color: PAL.pap4 });
-    y += 48;
+    y += 52;
   }
 }
 function stall() {
