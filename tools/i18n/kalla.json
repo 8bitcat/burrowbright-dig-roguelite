@@ -660,6 +660,10 @@
   "sv": "Inga köp att återställa."
  },
  {
+  "en": "Friend code erased. You got a new one.",
+  "sv": "Kompiskoden är raderad. Du har fått en ny."
+ },
+ {
   "en": "No connection right now.",
   "sv": "Inget nät just nu."
  },
@@ -868,6 +872,10 @@
   "sv": "Bygg för {0}"
  },
  {
+  "en": "No subscriptions. Bundles follow your Apple account; glimmer packs are used up. The whole cave can be beaten for free.",
+  "sv": "Inga prenumerationer. Paketen följer ditt Apple-konto, glimmerpaketen förbrukas. Hela grottan går att klara gratis."
+ },
+ {
   "en": "Best value",
   "sv": "Bäst värde"
  },
@@ -878,10 +886,6 @@
  {
   "en": "Restore purchases",
   "sv": "Återställ köp"
- },
- {
-  "en": "No subscriptions. Bundles follow your Apple account; glimmer packs are used up. The whole cave can be beaten for free.",
-  "sv": "Inga prenumerationer. Paketen följer ditt Apple-konto, glimmerpaketen förbrukas. Hela grottan går att klara gratis."
  },
  {
   "en": "Day {0}",
@@ -930,6 +934,14 @@
  {
   "en": "Layer {0} today",
   "sv": "Lager {0} i dag"
+ },
+ {
+  "en": "Tap again to erase",
+  "sv": "Tryck igen för att radera"
+ },
+ {
+  "en": "Reset my friend code",
+  "sv": "Nollställ min kompiskod"
  },
  {
   "en": "More games from 8bitcat",
