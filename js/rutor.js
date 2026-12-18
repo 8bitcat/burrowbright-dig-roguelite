@@ -311,8 +311,7 @@ const RUTA = {
     const r = ram(236, Math.min(V.H - V.top - V.bot - 24, 330), T(['Weekly top list', 'Veckans topplista']), { bandFarg: PAL.gul2 });
     const tp = H.topp?.();
     let y = r.iy;
-    stycke(T(['Best daily dive this week. Same cave for everyone.', 'Veckans bästa dagliga dykning. Samma grotta för alla.']), r.ix + 4, y, r.iw - 26, { color: ink2, align: 'c' });
-    y += 24;
+    y += stycke(T(['Best daily dive this week. Same cave for everyone.', 'Veckans bästa dagliga dykning. Samma grotta för alla.']), r.ix + 4, y, r.iw - 26, { color: ink2, align: 'c' }) + 4;
     if (!tp) { skriv(T(['Loading…', 'Hämtar …']), V.W / 2, y + 10, { align: 'c', color: PAL.pap4 }); }
     else {
       for (const e of (tp.topp || []).slice(0, 10)) {

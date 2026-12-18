@@ -459,30 +459,32 @@ const STUGA = {
 };
 STUGA.tomt.tomt = true;
 
-// ================= appikonen (1024 efter heltalsförstoring) och startbilden =================
-// 64×64 bildpunkter: Pim med lampan tänd i en mörk gång, kristaller och svampar runt omkring
+// ================= appikonen (32×32 bildpunkter, ×32 = 1024) och startbilden =================
+// Pim med pannlampan tänd i en mörk gång, en kristall och en svamp i skenet. Samma bildpunktsstorlek på allt.
 export function ikonBild() {
-  return gor('appikon', 64, 64, (P) => {
-    P.rect(0, 0, 64, 64, R.natt[3]);
-    // ljuskäglan (platta band)
-    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
-      const d = Math.hypot(x - 34, y - 34);
-      if (d < 30) P.px(x, y, d < 14 ? R.jord[2] : d < 22 ? R.jord[3] : R.jord[4]);
-      else if (d < 33 && A().bayer(x, y) < (33 - d) / 3) P.px(x, y, R.jord[4]);
+  return gor('appikon', 32, 32, (P) => {
+    P.rect(0, 0, 32, 32, R.natt[3]);
+    // lampskenet: platta ringar runt lampan (ingen gradient)
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+      const d = Math.hypot(x - 17, y - 15);
+      if (d < 15) P.px(x, y, d < 9 ? R.glod[0] : d < 12.5 ? R.jord[1] : R.jord[3]);
+      else if (d < 16.5 && A().bayer(x, y) < (16.5 - d) / 1.5) P.px(x, y, R.jord[5]);
     }
-    for (const [x, y, h] of [[6, 52, 12], [10, 55, 8], [54, 50, 10], [58, 54, 7]]) { for (let i = 0; i < h; i++) { P.px(x, y - i, R.kri[2]); P.px(x + 1, y - i, R.kri[4]); } P.px(x, y - h, R.kri[0]); }
-    for (const [x, y] of [[8, 14], [56, 12]]) { P.rect(x, y, 1, 5, R.vit[2]); klot(P, x, y, 3, 2, R.svamp); }
-    const pimBild = pim(1, { slag: false });
-    // ritas förstorad ×2 i bufferten
-    const t = document.createElement('canvas'); t.width = pimBild.width; t.height = pimBild.height;
-    const tg = t.getContext('2d'); tg.drawImage(pimBild, 0, 0);
-    const d = tg.getImageData(0, 0, t.width, t.height).data;
-    for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) {
-      const i = (y * t.width + x) * 4; if (d[i + 3] < 128) continue;
-      const c = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
-      P.rect(12 + x * 2, 18 + y * 2, 2, 2, c);
+    // golvet under Pim
+    P.rect(3, 25, 26, 1, R.jord[2]); P.rect(5, 26, 22, 1, R.jord[3]);
+    // kristallen till höger
+    for (const [x, h] of [[25, 8], [27, 5]]) { for (let i = 0; i < h; i++) { P.px(x, 25 - i, R.kri[2]); P.px(x + 1, 25 - i, R.kri[4]); } P.px(x, 25 - h, R.kri[0]); }
+    // svampen till vänster
+    P.rect(4, 21, 1, 4, R.vit[2]); klot(P, 4, 20, 2, 1, R.svamp); P.px(3, 19, R.svamp[0]);
+    // markskugga och Pim
+    P.ellips(15, 25, 8, 1, R.jord[3]);
+    const b = pim(1); const t = b.getContext('2d').getImageData(0, 0, b.width, b.height).data;
+    for (let y = 0; y < b.height; y++) for (let x = 0; x < b.width; x++) {
+      const i = (y * b.width + x) * 4; if (t[i + 3] < 128) continue;
+      P.px(6 + x, 8 + y, (t[i] << 16) | (t[i + 1] << 8) | t[i + 2]);
     }
-    for (const [x, y] of [[48, 20], [52, 30], [16, 50], [44, 52]]) { P.px(x, y, R.gul[0]); P.px(x - 1, y, R.gul[2]); P.px(x + 1, y, R.gul[2]); P.px(x, y - 1, R.gul[2]); P.px(x, y + 1, R.gul[2]); }
+    // gnistor av glimmer i skenet
+    for (const [x, y] of [[27, 7], [22, 3], [9, 4]]) { P.px(x, y, R.gul[0]); P.px(x - 1, y, R.gul[2]); P.px(x + 1, y, R.gul[2]); P.px(x, y - 1, R.gul[2]); P.px(x, y + 1, R.gul[2]); }
   }, false);
 }
 export const RAMP = R;
