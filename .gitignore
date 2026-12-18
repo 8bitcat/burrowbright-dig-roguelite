@@ -4,3 +4,6 @@ dist/
 build/
 *.ipa
 .secrets/
+*.log
+*.ipa
+node_modules/
