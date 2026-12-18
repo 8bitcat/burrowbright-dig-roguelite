@@ -299,4 +299,7 @@ export default {
   "tr": "Türkçe",
   "id": "Bahasa Indonesia",
   "ms": "Bahasa Melayu",
+  "Reset my friend code": "Arkadaş kodumu sıfırla",
+  "Tap again to erase": "Silmek için tekrar dokun",
+  "Friend code erased. You got a new one.": "Arkadaş kodu silindi. Yeni bir kodun var.",
 };

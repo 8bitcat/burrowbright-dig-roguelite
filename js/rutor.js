@@ -279,7 +279,7 @@ const RUTA = {
     let y = r.iy + 62;
     const lista = H.vanLista?.() || [];
     if (!lista.length) y += stycke(T(['No friends yet. Share your code, and you will see how deep your friends dig in the daily dive.', 'Inga kompisar än. Dela din kod, så ser du hur djupt kompisarna gräver i dagens dykning.']), r.ix, y, r.iw, { color: ink2, align: 'c' });
-    for (const v of lista.slice(0, 9)) {
+    for (const v of lista.slice(0, 8)) {
       rad(r.ix - 2, y, r.iw + 4, 20);
       if (v.inne) { rect(r.ix + 2, y + 7, 5, 5, PAL.gras2); px(r.ix + 3, y + 8, PAL.gras0); }
       skriv(v.namn, r.ix + 10, y + 6, { color: ink });
@@ -287,6 +287,9 @@ const RUTA = {
       skriv(s, r.ix + r.iw - 2, y + 6, { align: 'r', color: v.idag ? PAL.gras3 : PAL.pap4 });
       y += 22;
     }
+    // radera allt om mig på kompisservern (integritetspolicyn pekar hit); två tryck så att ingen raderar av misstag
+    const bek = R.data.bek;
+    knapp('nollstall', r.ix + 30, r.y + r.h - 54, r.iw - 60, 16, bek ? T(['Tap again to erase', 'Tryck igen för att radera']) : T(['Reset my friend code', 'Nollställ min kompiskod']), () => { if (!bek) { R.data.bek = true; return; } R.data.bek = false; H.nollstall?.(); }, { farg: bek ? 'rod' : 'gra' });
     knapp('fler_v', r.ix, r.y + r.h - 32, r.iw, 22, T(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => ovanpa('fler'), { farg: 'bla', ikon: RT.ikon('fler') });
   },
   kod(d) {

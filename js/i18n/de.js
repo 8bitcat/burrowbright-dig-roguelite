@@ -299,4 +299,7 @@ export default {
   "tr": "tr",
   "id": "id",
   "ms": "ms",
+  "Reset my friend code": "Meinen Freundescode zurücksetzen",
+  "Tap again to erase": "Nochmal tippen zum Löschen",
+  "Friend code erased. You got a new one.": "Freundescode gelöscht. Du hast einen neuen.",
 };

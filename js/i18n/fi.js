@@ -299,4 +299,7 @@ export default {
   "tr": "Türkçe",
   "id": "Bahasa Indonesia",
   "ms": "Bahasa Melayu",
+  "Reset my friend code": "Nollaa kaverikoodini",
+  "Tap again to erase": "Napauta uudelleen poistaaksesi",
+  "Friend code erased. You got a new one.": "Kaverikoodi poistettu. Sait uuden.",
 };

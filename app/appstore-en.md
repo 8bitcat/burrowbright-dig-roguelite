@@ -46,7 +46,7 @@ Free to play, with no ads, no energy timers and no tracking. The whole cave can 
 
 **Keywords** (max 100, commas without spaces – words already in the name and subtitle are indexed anyway)
 ```
-survivors,bullet heaven,mole,cave,digging,pixel,dungeon,action,arcade,hero,deep,crawler,miner,offline
+survivors,bullet heaven,mole,cave,digging,pixel,dungeon,action,arcade,hero,crawler,miner,offline
 ```
 
 **What's New**

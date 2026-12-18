@@ -45,7 +45,7 @@ Gratis att spela, utan reklam, utan energitimer och utan spårning. Hela grottan
 
 **Keywords** (högst 100, komma utan mellanslag)
 ```
-survivors,roguelike,mullvad,grotta,gräva,pixel,äventyr,action,arkad,hjälte,djup,dungeon,gruva,offline
+survivors,roguelike,mullvad,grotta,gräva,pixel,äventyr,action,arkad,hjälte,dungeon,gruva,offline
 ```
 
 **What's New**

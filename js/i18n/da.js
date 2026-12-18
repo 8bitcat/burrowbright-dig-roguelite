@@ -299,4 +299,7 @@ export default {
   "tr": "Türkçe",
   "id": "Bahasa Indonesia",
   "ms": "Bahasa Melayu",
+  "Reset my friend code": "Nulstil min vennekode",
+  "Tap again to erase": "Tryk igen for at slette",
+  "Friend code erased. You got a new one.": "Vennekoden er slettet. Du har fået en ny.",
 };

@@ -299,4 +299,7 @@ export default {
   "tr": "tr",
   "id": "id",
   "ms": "ms",
+  "Reset my friend code": "Mijn vriendcode resetten",
+  "Tap again to erase": "Tik nog eens om te wissen",
+  "Friend code erased. You got a new one.": "Vriendcode gewist. Je hebt een nieuwe.",
 };

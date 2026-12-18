@@ -299,4 +299,7 @@ export default {
   "tr": "Türkçe",
   "id": "Bahasa Indonesia",
   "ms": "Bahasa Melayu",
+  "Reset my friend code": "Réinitialiser mon code ami",
+  "Tap again to erase": "Touche encore pour effacer",
+  "Friend code erased. You got a new one.": "Code ami effacé. Tu en as un nouveau.",
 };
