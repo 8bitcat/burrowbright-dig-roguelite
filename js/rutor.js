@@ -337,12 +337,13 @@ const RUTA = {
     const ord = dagensOrdning(dagNr());
     ord.forEach((m, i) => {
       const x = r.ix + i * Math.floor(r.iw / 4), farg = { rot: PAL.jord2, kri: PAL.kri2, svp: PAL.svamp2, glo: PAL.glod2 }[m];
-      rect(x + 2, y, Math.floor(r.iw / 4) - 4, 26, PAL.kontur); rect(x + 3, y + 1, Math.floor(r.iw / 4) - 6, 24, farg);
-      skriv(`${i * 3 + 1}–${i * 3 + 3}`, x + Math.floor(r.iw / 8), y + 4, { align: 'c', color: PAL.vit });
-      skriv(T(MILJO[m].namn).split(' ').pop().slice(0, 7), x + Math.floor(r.iw / 8), y + 14, { align: 'c', color: PAL.vit1 });
+      rect(x + 2, y, Math.floor(r.iw / 4) - 4, 31, PAL.kontur); rect(x + 3, y + 1, Math.floor(r.iw / 4) - 6, 29, farg);
+      skriv(`${i * 3 + 1}–${i * 3 + 3}`, x + Math.floor(r.iw / 8), y + 3, { align: 'c', color: PAL.vit });
+      const ik = RT.dekor({ rot: 'rot', kri: 'kristall', svp: 'svamp', glo: 'vent' }[m]);
+      g.drawImage(ik, Math.round(x + Math.floor(r.iw / 8) - ik.width / 2), y + 29 - ik.height);
     });
-    y += 32;
-    skriv(T(['One try per day. Top list resets on Monday.', 'Ett försök per dag. Topplistan börjar om på måndag.']), V.W / 2, y, { align: 'c', color: PAL.pap4 });
+    y += 36;
+    stycke(T(['One try per day. Top list resets on Monday.', 'Ett försök per dag. Topplistan börjar om på måndag.']), r.ix, y, r.iw, { align: 'c', color: PAL.pap4 });
     knapp('dagens_start', r.ix, r.y + r.h - 36, r.iw, 26, gjord ? T(['Done today: layer {0}', 'Klar i dag: lager {0}'], S.dagens.lager) : T(['Start', 'Starta']), () => { if (gjord) return; stang(); H.dyk?.({ lager: 1, dagens: true }); }, { farg: gjord ? 'gra' : 'bla', av: gjord, ljud: gjord ? null : 'grav' });
   },
 
