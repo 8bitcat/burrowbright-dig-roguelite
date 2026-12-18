@@ -18,3 +18,4 @@
 - 2026-12-18 Repot 8bitcat/burrowbright-dig-roguelite är publikt (som våra andra spel) för GitHub Pages: privacy.html, support.html och version.json. Skärmbilderna till App Store ligger inte i repot.
 - 2026-12-18 Likhetskoll: högst 10 % mot våra andra spel (pixel-heroes-forslag) utan hjälpfilerna, gränsen är 30 %.
 - 2026-12-18 Guiden kortades från 11 till 6 steg (grundregel 1c: 3–6 steg): GRÄV!, GRÄV! i förberedelsen, dra (glimmertexten ihop), välj kort, Mormors kök och svampboden (skördatexten ihop). Vaktens, hemvägens, köpets och skördens egna steg togs bort; knapparna har tydliga namn. Bygge 2 görs för att få med det.
+- 2026-12-18 Smedjans Bygg ut-knapp täckte en del av stängkrysset. Rättat i koden (raden flyttad 12 bildpunkter ner) och går ut som självuppdatering 1.0.1 när 1.0 är godkänd, så att inskicket inte väntar på ett nytt bygge och nya skärmbilder.

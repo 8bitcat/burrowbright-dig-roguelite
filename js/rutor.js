@@ -459,7 +459,7 @@ function bod(t) {
 function smedja() {
   const r = ram(240, Math.min(V.H - V.top - V.bot - 20, 330), T(STUGOR.smedja.namn));
   const n = S.stugor.smedja, c = kostStuga('smedja');
-  let y = r.iy;
+  let y = r.iy + 12;   // under stängkrysset, så att Bygg ut-knappen inte täcker det
   skriv(T(['Smithy level {0}/3', 'Smedjan nivå {0}/3'], n), r.ix, y, { color: ink2 });
   if (c != null) knapp('smedja_upp', r.ix + r.iw - 96, y - 4, 96, 18, T(['Build out {0}', 'Bygg ut {0}'], tal(c)), () => { if (byggStuga('smedja')) H.byggt?.('smedja'); else H.saknas?.(); }, { farg: S.glimmer >= c ? 'gron' : 'gra', ljud: null });
   y += 16;
