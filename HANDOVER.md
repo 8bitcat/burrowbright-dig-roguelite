@@ -1,33 +1,76 @@
-# Burrowbright: Dig Roguelite – handover (2026-12-18, session «Burrowbright: Dig Roguelite»)
+# Burrowbright: Dig Roguelite – överlämning (2026-12-18 ca 16:45, session «Burrowbright: Dig Roguelite»)
 
-## Läget
-- **App Store Connect:** Apple ID 6849147299, bundle `io.eightbitcat.burrowbright`, SKU burrowbright, App ID-prefix 2767S8255F.
-  **1.0 bygge 2 är inskickad** (reviewSubmission a59e07a1-d9e9-4d49-abd2-493ff50ec55d, WAITING_FOR_REVIEW 18 dec 16:32, AFTER_APPROVAL)
-  med 6 köp. Bygge 1 och 2 är IN_BETA_TESTING i gruppen «Intern». Carl står som INVITED (inbjudan skickad igen).
-- **Väntar på 1.0.1 (självuppdatering efter godkännandet):** smedjans Bygg ut-knapp täckte stängkrysset (rättat i master,
-  db49906). Släpp med `node tools/slapp.mjs 1.0.1 "Smedjan"` när 1.0 är READY_FOR_SALE.
-- **Köp (6, READY_TO_SUBMIT, 15 språk, granskningsbild):** allt $12.99, gravarlada $1.99 (startpaket G2), dubbelbod $4.99,
-  kristallborr $7.99 (engångsköp), skattkista $19.99 och glimmerpung $0.99 (förbrukningsköp). Följer med 1.0 i samma
-  reviewSubmission (`node app/tools/asc-app.mjs skicka`).
-- **Ifyllt:** kategori Games → Action / Role Playing, åldersgräns 9+ (tecknat våld, milt), texter på 15 språk, granskning
-  (kontakt från Pixelcity), gratis i alla länder utom Kina, ASN V2 → https://burrowbright.8bitcat.io/asn, push på App ID:t,
-  App Privacy (User ID + Gameplay Content för funktion, Purchase History för analys, statistiken; inget kopplat, ingen spårning).
-- **Server:** Cloudflare Worker `burrowbright` + Durable Object Hub på burrowbright.8bitcat.io. `node server/test.mjs` = GODKÄNT.
-  Kom tillbaka-pushen går på DO-larmet (3/7/14 dagar), inte cron (kontot har inga lediga cron-triggers).
-- **GitHub:** 8bitcat/burrowbright-dig-roguelite (publikt), Pages: privacy.html, support.html, version.json (1.0.0, inget paket).
-  Pusha med `bash tools/push.sh` (8bitcat-token, byter inte aktivt gh-konto).
+## Läget nu
+- **App Review:** 1.0 **bygge 2** är inskickad. Det är reviewSubmission `a59e07a1-d9e9-4d49-abd2-493ff50ec55d`, WAITING_FOR_REVIEW sedan 18 dec 16:32.
+  Den går ut med AFTER_APPROVAL, och alla 6 köp ligger i samma inskick. Inget jobb körs: varken bakgrundsskal, vakter, byggkö eller grafikkort.
+- **TestFlight:** bygge 1 och 2 är VALID och IN_BETA_TESTING i den interna gruppen «Intern». Carl stod som **INVITED**, och inbjudan är skickad igen.
+  Han behöver öppna mejlet «… has invited you to test» och trycka View in TestFlight.
+- **App Store Connect:**
+  - Appen: Apple ID 6849147299, bundle `io.eightbitcat.burrowbright`, SKU burrowbright.
+  - Kategori Games → Action / Role Playing, åldersgräns 9+ (milt tecknat våld). Gratis i 174 länder, inte Kina.
+  - Texter och skärmbilder på 15 språk, för iPhone 6,9" och 6,5" samt iPad 13".
+  - App Privacy är publicerad. Serveraviseringarna (ASN V2) går till https://burrowbright.8bitcat.io/asn, och push är påslaget på App ID:t.
+- **Köp (6):**
+  - Engångsköp: allt $12.99, gravarlada $1.99 (startpaket), dubbelbod $4.99 och kristallborr $7.99.
+  - Förbrukningsköp: skattkista $19.99 och glimmerpung $0.99.
+- **Server:** Cloudflare Worker `burrowbright` på burrowbright.8bitcat.io. `node server/test.mjs` = GODKÄNT.
+- **GitHub:** 8bitcat/burrowbright-dig-roguelite (publikt). Pages visar privacy.html, support.html och version.json (1.0.0), alla svarar 200.
+  Pusha med `bash tools/push.sh`.
+
+## Klart
+Allt är klart:
+- spelet, med guiden i 6 steg
+- 15 språk
+- AI-musik och AI-ljud
+- köpen
+- servern med kompisar, topplista, push och kom tillbaka-push efter 3, 7 och 14 dagar
+- App Store-sidan och App Privacy
+- bygget hemma och TestFlight
+- inskicket
+
+Konceptets fas är satt till «inskickad». Tornet har fått klartnotiser, och App Store-läget har fått rapporter vid TestFlight och vid inskicket.
+
+## Väntar på
+- **Apple (granskningen):** tornet väcker mig när läget ändras.
+
+## Nästa steg när jag väcks
+1. **Godkänd och READY_FOR_SALE:** släpp självuppdateringen `node tools/slapp.mjs 1.0.1 "Smedjan"`.
+   Den innehåller commit db49906, där smedjans knapp «Bygg ut» täckte en del av stängkrysset. Felet är rättat i master men inte släppt till appen.
+   Säg sedan till App Store-läget och kör `klart.mjs --typ slappt`.
+2. **Avslag:**
+   1. Läs Apples svar.
+   2. Rätta felet och lägg till en rad i `D:\GamesProjects\APPLE-FEL.md`.
+   3. Behövs ett nytt bygge: byggkön (`jobb.mjs ny --ko bygg …`, sedan `kor bygg:<nr> -- wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/burrowbright-dig-roguelite/ios-linux/kor-bygg.sh 1.0`).
+   4. Koppla bygget med `node app/tools/asc-app.mjs bygge` och skicka om med `node app/tools/asc-app.mjs skicka`, som skickar om det avslagna inskicket.
+   5. Gäller avslaget 4.3: skicka inte om. Carl ska se en plan först.
+3. **Carls TestFlight:** kör `node app/tools/asc-testflight.mjs --bundle io.eightbitcat.burrowbright`. Säg «Carl har den» först när han står som ACCEPTED eller INSTALLED.
+
+## Öppna frågor
+- Inga frågor till Carl.
+- Balansen på lager 7 och djupare: boten i `tools/sim.mjs` dör runt 92 s där. Följ vakt_N och dag 2-andelen i statistiken efter släppet.
+- Grundregel 11–14 (bonus) görs efter 1.0.
+
+## Bevis
+- **Byggena:**
+  - `bygg-1.0.log` innehåller bara den senaste körningen, bygge 2: inskickskoll 0 fel, 1 varning om iPad-bilder (som finns), VALID kl. 15:05 UTC.
+  - Bygge 1 blev VALID kl. 14:54 UTC.
+- **Beslut:** `BESLUT.md`, en rad per val.
+- **Skärmbilder och röktest:**
+  - App Store-bilderna i `app/store/skarmbilder/<språk>/` (ignoreras av git) görs om med `node tools/storebilder.mjs alla`.
+  - Röktestet: `node tools/prov.mjs <språk>` → `shots/`.
+- **Likhetskoll:** `python D:/GamesProjects/mobilfabriken/ios-linux/likhetskoll.py burrowbright-dig-roguelite <andra spel>` gav högst 10 %.
+- **Inskicket:** `node app/tools/asc-app.mjs inskick` visar inskicket, och `node app/tools/asc-app.mjs koll` visar hela läget i ASC.
 
 ## Verktyg
-- `node tools/prov.mjs <språk>` – röktest och skärmbilder i shots/ (guide, dykning, vakt, alla rutor).
-- `node tools/sim.mjs [lager] [sek] [kok] [forsta]` – balansbot.
-- `node tools/i18n.mjs ut|koll` – källtexterna och kontrollen av 15 språk (js/i18n/<kod>.js, tools/i18n/butik-<kod>.json).
-- `node tools/storebilder.mjs [språk|alla|iap] [iphone69|iphone65|ipad]` – App Store-bilderna ur riktigt spel (ignoreras av git).
-- `node tools/ikon.mjs` – appikon och startbild (ritning.js `ikonBild`, 32×32 ×32). Spara som RGB (utan alfa).
-- `app/tools/asc-app.mjs` (koll/info/version/bilder/granskning/pris/bygge/skicka/asn/push), `asc-iap.mjs`, `asc-testflight.mjs`,
-  `apple-privacy.rb`. Bygge hemma: byggkön + `ios-linux/kor-bygg.sh <version>` (se _lock/BYGGKO.md).
-- `node tools/slapp.mjs <x.y.z> "nytt"` – självuppdatering (OTA) via Pages.
-- `python tools/fas.py <fas> "<text>"` – konceptets fas i studio/fabrik/koncept/k-202612132010-1.json.
-
-## Efter 1.0 (bonusreglerna 11–14 och idéer)
-- Grundregel 11–14 kommer efter 1.0 (se feedback_ios-appar-grundregler.md).
-- Lager 7+ är svåra för boten (dör runt 92 s med kök 4). Följ dag 2-andelen och djupast-händelserna (vakt_N) i statistiken.
+- **Röktest och balans:**
+  - `tools/prov.mjs`: röktest.
+  - `tools/sim.mjs`: balansboten.
+- **Texter och bilder:**
+  - `tools/i18n.mjs ut|koll`: språken.
+  - `tools/storebilder.mjs`: App Store-bilderna.
+  - `tools/ikon.mjs`: ikon och startbild (spara som RGB).
+- **Släpp och fas:**
+  - `tools/slapp.mjs`: självuppdatering.
+  - `tools/fas.py`: konceptets fas.
+  - `tools/server-deploy.sh`: servern.
+- **App Store Connect:** `app/tools/asc-app.mjs`, `asc-iap.mjs`, `asc-testflight.mjs` och `apple-privacy.rb`.
