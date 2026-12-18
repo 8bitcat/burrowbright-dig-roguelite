@@ -9,15 +9,10 @@ import { T } from './sprak.js';
 const STEG = [
   { id: 'grav', var: 'byn', zon: 'grav', text: ['Pim lives in a cosy burrow above a deep, dark cave. Tap DIG! to start your first dive.', 'Pim bor i ett mysigt gryt ovanför en djup, mörk grotta. Tryck på GRÄV! för att börja din första dykning.'] },
   { id: 'start', var: 'forbered', zon: 'dyk_start', text: ['Here you choose drill, lamp and beetle friend before each dive. Tap DIG!', 'Här väljer du borr, lampa och skalbaggsvän före varje dykning. Tryck på GRÄV!'] },
-  { id: 'dra', var: 'dyk', text: ['Drag anywhere on the screen to move Pim. The drill attacks critters by itself.', 'Dra var som helst på skärmen för att flytta Pim. Borren anfaller krypen av sig själv.'], fri: true },
-  { id: 'glimmer', var: 'dyk', text: ['Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.', 'Krypen tappar glimmer. Gå över det för att plocka upp det och fylla den blå stapeln längst ner.'], fri: true },
+  { id: 'dra', var: 'dyk', text: ['Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.', 'Dra var som helst på skärmen för att flytta Pim. Borren anfaller krypen av sig själv. Krypen tappar glimmer. Gå över det för att plocka upp det och fylla den blå stapeln längst ner.'], fri: true },
   { id: 'val', var: 'val', zon: 'kort', text: ['Level up! Tap one card. Each pick makes a weapon or skill stronger.', 'Ny nivå! Tryck på ett kort. Varje val gör ett vapen eller en egenskap starkare.'] },
-  { id: 'vakt', var: 'dyk', ok: true, fri: true, text: ['When the timer runs out, the layer\'s guardian comes. Beat it to dig deeper!', 'När tiden tar slut kommer lagrets vakt. Besegra den för att gräva djupare!'] },
-  { id: 'hem', var: 'djup', zon: 'hem', text: ['Head home now to keep all your glimmer. If the critters catch Pim, some of it is lost.', 'Vänd hem nu så får du behålla allt glimmer. Om krypen hinner ifatt Pim tappar du en del.'] },
   { id: 'kok', var: 'byn', zon: 'stuga_kok', text: ['Back home! Spend glimmer in Granny\'s Kitchen on upgrades that last for every dive.', 'Hemma igen! Använd glimret i Mormors kök till förbättringar som gäller i varje dykning.'] },
-  { id: 'kop', var: 'stuga', zon: 'kok_liv', text: ['Buy Hearty Soup: Pim gets more health on every dive.', 'Köp Mustig soppa: Pim får mer hälsa i varje dykning.'], om: () => (kostKok('liv') ?? 1e9) <= S.glimmer, annars: ['Hearty Soup costs 100 glimmer. Come back here when you have dug up enough.', 'Mustig soppa kostar 100 glimmer. Kom tillbaka hit när du har grävt fram tillräckligt.'] },
-  { id: 'bod', var: 'byn', zon: 'stuga_bod', text: ['The Mushroom Shed grows glimmer while you are away. Tap it.', 'Svampboden odlar glimmer medan du är borta. Tryck på den.'] },
-  { id: 'skorda', var: 'stuga', zon: 'skorda', text: ['Tap Harvest to collect the glimmer. Then dig again and go deeper!', 'Tryck på Skörda för att ta glimret. Gräv sedan igen och kom djupare!'], om: () => bodInne() > 0, annars: ['The shed is empty right now. Come back later and harvest. Now dig again and go deeper!', 'Boden är tom just nu. Kom tillbaka senare och skörda. Gräv nu igen och kom djupare!'] },
+  { id: 'bod', var: 'byn', zon: 'stuga_bod', text: ['The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!', 'Svampboden odlar glimmer medan du är borta. Tryck på den. Tryck på Skörda för att ta glimret. Gräv sedan igen och kom djupare!'] },
 ];
 
 let H = {};
@@ -46,9 +41,7 @@ export function guideHandelse(h) {
   if (!guideAktiv()) return;
   const s = nu().id;
   if (h === 'dra' && s === 'dra') nasta();
-  else if (h === 'val' && (s === 'dra' || s === 'glimmer')) { S.guide.steg = STEG.findIndex((x) => x.id === 'val'); spara(); }
-  else if (h === 'vakt' && STEG.findIndex((x) => x.id === s) < STEG.findIndex((x) => x.id === 'vakt')) { S.guide.steg = STEG.findIndex((x) => x.id === 'vakt'); spara(); }
-  else if (h === 'besegrad' && s === 'vakt') nasta();
+  else if (h === 'val' && s === 'dra') { S.guide.steg = STEG.findIndex((x) => x.id === 'val'); spara(); }
   // Pim föll eller vände hem utan vaktvalet: hoppa till byns steg
   else if (h === 'slut' && STEG.findIndex((x) => x.id === s) < STEG.findIndex((x) => x.id === 'kok')) { S.guide.steg = STEG.findIndex((x) => x.id === 'kok'); spara(); }
 }

@@ -544,48 +544,20 @@
   "sv": "Här väljer du borr, lampa och skalbaggsvän före varje dykning. Tryck på GRÄV!"
  },
  {
-  "en": "Drag anywhere on the screen to move Pim. The drill attacks critters by itself.",
-  "sv": "Dra var som helst på skärmen för att flytta Pim. Borren anfaller krypen av sig själv."
- },
- {
-  "en": "Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.",
-  "sv": "Krypen tappar glimmer. Gå över det för att plocka upp det och fylla den blå stapeln längst ner."
+  "en": "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.",
+  "sv": "Dra var som helst på skärmen för att flytta Pim. Borren anfaller krypen av sig själv. Krypen tappar glimmer. Gå över det för att plocka upp det och fylla den blå stapeln längst ner."
  },
  {
   "en": "Level up! Tap one card. Each pick makes a weapon or skill stronger.",
   "sv": "Ny nivå! Tryck på ett kort. Varje val gör ett vapen eller en egenskap starkare."
  },
  {
-  "en": "When the timer runs out, the layer's guardian comes. Beat it to dig deeper!",
-  "sv": "När tiden tar slut kommer lagrets vakt. Besegra den för att gräva djupare!"
- },
- {
-  "en": "Head home now to keep all your glimmer. If the critters catch Pim, some of it is lost.",
-  "sv": "Vänd hem nu så får du behålla allt glimmer. Om krypen hinner ifatt Pim tappar du en del."
- },
- {
   "en": "Back home! Spend glimmer in Granny's Kitchen on upgrades that last for every dive.",
   "sv": "Hemma igen! Använd glimret i Mormors kök till förbättringar som gäller i varje dykning."
  },
  {
-  "en": "Buy Hearty Soup: Pim gets more health on every dive.",
-  "sv": "Köp Mustig soppa: Pim får mer hälsa i varje dykning."
- },
- {
-  "en": "Hearty Soup costs 100 glimmer. Come back here when you have dug up enough.",
-  "sv": "Mustig soppa kostar 100 glimmer. Kom tillbaka hit när du har grävt fram tillräckligt."
- },
- {
-  "en": "The Mushroom Shed grows glimmer while you are away. Tap it.",
-  "sv": "Svampboden odlar glimmer medan du är borta. Tryck på den."
- },
- {
-  "en": "Tap Harvest to collect the glimmer. Then dig again and go deeper!",
-  "sv": "Tryck på Skörda för att ta glimret. Gräv sedan igen och kom djupare!"
- },
- {
-  "en": "The shed is empty right now. Come back later and harvest. Now dig again and go deeper!",
-  "sv": "Boden är tom just nu. Kom tillbaka senare och skörda. Gräv nu igen och kom djupare!"
+  "en": "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!",
+  "sv": "Svampboden odlar glimmer medan du är borta. Tryck på den. Tryck på Skörda för att ta glimret. Gräv sedan igen och kom djupare!"
  },
  {
   "en": "Skip guide",

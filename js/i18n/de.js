@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Meinen Freundescode zurücksetzen",
   "Tap again to erase": "Nochmal tippen zum Löschen",
   "Friend code erased. You got a new one.": "Freundescode gelöscht. Du hast einen neuen.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Zieh irgendwo auf dem Bildschirm, um Pim zu bewegen. Der Bohrer greift Krabbler von allein an. Krabbler lassen Glitzer fallen. Lauf darüber, um ihn einzusammeln und die blaue Leiste unten zu füllen.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "Der Pilzschuppen züchtet Glitzer, während du weg bist. Tippe ihn an. Tippe auf Ernten, um den Glitzer einzusammeln. Dann grab weiter und komm tiefer!",
 };

@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Mijn vriendcode resetten",
   "Tap again to erase": "Tik nog eens om te wissen",
   "Friend code erased. You got a new one.": "Vriendcode gewist. Je hebt een nieuwe.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Sleep ergens op het scherm om Pim te bewegen. De boor valt beestjes vanzelf aan. Beestjes laten glinster vallen. Loop erover om het te pakken en de blauwe balk onderin te vullen.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "De zwamschuur kweekt glinster terwijl je weg bent. Tik erop. Tik op Oogsten om het glinster te pakken. Graaf dan weer en ga dieper!",
 };

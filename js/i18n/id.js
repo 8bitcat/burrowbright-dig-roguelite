@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Atur ulang kode temanku",
   "Tap again to erase": "Ketuk lagi untuk menghapus",
   "Friend code erased. You got a new one.": "Kode teman dihapus. Kamu dapat kode baru.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Geser di mana saja pada layar untuk menggerakkan Pim. Bor menyerang makhluk dengan sendirinya. Makhluk menjatuhkan kilau. Lewati untuk mengambilnya dan isi bar biru di bawah.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "Gubuk Jamur menumbuhkan kilau saat kamu pergi. Ketuk. Ketuk Panen untuk mengambil kilau. Lalu gali lagi dan masuk lebih dalam!",
 };

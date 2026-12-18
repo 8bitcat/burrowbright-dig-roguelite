@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Réinitialiser mon code ami",
   "Tap again to erase": "Touche encore pour effacer",
   "Friend code erased. You got a new one.": "Code ami effacé. Tu en as un nouveau.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Glisse le doigt n’importe où pour déplacer Pim. Le foret attaque tout seul les bestioles. Les bestioles lâchent des lueurs. Passe dessus pour les ramasser et remplir la barre bleue en bas.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "La cabane à champignons fait pousser des lueurs en ton absence. Touche-la. Touche Récolter pour prendre les lueurs. Puis creuse encore et va plus loin !",
 };

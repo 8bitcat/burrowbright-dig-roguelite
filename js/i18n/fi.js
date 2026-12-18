@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Nollaa kaverikoodini",
   "Tap again to erase": "Napauta uudelleen poistaaksesi",
   "Friend code erased. You got a new one.": "Kaverikoodi poistettu. Sait uuden.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Vedä mistä tahansa ruudulla liikuttaaksesi Pimiä. Pora iskee otuksiin itsestään. Otukset pudottavat hohdetta. Kävele sen päältä poimiaksesi sen ja täyttääksesi sinisen palkin alhaalla.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "Sienivaja kasvattaa hohdetta, kun olet poissa. Napauta sitä. Napauta Kerää ottaaksesi hohteen. Kaivaa sitten taas ja pääse syvemmälle!",
 };

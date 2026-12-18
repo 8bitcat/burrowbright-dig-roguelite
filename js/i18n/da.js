@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Nulstil min vennekode",
   "Tap again to erase": "Tryk igen for at slette",
   "Friend code erased. You got a new one.": "Vennekoden er slettet. Du har fået en ny.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Træk hvor som helst på skærmen for at flytte Pim. Boret angriber kryb helt selv. Kryb taber glimt. Gå hen over dem for at samle dem op og fylde den blå bjælke nederst.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "Svampeskuret dyrker glimt, mens du er væk. Tryk på det. Tryk på Høst for at tage glimtene. Grav så igen og kom dybere!",
 };

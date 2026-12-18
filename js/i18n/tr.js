@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Arkadaş kodumu sıfırla",
   "Tap again to erase": "Silmek için tekrar dokun",
   "Friend code erased. You got a new one.": "Arkadaş kodu silindi. Yeni bir kodun var.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Pim'i hareket ettirmek için ekranda herhangi bir yere sürükle. Matkap yaratıklara kendiliğinden saldırır. Yaratıklar parıltı düşürür. Toplamak için üstünden geç ve alttaki mavi çubuğu doldur.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "Mantar Kulübesi sen yokken parıltı yetiştirir. Dokun. Parıltıyı almak için Topla'ya bas. Sonra yine kaz ve daha derine in!",
 };

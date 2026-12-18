@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Azzera il mio codice amico",
   "Tap again to erase": "Tocca di nuovo per cancellare",
   "Friend code erased. You got a new one.": "Codice amico cancellato. Ne hai uno nuovo.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Trascina ovunque sullo schermo per muovere Pim. La trivella attacca le bestioline da sola. Le bestioline lasciano lustrini. Passaci sopra per raccoglierli e riempire la barra blu in basso.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "Il Capanno dei Funghi coltiva lustrini mentre sei via. Toccalo. Tocca Raccogli per prendere i lustrini. Poi scava ancora e va' più a fondo!",
 };

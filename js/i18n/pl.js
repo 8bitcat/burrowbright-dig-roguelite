@@ -302,4 +302,6 @@ export default {
   "Reset my friend code": "Zresetuj mój kod znajomego",
   "Tap again to erase": "Dotknij ponownie, aby usunąć",
   "Friend code erased. You got a new one.": "Kod znajomego usunięty. Masz nowy.",
+  "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.": "Przeciągnij palcem po ekranie, aby poruszać Pimem. Wiertło samo atakuje stworki. Stworki gubią blask. Przejdź po nim, aby go zebrać i napełnić niebieski pasek na dole.",
+  "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!": "Grzybowa szopa hoduje blask, gdy cię nie ma. Dotknij jej. Dotknij Zbierz, aby odebrać blask. Potem kop znowu i zejdź głębiej!",
 };
