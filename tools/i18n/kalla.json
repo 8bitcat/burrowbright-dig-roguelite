@@ -1,0 +1,1198 @@
+[
+ {
+  "en": "Offer",
+  "sv": "Erbjudande"
+ },
+ {
+  "en": "DIG!",
+  "sv": "GRÄV!"
+ },
+ {
+  "en": "Map",
+  "sv": "Karta"
+ },
+ {
+  "en": "Shop",
+  "sv": "Butik"
+ },
+ {
+  "en": "Friends",
+  "sv": "Kompisar"
+ },
+ {
+  "en": "Top",
+  "sv": "Topp"
+ },
+ {
+  "en": "Root Tunnels",
+  "sv": "Rotgångarna"
+ },
+ {
+  "en": "Crystal Caves",
+  "sv": "Kristallgrottorna"
+ },
+ {
+  "en": "Glowshroom Grotto",
+  "sv": "Lyssvampsgrottan"
+ },
+ {
+  "en": "The Glowing Core",
+  "sv": "Den glödande kärnan"
+ },
+ {
+  "en": "Old Wormy",
+  "sv": "Gamle Masken"
+ },
+ {
+  "en": "Rootgnaw",
+  "sv": "Rotgnagaren"
+ },
+ {
+  "en": "Mother Loam",
+  "sv": "Mylla-Mor"
+ },
+ {
+  "en": "The Glitter Spider",
+  "sv": "Glitterspindeln"
+ },
+ {
+  "en": "Prism Widow",
+  "sv": "Prismaänkan"
+ },
+ {
+  "en": "Queen Shard",
+  "sv": "Drottning Skärva"
+ },
+ {
+  "en": "Puffcap the Big",
+  "sv": "Puffhatt den store"
+ },
+ {
+  "en": "Old Mossbeard",
+  "sv": "Gamle Mossaskägg"
+ },
+ {
+  "en": "The Spore King",
+  "sv": "Sporkungen"
+ },
+ {
+  "en": "Ember Beetle",
+  "sv": "Glödbaggen"
+ },
+ {
+  "en": "Cinder Lord",
+  "sv": "Askherren"
+ },
+ {
+  "en": "The Core Heart",
+  "sv": "Kärnhjärtat"
+ },
+ {
+  "en": "Earthworm",
+  "sv": "Daggmask"
+ },
+ {
+  "en": "Pillbug",
+  "sv": "Gråsugga"
+ },
+ {
+  "en": "Soil Flea",
+  "sv": "Jordloppa"
+ },
+ {
+  "en": "Crystal Mite",
+  "sv": "Kristallkvalster"
+ },
+ {
+  "en": "Spiderling",
+  "sv": "Spindelunge"
+ },
+ {
+  "en": "Glow Moth",
+  "sv": "Lysmal"
+ },
+ {
+  "en": "Puffball",
+  "sv": "Röksvamp"
+ },
+ {
+  "en": "Shroomling",
+  "sv": "Svampis"
+ },
+ {
+  "en": "Cave Slug",
+  "sv": "Grottsnigel"
+ },
+ {
+  "en": "Ember Grub",
+  "sv": "Glödlarv"
+ },
+ {
+  "en": "Magma Slug",
+  "sv": "Magmasnigel"
+ },
+ {
+  "en": "Spark Fly",
+  "sv": "Gnistfluga"
+ },
+ {
+  "en": "Drill",
+  "sv": "Borr"
+ },
+ {
+  "en": "Jabs the nearest critter.",
+  "sv": "Stöter mot närmaste kryp."
+ },
+ {
+  "en": "Lamp Glow",
+  "sv": "Lampsken"
+ },
+ {
+  "en": "Your light burns critters inside it.",
+  "sv": "Ljuset bränner kryp som kommer nära."
+ },
+ {
+  "en": "Pebble Sling",
+  "sv": "Kiselslunga"
+ },
+ {
+  "en": "Flings pebbles at critters.",
+  "sv": "Slungar kiselstenar mot kryp."
+ },
+ {
+  "en": "Thorn Roots",
+  "sv": "Taggrötter"
+ },
+ {
+  "en": "Thorny roots spin around Pim.",
+  "sv": "Taggiga rötter snurrar runt Pim."
+ },
+ {
+  "en": "Ground Pound",
+  "sv": "Jordskalv"
+ },
+ {
+  "en": "Pim stomps and shakes the ground.",
+  "sv": "Pim stampar så marken skakar."
+ },
+ {
+  "en": "Spore Puffs",
+  "sv": "Sporpuffar"
+ },
+ {
+  "en": "Leaves clouds of tickly spores.",
+  "sv": "Lämnar moln av kittliga sporer."
+ },
+ {
+  "en": "Spark Moths",
+  "sv": "Gnistmalar"
+ },
+ {
+  "en": "Little moths chase critters.",
+  "sv": "Små malar jagar kryp."
+ },
+ {
+  "en": "Crystal Shards",
+  "sv": "Kristallskärvor"
+ },
+ {
+  "en": "Shards fly ahead of Pim.",
+  "sv": "Skärvor flyger framför Pim."
+ },
+ {
+  "en": "Big Heart",
+  "sv": "Stort hjärta"
+ },
+ {
+  "en": "+20% health.",
+  "sv": "+20 % hälsa."
+ },
+ {
+  "en": "Quick Paws",
+  "sv": "Snabba tassar"
+ },
+ {
+  "en": "+8% speed.",
+  "sv": "+8 % fart."
+ },
+ {
+  "en": "Glimmer Nose",
+  "sv": "Glimmernos"
+ },
+ {
+  "en": "Pick up glimmer from further away.",
+  "sv": "Plockar glimmer längre bort."
+ },
+ {
+  "en": "Strong Arms",
+  "sv": "Starka armar"
+ },
+ {
+  "en": "+12% damage.",
+  "sv": "+12 % skada."
+ },
+ {
+  "en": "Busy Hands",
+  "sv": "Flinka händer"
+ },
+ {
+  "en": "Weapons are 8% faster.",
+  "sv": "Vapnen är 8 % snabbare."
+ },
+ {
+  "en": "Bark Coat",
+  "sv": "Barkrock"
+ },
+ {
+  "en": "Take 8% less damage.",
+  "sv": "Tål 8 % mer."
+ },
+ {
+  "en": "Bright Wick",
+  "sv": "Klar veke"
+ },
+ {
+  "en": "+12% light radius.",
+  "sv": "+12 % ljuscirkel."
+ },
+ {
+  "en": "Herb Tea",
+  "sv": "Örtte"
+ },
+ {
+  "en": "Slowly heals Pim.",
+  "sv": "Läker Pim lite i taget."
+ },
+ {
+  "en": "Lucky Clover",
+  "sv": "Klöverlycka"
+ },
+ {
+  "en": "+12% glimmer.",
+  "sv": "+12 % glimmer."
+ },
+ {
+  "en": "Steel Drill",
+  "sv": "Stålborren"
+ },
+ {
+  "en": "Sturdy and simple.",
+  "sv": "Stadig och enkel."
+ },
+ {
+  "en": "Root Drill",
+  "sv": "Rotborren"
+ },
+ {
+  "en": "Hits slow critters down.",
+  "sv": "Träffar bromsar krypen."
+ },
+ {
+  "en": "Ember Drill",
+  "sv": "Glödborren"
+ },
+ {
+  "en": "Hits set critters smouldering.",
+  "sv": "Träffar får krypen att pyra."
+ },
+ {
+  "en": "Crystal Drill",
+  "sv": "Kristallborren"
+ },
+ {
+  "en": "Every hit splinters into shards.",
+  "sv": "Varje träff splittras i skärvor."
+ },
+ {
+  "en": "Sharper tip",
+  "sv": "Vassare spets"
+ },
+ {
+  "en": "Longer reach",
+  "sv": "Längre räckvidd"
+ },
+ {
+  "en": "Faster spin",
+  "sv": "Snabbare varv"
+ },
+ {
+  "en": "Double jab",
+  "sv": "Dubbelstöt"
+ },
+ {
+  "en": "Master drill",
+  "sv": "Mästarborr"
+ },
+ {
+  "en": "Speckled Lamp",
+  "sv": "Spräckliga lampan"
+ },
+ {
+  "en": "Pim's old headlamp.",
+  "sv": "Pims gamla pannlampa."
+ },
+ {
+  "en": "Wide Lamp",
+  "sv": "Breda lampan"
+ },
+ {
+  "en": "A much wider circle of light.",
+  "sv": "En mycket större ljuscirkel."
+ },
+ {
+  "en": "Hot Lamp",
+  "sv": "Heta lampan"
+ },
+ {
+  "en": "Smaller light that burns hard.",
+  "sv": "Mindre ljus som bränner hårt."
+ },
+ {
+  "en": "No beetle",
+  "sv": "Ingen skalbagge"
+ },
+ {
+  "en": "Pim digs alone.",
+  "sv": "Pim gräver ensam."
+ },
+ {
+  "en": "Bumble",
+  "sv": "Bumle"
+ },
+ {
+  "en": "Gathers glimmer for Pim.",
+  "sv": "Samlar glimmer åt Pim."
+ },
+ {
+  "en": "Scratch",
+  "sv": "Skrapa"
+ },
+ {
+  "en": "Nips at nearby critters.",
+  "sv": "Nyper kryp i närheten."
+ },
+ {
+  "en": "Shellby",
+  "sv": "Pansarn"
+ },
+ {
+  "en": "Blocks one hit each layer.",
+  "sv": "Stoppar en träff per lager."
+ },
+ {
+  "en": "Twinkle",
+  "sv": "Stjärnis"
+ },
+ {
+  "en": "Shoots little stars.",
+  "sv": "Skjuter små stjärnor."
+ },
+ {
+  "en": "Glowy",
+  "sv": "Glödis"
+ },
+ {
+  "en": "Zaps critters with bright sparks.",
+  "sv": "Zappar kryp med klara gnistor."
+ },
+ {
+  "en": "Granny's Kitchen",
+  "sv": "Mormors kök"
+ },
+ {
+  "en": "Buy lasting upgrades for every dive.",
+  "sv": "Köp bestående förbättringar till varje dykning."
+ },
+ {
+  "en": "Mushroom Shed",
+  "sv": "Svampboden"
+ },
+ {
+  "en": "Grows glimmer while you are away.",
+  "sv": "Odlar glimmer medan du är borta."
+ },
+ {
+  "en": "Smithy",
+  "sv": "Smedjan"
+ },
+ {
+  "en": "Upgrade drills. Unlocks Ground Pound and Bark Coat.",
+  "sv": "Bygg om borrarna. Låser upp Jordskalv och Barkrock."
+ },
+ {
+  "en": "Beetle Stable",
+  "sv": "Skalbaggsstallet"
+ },
+ {
+  "en": "Beetle friends. Unlocks Spark Moths and Lucky Clover.",
+  "sv": "Skalbaggsvänner. Låser upp Gnistmalar och Klöverlycka."
+ },
+ {
+  "en": "Hearty Soup",
+  "sv": "Mustig soppa"
+ },
+ {
+  "en": "+10 health",
+  "sv": "+10 hälsa"
+ },
+ {
+  "en": "Spicy Stew",
+  "sv": "Stark gryta"
+ },
+ {
+  "en": "+6% damage",
+  "sv": "+6 % skada"
+ },
+ {
+  "en": "Berry Juice",
+  "sv": "Bärsaft"
+ },
+ {
+  "en": "+4% speed",
+  "sv": "+4 % fart"
+ },
+ {
+  "en": "Sniff Snacks",
+  "sv": "Nosgodis"
+ },
+ {
+  "en": "+15% pickup range",
+  "sv": "+15 % plockavstånd"
+ },
+ {
+  "en": "Honey Cake",
+  "sv": "Honungskaka"
+ },
+ {
+  "en": "+8% glimmer",
+  "sv": "+8 % glimmer"
+ },
+ {
+  "en": "Lamp Oil",
+  "sv": "Lampolja"
+ },
+ {
+  "en": "+6% light",
+  "sv": "+6 % ljus"
+ },
+ {
+  "en": "Whole Burrow Bundle",
+  "sv": "Hela grytet"
+ },
+ {
+  "en": "Everything below in one bundle: Glowy, 1,500 glimmer, an extra upgrade choice, the double shed and the Crystal Drill.",
+  "sv": "Allt nedan i ett paket: Glödis, 1 500 glimmer, ett extra uppgraderingsval, dubbel svampbod och Kristallborren."
+ },
+ {
+  "en": "Digger's Crate",
+  "sv": "Grävarlådan"
+ },
+ {
+  "en": "The beetle Glowy, 1,500 glimmer and an extra upgrade choice in every dive.",
+  "sv": "Skalbaggen Glödis, 1 500 glimmer och ett extra uppgraderingsval i varje dykning."
+ },
+ {
+  "en": "Double Mushroom Shed",
+  "sv": "Dubbel svampbod"
+ },
+ {
+  "en": "The shed grows glimmer twice as fast and holds twice as much. Forever.",
+  "sv": "Svampboden odlar dubbelt så fort och rymmer dubbelt så mycket. För alltid."
+ },
+ {
+  "en": "A new drill tree with five upgrades and its own look. Every hit splinters into shards.",
+  "sv": "Ett nytt borrträd med fem steg och eget utseende. Varje träff splittras i skärvor."
+ },
+ {
+  "en": "Treasure Chest",
+  "sv": "Skattkistan"
+ },
+ {
+  "en": "40,000 glimmer: enough for almost every upgrade in the village.",
+  "sv": "40 000 glimmer: räcker till nästan varje förbättring i byn."
+ },
+ {
+  "en": "Glimmer Pouch",
+  "sv": "Glimmerpung"
+ },
+ {
+  "en": "2,000 glimmer for the kitchen or the smithy.",
+  "sv": "2 000 glimmer till köket eller smedjan."
+ },
+ {
+  "en": "LAYER {0}",
+  "sv": "LAGER {0}"
+ },
+ {
+  "en": "GUARDIAN",
+  "sv": "VAKTEN"
+ },
+ {
+  "en": "The guardian is coming!",
+  "sv": "Vakten kommer!"
+ },
+ {
+  "en": "LV {0}",
+  "sv": "NIV {0}"
+ },
+ {
+  "en": "Pim lives in a cosy burrow above a deep, dark cave. Tap DIG! to start your first dive.",
+  "sv": "Pim bor i ett mysigt gryt ovanför en djup, mörk grotta. Tryck på GRÄV! för att börja din första dykning."
+ },
+ {
+  "en": "Here you choose drill, lamp and beetle friend before each dive. Tap DIG!",
+  "sv": "Här väljer du borr, lampa och skalbaggsvän före varje dykning. Tryck på GRÄV!"
+ },
+ {
+  "en": "Drag anywhere on the screen to move Pim. The drill attacks critters by itself.",
+  "sv": "Dra var som helst på skärmen för att flytta Pim. Borren anfaller krypen av sig själv."
+ },
+ {
+  "en": "Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.",
+  "sv": "Krypen tappar glimmer. Gå över det för att plocka upp det och fylla den blå stapeln längst ner."
+ },
+ {
+  "en": "Level up! Tap one card. Each pick makes a weapon or skill stronger.",
+  "sv": "Ny nivå! Tryck på ett kort. Varje val gör ett vapen eller en egenskap starkare."
+ },
+ {
+  "en": "When the timer runs out, the layer's guardian comes. Beat it to dig deeper!",
+  "sv": "När tiden tar slut kommer lagrets vakt. Besegra den för att gräva djupare!"
+ },
+ {
+  "en": "Head home now to keep all your glimmer. If the critters catch Pim, some of it is lost.",
+  "sv": "Vänd hem nu så får du behålla allt glimmer. Om krypen hinner ifatt Pim tappar du en del."
+ },
+ {
+  "en": "Back home! Spend glimmer in Granny's Kitchen on upgrades that last for every dive.",
+  "sv": "Hemma igen! Använd glimret i Mormors kök till förbättringar som gäller i varje dykning."
+ },
+ {
+  "en": "Buy Hearty Soup: Pim gets more health on every dive.",
+  "sv": "Köp Mustig soppa: Pim får mer hälsa i varje dykning."
+ },
+ {
+  "en": "Hearty Soup costs 100 glimmer. Come back here when you have dug up enough.",
+  "sv": "Mustig soppa kostar 100 glimmer. Kom tillbaka hit när du har grävt fram tillräckligt."
+ },
+ {
+  "en": "The Mushroom Shed grows glimmer while you are away. Tap it.",
+  "sv": "Svampboden odlar glimmer medan du är borta. Tryck på den."
+ },
+ {
+  "en": "Tap Harvest to collect the glimmer. Then dig again and go deeper!",
+  "sv": "Tryck på Skörda för att ta glimret. Gräv sedan igen och kom djupare!"
+ },
+ {
+  "en": "The shed is empty right now. Come back later and harvest. Now dig again and go deeper!",
+  "sv": "Boden är tom just nu. Kom tillbaka senare och skörda. Gräv nu igen och kom djupare!"
+ },
+ {
+  "en": "Skip guide",
+  "sv": "Hoppa över"
+ },
+ {
+  "en": "New beetle friend!",
+  "sv": "Ny skalbaggsvän!"
+ },
+ {
+  "en": "{0} days in a row! A new beetle has moved into the stable.",
+  "sv": "{0} dagar i rad! En ny skalbagge har flyttat in i stallet."
+ },
+ {
+  "en": "In the app",
+  "sv": "I appen"
+ },
+ {
+  "en": "Purchases are made in the iPhone and iPad app.",
+  "sv": "Köpen görs i appen på iPhone och iPad."
+ },
+ {
+  "en": "Waiting for approval…",
+  "sv": "Väntar på godkännande …"
+ },
+ {
+  "en": "The purchase did not go through.",
+  "sv": "Köpet gick inte igenom."
+ },
+ {
+  "en": "Thank you!",
+  "sv": "Tack!"
+ },
+ {
+  "en": "{0} is yours. Happy digging!",
+  "sv": "{0} är din. Lycka till i grottan!"
+ },
+ {
+  "en": "Built!",
+  "sv": "Byggt!"
+ },
+ {
+  "en": "Not enough glimmer yet.",
+  "sv": "Inte tillräckligt med glimmer än."
+ },
+ {
+  "en": "glimmer",
+  "sv": "glimmer"
+ },
+ {
+  "en": "Daily gift",
+  "sv": "Dagens gåva"
+ },
+ {
+  "en": "+{0} glimmer! Come back tomorrow for the next card.",
+  "sv": "+{0} glimmer! Kom tillbaka i morgon för nästa kort."
+ },
+ {
+  "en": "Purchases are made in the app.",
+  "sv": "Köpen görs i appen."
+ },
+ {
+  "en": "Could not reach the App Store.",
+  "sv": "Kunde inte nå App Store."
+ },
+ {
+  "en": "Purchases restored!",
+  "sv": "Köpen återställda!"
+ },
+ {
+  "en": "No purchases to restore.",
+  "sv": "Inga köp att återställa."
+ },
+ {
+  "en": "No connection right now.",
+  "sv": "Inget nät just nu."
+ },
+ {
+  "en": "Friend added!",
+  "sv": "Kompis tillagd!"
+ },
+ {
+  "en": "No one has that code.",
+  "sv": "Ingen har den koden."
+ },
+ {
+  "en": "That is your own code.",
+  "sv": "Det är din egen kod."
+ },
+ {
+  "en": "Your friend list is full.",
+  "sv": "Kompislistan är full."
+ },
+ {
+  "en": "You are ready! Dig deep, Pim!",
+  "sv": "Du är redo! Gräv djupt, Pim!"
+ },
+ {
+  "en": "update ready",
+  "sv": "uppdatering klar"
+ },
+ {
+  "en": "Welcome back!",
+  "sv": "Välkommen tillbaka!"
+ },
+ {
+  "en": "Granny saved a gift for you: +{0} glimmer. Pim is so happy to see you!",
+  "sv": "Mormor har sparat en gåva åt dig: +{0} glimmer. Pim är så glad att se dig!"
+ },
+ {
+  "en": "Today's daily dive is open. A brand new cave, the same for everyone.",
+  "sv": "Dagens dykning har öppnat. En helt ny grotta, samma för alla."
+ },
+ {
+  "en": "Pim has polished the drill and packed snacks. Ready for today's dive?",
+  "sv": "Pim har putsat borren och packat matsäck. Redo för dagens dykning?"
+ },
+ {
+  "en": "Something is glittering deep down in today's cave.",
+  "sv": "Något glittrar långt ner i dagens grotta."
+ },
+ {
+  "en": "A new top list day! How deep can you dig today?",
+  "sv": "En ny dag på topplistan! Hur djupt kommer du i dag?"
+ },
+ {
+  "en": "Granny has baked honey cake. Grab a slice and dig!",
+  "sv": "Mormor har bakat honungskaka. Ta en bit och gräv!"
+ },
+ {
+  "en": "The mushroom shed is full: {0} glimmer is waiting for you.",
+  "sv": "Svampboden är full: {0} glimmer väntar på dig."
+ },
+ {
+  "en": "You have dug {0} days in a row. One dive tonight keeps the streak going.",
+  "sv": "Du har grävt {0} dagar i rad. En dykning i kväll håller sviten vid liv."
+ },
+ {
+  "en": "The shed is overflowing and the critters are getting bold. Pim misses you!",
+  "sv": "Boden svämmar över och krypen blir kaxiga. Pim saknar dig!"
+ },
+ {
+  "en": "Granny says the deep layers are glowing again. Time for a dive?",
+  "sv": "Mormor säger att de djupa lagren lyser igen. Dags för en dykning?"
+ },
+ {
+  "en": "Get ready",
+  "sv": "Gör dig redo"
+ },
+ {
+  "en": "Start at layer",
+  "sv": "Börja på lager"
+ },
+ {
+  "en": "Lamp",
+  "sv": "Lampa"
+ },
+ {
+  "en": "Beetle",
+  "sv": "Skalbagge"
+ },
+ {
+  "en": "Level up! Pick one",
+  "sv": "Ny nivå! Välj en"
+ },
+ {
+  "en": "Mushroom snack",
+  "sv": "Svampmellanmål"
+ },
+ {
+  "en": "Glimmer pouch",
+  "sv": "Glimmerpung"
+ },
+ {
+  "en": "New!",
+  "sv": "Ny!"
+ },
+ {
+  "en": "Level {0}",
+  "sv": "Nivå {0}"
+ },
+ {
+  "en": "Heals 30% health.",
+  "sv": "Läker 30 % hälsa."
+ },
+ {
+  "en": "+30 glimmer.",
+  "sv": "+30 glimmer."
+ },
+ {
+  "en": "Guardian defeated!",
+  "sv": "Vakten besegrad!"
+ },
+ {
+  "en": "You reached the glowing core! Pim is the bravest digger in Burrowbright.",
+  "sv": "Du nådde den glödande kärnan! Pim är den modigaste grävaren i Burrowbright."
+ },
+ {
+  "en": "Layer {0} is safe. Dig deeper for more glimmer, or head home with what you found.",
+  "sv": "Lager {0} är tryggt. Gräv djupare efter mer glimmer, eller vänd hem med fynden."
+ },
+ {
+  "en": "Dig deeper: layer {0}",
+  "sv": "Gräv djupare: lager {0}"
+ },
+ {
+  "en": "Head home with {0} glimmer",
+  "sv": "Vänd hem med {0} glimmer"
+ },
+ {
+  "en": "The core!",
+  "sv": "Kärnan!"
+ },
+ {
+  "en": "Home again!",
+  "sv": "Hemma igen!"
+ },
+ {
+  "en": "Pim fled home",
+  "sv": "Pim flydde hem"
+ },
+ {
+  "en": "The critters got too close, so Pim scurried home and dropped some glimmer on the way.",
+  "sv": "Krypen kom för nära, så Pim skuttade hem och tappade lite glimmer på vägen."
+ },
+ {
+  "en": "Deepest layer",
+  "sv": "Djupaste lager"
+ },
+ {
+  "en": "Time",
+  "sv": "Tid"
+ },
+ {
+  "en": "Critters",
+  "sv": "Kryp"
+ },
+ {
+  "en": "Level",
+  "sv": "Nivå"
+ },
+ {
+  "en": "dropped {0}",
+  "sv": "tappade {0}"
+ },
+ {
+  "en": "New record!",
+  "sv": "Nytt rekord!"
+ },
+ {
+  "en": "Back to the village",
+  "sv": "Till byn"
+ },
+ {
+  "en": "Paused",
+  "sv": "Paus"
+ },
+ {
+  "en": "Continue",
+  "sv": "Fortsätt"
+ },
+ {
+  "en": "Music",
+  "sv": "Musik"
+ },
+ {
+  "en": "Sound",
+  "sv": "Ljud"
+ },
+ {
+  "en": "Giving up means fleeing home and keeping 60% of the glimmer.",
+  "sv": "Att ge upp betyder att fly hem och behålla 60 % av glimret."
+ },
+ {
+  "en": "Give up and flee home",
+  "sv": "Ge upp och fly hem"
+ },
+ {
+  "en": "Build for {0}",
+  "sv": "Bygg för {0}"
+ },
+ {
+  "en": "Best value",
+  "sv": "Bäst värde"
+ },
+ {
+  "en": "Owned",
+  "sv": "Köpt"
+ },
+ {
+  "en": "Restore purchases",
+  "sv": "Återställ köp"
+ },
+ {
+  "en": "No subscriptions. Bundles follow your Apple account; glimmer packs are used up. The whole cave can be beaten for free.",
+  "sv": "Inga prenumerationer. Paketen följer ditt Apple-konto, glimmerpaketen förbrukas. Hela grottan går att klara gratis."
+ },
+ {
+  "en": "Day {0}",
+  "sv": "Dag {0}"
+ },
+ {
+  "en": "{0} days in a row: +{1}% on gifts",
+  "sv": "{0} dagar i rad: +{1} % på gåvorna"
+ },
+ {
+  "en": "A new beetle friend joins at {0} days in a row. One missed day is forgiven.",
+  "sv": "En ny skalbaggsvän kommer vid {0} dagar i rad. En missad dag förlåts."
+ },
+ {
+  "en": "Open gift",
+  "sv": "Öppna gåvan"
+ },
+ {
+  "en": "Come back tomorrow",
+  "sv": "Kom tillbaka i morgon"
+ },
+ {
+  "en": "Layer map",
+  "sv": "Lagerkartan"
+ },
+ {
+  "en": "Beat a guardian to light up its layer. Beating layers 3, 6 and 9 lets you start deeper.",
+  "sv": "Besegra en vakt så tänds lagret. Klarar du lager 3, 6 och 9 kan du börja djupare."
+ },
+ {
+  "en": "Your friend code",
+  "sv": "Din kompiskod"
+ },
+ {
+  "en": "Invite",
+  "sv": "Bjud in"
+ },
+ {
+  "en": "Add code",
+  "sv": "Lägg till"
+ },
+ {
+  "en": "No friends yet. Share your code, and you will see how deep your friends dig in the daily dive.",
+  "sv": "Inga kompisar än. Dela din kod, så ser du hur djupt kompisarna gräver i dagens dykning."
+ },
+ {
+  "en": "Layer {0} today",
+  "sv": "Lager {0} i dag"
+ },
+ {
+  "en": "More games from 8bitcat",
+  "sv": "Fler spel från 8bitcat"
+ },
+ {
+  "en": "Friend code",
+  "sv": "Kompiskod"
+ },
+ {
+  "en": "Weekly top list",
+  "sv": "Veckans topplista"
+ },
+ {
+  "en": "Best daily dive this week. Same cave for everyone.",
+  "sv": "Veckans bästa dagliga dykning. Samma grotta för alla."
+ },
+ {
+  "en": "Loading…",
+  "sv": "Hämtar …"
+ },
+ {
+  "en": "L{0}",
+  "sv": "L{0}"
+ },
+ {
+  "en": "Nobody has dived this week yet. Be the first!",
+  "sv": "Ingen har dykt den här veckan än. Bli först!"
+ },
+ {
+  "en": "You: place {0} of {1}",
+  "sv": "Du: plats {0} av {1}"
+ },
+ {
+  "en": "(offline)",
+  "sv": "(utan nät)"
+ },
+ {
+  "en": "Done today: layer {0}",
+  "sv": "Klar i dag: lager {0}"
+ },
+ {
+  "en": "Start the daily dive",
+  "sv": "Starta dagens dykning"
+ },
+ {
+  "en": "Daily dive",
+  "sv": "Dagens dykning"
+ },
+ {
+  "en": "The same cave for everyone today. Each layer lasts 90 seconds, then its guardian comes. How deep can you dig?",
+  "sv": "Samma grotta för alla i dag. Varje lager varar 90 sekunder, sedan kommer vakten. Hur djupt kommer du?"
+ },
+ {
+  "en": "One try per day. Top list resets on Monday.",
+  "sv": "Ett försök per dag. Topplistan börjar om på måndag."
+ },
+ {
+  "en": "Start",
+  "sv": "Starta"
+ },
+ {
+  "en": "Settings",
+  "sv": "Inställningar"
+ },
+ {
+  "en": "Notifications",
+  "sv": "Notiser"
+ },
+ {
+  "en": "How to play",
+  "sv": "Så spelar man"
+ },
+ {
+  "en": "Restore",
+  "sv": "Återställ köp"
+ },
+ {
+  "en": "Rate the game",
+  "sv": "Betygsätt"
+ },
+ {
+  "en": "More games",
+  "sv": "Fler spel"
+ },
+ {
+  "en": "Privacy",
+  "sv": "Integritet"
+ },
+ {
+  "en": "Support",
+  "sv": "Hjälp"
+ },
+ {
+  "en": "Burrowbright collects anonymous statistics (no name, no tracking) to make the game better.",
+  "sv": "Burrowbright samlar anonym statistik (inget namn, ingen spårning) för att göra spelet bättre."
+ },
+ {
+  "en": "Language",
+  "sv": "Språk"
+ },
+ {
+  "en": "Special offer",
+  "sv": "Erbjudande"
+ },
+ {
+  "en": "Offer ends in {0}",
+  "sv": "Erbjudandet slutar om {0}"
+ },
+ {
+  "en": "Not now",
+  "sv": "Inte nu"
+ },
+ {
+  "en": "Notifications?",
+  "sv": "Notiser?"
+ },
+ {
+  "en": "Want a note when the mushroom shed is full and the daily dive opens? Your friends can also cheer you on.",
+  "sv": "Vill du få veta när svampboden är full och dagens dykning öppnar? Dina kompisar kan också heja på dig."
+ },
+ {
+  "en": "Yes please",
+  "sv": "Ja tack"
+ },
+ {
+  "en": "Reward!",
+  "sv": "Belöning!"
+ },
+ {
+  "en": "Nice!",
+  "sv": "Toppen!"
+ },
+ {
+  "en": "{0} per hour, holds {1}",
+  "sv": "{0} i timmen, rymmer {1}"
+ },
+ {
+  "en": "Harvest {0} glimmer",
+  "sv": "Skörda {0} glimmer"
+ },
+ {
+  "en": "Next level: {0} per hour.",
+  "sv": "Nästa nivå: {0} i timmen."
+ },
+ {
+  "en": "Unlocks Spore Puffs and Herb Tea.",
+  "sv": "Låser upp Sporpuffar och Örtte."
+ },
+ {
+  "en": "Upgrade for {0}",
+  "sv": "Bygg ut för {0}"
+ },
+ {
+  "en": "The shed is fully grown!",
+  "sv": "Boden är fullvuxen!"
+ },
+ {
+  "en": "Double shed",
+  "sv": "Dubbel svampbod"
+ },
+ {
+  "en": "Smithy level {0}/3",
+  "sv": "Smedjan nivå {0}/3"
+ },
+ {
+  "en": "Build out {0}",
+  "sv": "Bygg ut {0}"
+ },
+ {
+  "en": "All steps done",
+  "sv": "Alla steg klara"
+ },
+ {
+  "en": "Use",
+  "sv": "Använd"
+ },
+ {
+  "en": "In use",
+  "sv": "Används"
+ },
+ {
+  "en": "Smithy level {0} needed",
+  "sv": "Kräver smedja nivå {0}"
+ },
+ {
+  "en": "In the Digger's Crate",
+  "sv": "I Grävarlådan"
+ },
+ {
+  "en": "{0} days in a row",
+  "sv": "{0} dagar i rad"
+ },
+ {
+  "en": "Bring",
+  "sv": "Ta med"
+ },
+ {
+  "en": "Dig with me in Burrowbright! Add my friend code {0} and see who gets deepest in the daily dive.",
+  "sv": "Gräv med mig i Burrowbright! Lägg till min kompiskod {0} och se vem som kommer djupast i dagens dykning."
+ },
+ {
+  "en": "I reached layer {0} in today's Burrowbright dive ({1} points). Can you dig deeper?",
+  "sv": "Jag nådde lager {0} i dagens dykning i Burrowbright ({1} poäng). Kommer du djupare?"
+ },
+ {
+  "en": "en",
+  "sv": "English"
+ },
+ {
+  "en": "sv",
+  "sv": "Svenska"
+ },
+ {
+  "en": "de",
+  "sv": "Deutsch"
+ },
+ {
+  "en": "fr",
+  "sv": "Français"
+ },
+ {
+  "en": "es",
+  "sv": "Español"
+ },
+ {
+  "en": "it",
+  "sv": "Italiano"
+ },
+ {
+  "en": "pt",
+  "sv": "Português"
+ },
+ {
+  "en": "nl",
+  "sv": "Nederlands"
+ },
+ {
+  "en": "da",
+  "sv": "Dansk"
+ },
+ {
+  "en": "nb",
+  "sv": "Norsk"
+ },
+ {
+  "en": "fi",
+  "sv": "Suomi"
+ },
+ {
+  "en": "pl",
+  "sv": "Polski"
+ },
+ {
+  "en": "tr",
+  "sv": "Türkçe"
+ },
+ {
+  "en": "id",
+  "sv": "Bahasa Indonesia"
+ },
+ {
+  "en": "ms",
+  "sv": "Bahasa Melayu"
+ }
+]
