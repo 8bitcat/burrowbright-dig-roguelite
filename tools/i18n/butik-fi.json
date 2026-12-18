@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Burrowbright: Kaivuu-roguelite",
+  "subtitle": "Kaivuuseikkailu ja roguelike",
+  "promo": "Pimeä on herännyt niityn alla. Opasta pientä myyrä Pimiä kahdentoista hehkuvan kerroksen läpi, valitse uusi voima joka tasolla ja kukista kerroksen vartija.",
+  "description": "Burrowbrightin niityn alla pimeä on herännyt, ja se hiipii kohti myyrien kylää. Olet Pim, kylän pienin kaivaja, jolla on pilkullinen otsalamppu ja pora, jonka voi rakentaa uusiksi. Jokainen sukellus yltää hieman syvemmälle.\n\nVEDÄ JA KAIVA, PORA HOITAA LOPUN\nVedä mistä tahansa yhdellä peukalolla liikuttaaksesi Pimiä. Pora iskee lähintä otusta itsestään, ja lampun valopiiri pitää pimeän loitolla. Kerää hohdetta täyttääksesi palkin, ja jokaisella uudella tasolla valitset yhden kolmesta parannuksesta: Piikkijuuret, Kivislinko, Maanjäristys, Kipinäkoit, Kristallisirut ja paljon muuta.\n\nKAKSITOISTA KERROSTA, NELJÄ VARTIJAA\nJuurikäytävät, Kristalliluolat, Hehkusienigrotto ja lopuksi Hehkuva ydin. Kun aika loppuu, kerroksen vartija saapuu: jättimato, joka kaivautuu altasi, kimalehämähäkki, joka heittelee siruja, sienijätti ja Tulikuningas. Voita se, ja kaiva sitten syvemmälle tai lähde kotiin löytöjesi kanssa.\n\nRAKENNA KYLÄ\nKotona tuomasi hohde ostaa pysyviä parannuksia Mummon keittiöstä, uusia poria sepältä ja kuoriaiskavereita Kuoriaistallista. Sienivaja kasvattaa hohdetta, kun olet poissa. Kerroskartta näyttää kaikki valaisemasi kerrokset ja seuraavan vartijan, joka odottaa alhaalla.\n\nJOKA PÄIVÄ UUSI LUOLA\nPäivän sukellus on kaikille sama luola, ja viikoittain on huippulista. Päivän lahjat tulevat seitsemänä korttina ja anteeksiantava putki: yksi väliin jäänyt päivä lasketaan silti. Uusia kuoriaiskavereita liittyy 3, 7 ja 14 päivän putkella.\n\nKAIVA KAVEREIDEN KANSSA\nVaihda kuusinumeroinen kaverikoodi ja katso, kuinka syvälle kaverisi pääsivät päivän sukelluksessa. Ei tilejä, ei chattia.\n\nLämmintä käsintehtyä pikselitaidetta, peliä varten tehty musiikki ja äänet sekä lyhyet sukellukset, jotka sopivat kahvitauolle.\n\nIlmainen pelata, ei mainoksia, ei energiaajastimia, ei seurantaa. Koko luolan voi läpäistä maksamatta. Valinnaiset ostokset: Kaivajan laatikko, Tuplasienivaja, Kristallipora, Koko pesän paketti ja hohdepussit.\n\n15 kieltä: englanti, ruotsi, saksa, ranska, espanja, italia, portugali, hollanti, tanska, norja, suomi, puola, turkki, indonesia ja malaiji.",
+  "keywords": "selviytyminen,survivors,myyrä,luola,kaivaa,pikseli,toiminta,arcade,sankari,kaivos,syvyys,offline",
+  "whatsNew": "Ensimmäinen sukellus Burrowbrightiin. Tervetuloa, Pim!"
+ },
+ "iap": {
+  "allt": [
+   "Koko pesän paketti",
+   "Kaikki paketit: Loisto, vaja, pora"
+  ],
+  "gravarlada": [
+   "Kaivajan laatikko",
+   "Loisto, 1 500 hohdetta, lisävalinta"
+  ],
+  "dubbelbod": [
+   "Tuplasienivaja",
+   "Vaja kasvaa kaksi kertaa nopeammin"
+  ],
+  "kristallborr": [
+   "Kristallipora",
+   "Uusi pora viidellä parannuksella"
+  ],
+  "skattkista": [
+   "Aarrearkku",
+   "40 000 hohdetta"
+  ],
+  "glimmerpung": [
+   "Hohdepussi",
+   "2 000 hohdetta"
+  ]
+ }
+}

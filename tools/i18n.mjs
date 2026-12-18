@@ -51,7 +51,7 @@ if (cmd === 'ut') {
     const saknas = l.filter((x) => !(x.en in ord));
     const plats = l.filter((x) => x.en in ord && (x.en.match(/\{\d\}/g) || []).sort().join() !== (String(ord[x.en]).match(/\{\d\}/g) || []).sort().join());
     const tecken = new Set();
-    for (const v of Object.values(ord)) for (const ch of String(v)) if (ch !== '\n' && !known(ch)) tecken.add(ch);
+    for (const v of Object.values(ord)) for (const ch of String(v).replace(/\{\d\}/g, '')) if (ch !== '\n' && !known(ch)) tecken.add(ch);
     const B = fs.existsSync(path.join(UT, `butik-${k}.json`)) ? JSON.parse(fs.readFileSync(path.join(UT, `butik-${k}.json`), 'utf8')).store : null;
     const bf = [];
     if (!B) bf.push('butik saknas');

@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Burrowbright: Roguelite topo",
+  "subtitle": "Survivor roguelike de minería",
+  "promo": "La oscuridad ha despertado bajo el prado. Guía a Pim el topo por doce capas brillantes, elige un poder en cada nivel y vence al guardián de cada capa.",
+  "description": "Bajo el prado de Burrowbright ha despertado la oscuridad, y sube poco a poco hacia el pueblo de los topos. Eres Pim, el excavador más pequeño del pueblo, con una linterna moteada y un taladro que se puede reconstruir. Cada inmersión llega un poco más hondo.\n\nARRASTRA PARA CAVAR, EL TALADRO HACE EL RESTO\nArrastra con un dedo por cualquier parte para mover a Pim. El taladro golpea solo al bicho más cercano y tu círculo de luz mantiene a raya la oscuridad. Recoge brillos para llenar la barra y, en cada nivel nuevo, elige una de tres mejoras: Raíces espinosas, Honda de piedras, Pisotón, Polillas chispa, Esquirlas de cristal y más.\n\nDOCE CAPAS, CUATRO GUARDIANES\nTúneles de raíces, Cuevas de cristal, la Gruta Hongoluz y por último el Núcleo ardiente. Cuando se acaba el tiempo, llega el guardián de la capa: un gusano gigante que cava bajo tus pies, una araña purpurina que lanza esquirlas, un gigante de setas y el Rey de las brasas. Véncelo y luego cava más hondo o vuelve a casa con lo que hallaste.\n\nCONSTRUYE EL PUEBLO\nDe vuelta en casa, los brillos que traes compran mejoras duraderas en la cocina de la abuela, taladros nuevos en la herrería y amigos escarabajo en el establo. El cobertizo de setas cultiva brillos mientras no estás. El mapa de capas muestra cada capa que has iluminado y el siguiente guardián que espera abajo.\n\nUNA CUEVA NUEVA CADA DÍA\nLa inmersión diaria es la misma cueva para todos, con un ranking semanal. Regalos diarios con siete cartas y una racha generosa: si fallas un día, aún cuenta. Nuevos amigos escarabajo llegan a los 3, 7 y 14 días seguidos.\n\nCAVA CON TUS AMIGOS\nIntercambia un código de amigo de seis dígitos y mira hasta dónde llegaron tus amigos en la inmersión de hoy. Sin cuentas, sin chat.\n\nPixel art cálido hecho a mano, música y sonidos creados para el juego y inmersiones cortas que caben en un descanso para el café.\n\nGratis, sin anuncios, sin temporizadores de energía y sin rastreo. Toda la cueva se puede superar sin pagar. Compras opcionales: la Caja del excavador, el Cobertizo doble, el Taladro de cristal, la Madriguera completa y packs de brillos.\n\n15 idiomas: inglés, sueco, alemán, francés, español, italiano, portugués, neerlandés, danés, noruego, finés, polaco, turco, indonesio y malayo.",
+  "keywords": "supervivientes,cueva,cavar,pixel,mazmorra,acción,arcade,héroe,aventura,horda,offline,taladro",
+  "whatsNew": "La primera inmersión en Burrowbright. ¡Bienvenido, Pim!"
+ },
+ "iap": {
+  "allt": [
+   "Madriguera completa",
+   "Todos los packs: Lucerín, cobertizo, taladro"
+  ],
+  "gravarlada": [
+   "Caja del excavador",
+   "Lucerín, 1.500 brillos, elección extra"
+  ],
+  "dubbelbod": [
+   "Cobertizo doble",
+   "El cobertizo cultiva el doble de rápido"
+  ],
+  "kristallborr": [
+   "Taladro de cristal",
+   "Un taladro nuevo con cinco mejoras"
+  ],
+  "skattkista": [
+   "Cofre del tesoro",
+   "40.000 brillos"
+  ],
+  "glimmerpung": [
+   "Bolsa de brillos",
+   "2.000 brillos"
+  ]
+ }
+}

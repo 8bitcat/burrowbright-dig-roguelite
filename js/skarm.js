@@ -150,10 +150,20 @@ export const skriv = (s, x, y, o) => text(g, s, x, y, o);
 // Varje bildruta registrerar ritkoden sina tryckytor (zon). Ett tryck träffar den senast registrerade ytan under
 // fingret (det som ritats överst). Ytor kan vara större än det som syns, så att små knappar blir 44 pt att träffa.
 let zoner = [], nyaZoner = [];
-export const pek = { ner: false, x: 0, y: 0, x0: 0, y0: 0, t0: 0, zon: null, drag: false, blockerad: false };
+export const pek = { ner: false, x: 0, y: 0, x0: 0, y0: 0, t0: 0, zon: null, drag: false, blockerad: false, rullar: false };
 export function zon(id, x, y, w, h, gor, o = {}) { nyaZoner.push({ id, x, y, w, h, gor, nyp: o.nyp ?? 4, ljud: o.ljud ?? 'tap' }); }
 export function zonerKlara() { zoner = nyaZoner; nyaZoner = []; }
 // guiden: den här bildrutans yta med ett id som börjar med prefixet (eller null)
+// rullande listor: ytor som ritats sedan `fran` och hamnar utanför [y0, y1) tas bort, resten klipps
+export const zonAntal = () => nyaZoner.length;
+export function klippZoner(fran, y0, y1) {
+  const kvar = nyaZoner.slice(0, fran);
+  for (const z of nyaZoner.slice(fran)) {
+    const a = Math.max(z.y, y0), b = Math.min(z.y + z.h, y1);
+    if (b - a >= 4) kvar.push({ ...z, y: a, h: b - a, nyp: Math.min(z.nyp, 2) });
+  }
+  nyaZoner = kvar;
+}
 export const nyaZonerMed = (pre) => nyaZoner.filter((z) => z.id.startsWith(pre) && z.gor);
 // guiden: allt annat blir otryckbart, bara ytorna i listan går att trycka på
 export function baraZon(lista, ovrigt) { nyaZoner.push({ id: 'guide_block', x: -99, y: -99, w: 9999, h: 9999, gor: ovrigt, nyp: 0, ljud: null }); for (const z of lista || []) nyaZoner.push(z); }
@@ -170,7 +180,7 @@ export function pekskarm({ tryck, ljud, sparning }) {
   cv.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     const p = pos(e);
-    Object.assign(pek, { ner: true, x: p.x, y: p.y, x0: p.x, y0: p.y, t0: performance.now(), drag: false, id: e.pointerId });
+    Object.assign(pek, { ner: true, x: p.x, y: p.y, x0: p.x, y0: p.y, t0: performance.now(), drag: false, rullar: false, id: e.pointerId });
     pek.zon = traff(p.x, p.y);
     try { cv.setPointerCapture(e.pointerId); } catch { /* ok */ }
     spar?.('ner', p);
@@ -186,7 +196,7 @@ export function pekskarm({ tryck, ljud, sparning }) {
     const p = pos(e); pek.ner = false;
     spar?.('upp', p);
     const z = traff(p.x, p.y);
-    if (z && pek.zon && z.id === pek.zon.id && !pek.blockerad) { if (z.ljud) vidLjud?.(z.ljud); z.gor?.(); vidTryck?.(z.id); }
+    if (z && pek.zon && z.id === pek.zon.id && !pek.blockerad && !pek.rullar) { if (z.ljud) vidLjud?.(z.ljud); z.gor?.(); vidTryck?.(z.id); }
     pek.zon = null; pek.drag = false;
   };
   cv.addEventListener('pointerup', upp);

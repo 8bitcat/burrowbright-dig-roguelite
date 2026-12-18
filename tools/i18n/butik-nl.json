@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Burrowbright: Graaf-roguelite",
+  "subtitle": "Grotten-survivor met een mol",
+  "promo": "Onder de wei is het donker ontwaakt. Leid mol Pim door twaalf gloeiende lagen, kies bij elk level een nieuwe kracht en versla de wachter van elke laag.",
+  "description": "Onder de wei van Burrowbright is het donker ontwaakt en het kruipt omhoog naar het moldorp. Jij bent Pim, de kleinste graver van het dorp, met een gespikkelde hoofdlamp en een boor die je kunt ombouwen. Elke duik gaat een stukje dieper.\n\nSLEEP OM TE GRAVEN, DE BOOR DOET DE REST\nSleep met één duim ergens op het scherm om Pim te bewegen. De boor prikt het dichtstbijzijnde beestje vanzelf, en je lampenlicht houdt het donker op afstand. Verzamel glinster om de balk te vullen en kies bij elk nieuw level één van drie upgrades: Doornwortels, Steenslinger, Grondstamp, Vonkmotten, Kristalscherven en meer.\n\nTWAALF LAGEN, VIER WACHTERS\nWortelgangen, Kristalgrotten, de Gloeizwamgrot en ten slotte de Gloeikern. Als de tijd om is, komt de wachter van de laag: een reuzenworm die onder je door graaft, een glitterspin die met scherven gooit, een paddenstoelreus en de Gloedkoning. Versla hem en graaf dan dieper of ga naar huis met je buit.\n\nBOUW HET DORP UIT\nThuis koop je met het glinster dat je omhoog brengt blijvende upgrades in Oma's keuken, nieuwe boren in de smidse en kevervrienden in de keverstal. De zwamschuur kweekt glinster terwijl je weg bent. De lagenkaart toont elke laag die je hebt verlicht en de volgende wachter die beneden wacht.\n\nELKE DAG EEN NIEUWE GROT\nDe dagduik is voor iedereen dezelfde grot, met een weektoplijst. Dagcadeaus met zeven kaarten en een vergevingsgezinde reeks: mis je een dag, dan telt hij toch. Nieuwe kevervrienden komen na 3, 7 en 14 dagen op rij.\n\nGRAAF MET VRIENDEN\nWissel een zescijferige vriendcode uit en zie hoe diep je vrienden kwamen in de duik van vandaag. Geen accounts, geen chat.\n\nWarme, handgemaakte pixelart, muziek en geluid speciaal voor de game, en korte duiken die in elke koffiepauze passen.\n\nGratis te spelen, zonder reclame, zonder energietimers en zonder tracking. De hele grot is te halen zonder te betalen. Optionele aankopen: de Graafkist, de Dubbele zwamschuur, de Kristalboor, het Heel Hol-pakket en glinsterpakketten.\n\n15 talen: Engels, Zweeds, Duits, Frans, Spaans, Italiaans, Portugees, Nederlands, Deens, Noors, Fins, Pools, Turks, Indonesisch en Maleis.",
+  "keywords": "roguelike,mijn,graven,pixel,actie,arcade,held,avontuur,dungeon,crawler,offline,boren,tunnel,mijnbouw",
+  "whatsNew": "De eerste duik in Burrowbright. Welkom, Pim!"
+ },
+ "iap": {
+  "allt": [
+   "Heel Hol-pakket",
+   "Alle pakketten: Gloeitje, schuur, boor"
+  ],
+  "gravarlada": [
+   "Graafkist",
+   "Gloeitje, 1.500 glinster, extra keuze"
+  ],
+  "dubbelbod": [
+   "Dubbele zwamschuur",
+   "De schuur kweekt twee keer zo snel"
+  ],
+  "kristallborr": [
+   "Kristalboor",
+   "Nieuwe boor met vijf upgrades"
+  ],
+  "skattkista": [
+   "Schatkist",
+   "40.000 glinster"
+  ],
+  "glimmerpung": [
+   "Glinsterbuidel",
+   "2.000 glinster"
+  ]
+ }
+}

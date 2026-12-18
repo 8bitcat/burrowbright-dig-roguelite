@@ -1,7 +1,7 @@
 // Burrowbright – alla rutor och menyer, ritade i spelets eget formspråk (pergament i träram, jordpaneler i grottan).
 // En ruta i taget; nästa i kön visas när den förra stängs. main.js ger handlingarna (H) så att modulerna inte
 // importerar varandra i cirkel.
-import { g, V, PAL, rect, px, panel, band, knapp, knappRita, zon, skriv, stycke, textW, wrap, LINE, stapel, prick, pek } from './skarm.js';
+import { g, V, PAL, rect, px, panel, band, knapp, knappRita, zon, skriv, stycke, textW, wrap, LINE, stapel, prick, pek, zonAntal, klippZoner } from './skarm.js';
 import * as RT from './ritning.js';
 import { S, spara, ager, kostStuga, kostKok, kostBorr, byggStuga, kopKok, kopBorr, bodInne, bodTak, bodTakt, bodSkorda, harBorr, harLampa, harBagge, startlager, gavaKlar, taGava, svitNu, svitBonus, idag, upplast } from './lager.js';
 import { STUGOR, KOK, BORRAR, BORRSTEG, LAMPOR, BAGGAR, VAPEN, EGEN, KOP, KOPORDNING, GAVOR, LAGER, MILJO, ANTAL_LAGER, STARTLAGER } from './data.js';
@@ -40,6 +40,26 @@ function ram(w, h, titel, o = {}) {
 function xKryss(cx, cy) { for (let i = -2; i <= 2; i++) { px(cx + i, cy + i, PAL.vit); px(cx + i, cy - i, PAL.vit); } }
 const ink = PAL.ink, ink2 = PAL.ink2;
 function pips(x, y, n, max = 5, f = PAL.gul1) { for (let i = 0; i < max; i++) { rect(x + i * 6, y, 5, 5, PAL.kontur); rect(x + i * 6 + 1, y + 1, 3, 3, i < n ? f : PAL.sten1); } }
+// en rullande yta: dra med fingret. rulla() före innehållet (→ förskjutning), rullaSlut() efter.
+function rulla(x, y, w, h, total) {
+  const d = R.data, max = Math.max(0, total - h);
+  d.sy = Math.max(0, Math.min(max, d.sy || 0));
+  if (max > 0 && pek.ner && pek.drag && pek.x0 >= x && pek.x0 < x + w && pek.y0 >= y && pek.y0 < y + h) {
+    if (d.sy0 == null) d.sy0 = d.sy;
+    d.sy = Math.max(0, Math.min(max, d.sy0 - (pek.y - pek.y0))); pek.rullar = true;
+  } else if (!pek.ner) d.sy0 = null;
+  g.save(); g.beginPath(); g.rect(x - 4, y, w + 8, h); g.clip();
+  return { dy: -Math.round(d.sy), fran: zonAntal(), x, y, w, h, max };
+}
+function rullaSlut(r) {
+  g.restore();
+  klippZoner(r.fran, r.y, r.y + r.h);
+  if (r.max > 0) {   // rullningslist och en skugga som visar att det finns mer
+    const d = R.data, lh = Math.max(12, Math.round(r.h * r.h / (r.h + r.max))), ly = r.y + Math.round((r.h - lh) * (d.sy / r.max));
+    rect(r.x + r.w + 3, r.y, 2, r.h, PAL.pap2); rect(r.x + r.w + 3, ly, 2, lh, PAL.tra2);
+    if (d.sy < r.max) { g.globalAlpha = 0.5; rect(r.x - 2, r.y + r.h - 3, r.w + 4, 3, PAL.pap3); g.globalAlpha = 1; }
+  }
+}
 function rad(x, y, w, h, nere = false) { rect(x, y, w, h, nere ? PAL.pap2 : PAL.pap1); rect(x, y, w, 1, PAL.pap3); rect(x, y + h - 1, w, 1, PAL.pap3); }
 
 // ---------- ritningen ----------
@@ -175,21 +195,29 @@ const RUTA = {
 
   // ===== butiken =====
   butik() {
-    const r = ram(240, Math.min(V.H - V.top - V.bot - 20, 340), T(['Shop', 'Butik']), { bandFarg: PAL.rod2 });
-    let y = r.iy;
+    const maxH = V.H - V.top - V.bot - 24, tw = 0;
+    const r0w = Math.min(240, V.W - 12), iw = r0w - 20, textB = iw - 84;
+    // radernas höjd efter hur många rader texten blir
+    const hojd = (k) => { const p = KOP[k], n = wrap(T(p.text), textB).length; return Math.max(p.forbruk ? 34 : 44, 18 + n * LINE + 4) + (k === 'allt' ? 4 : 0); };
+    const not = T(['No subscriptions. Bundles follow your Apple account; glimmer packs are used up. The whole cave can be beaten for free.', 'Inga prenumerationer. Paketen följer ditt Apple-konto, glimmerpaketen förbrukas. Hela grottan går att klara gratis.']);
+    const total = KOPORDNING.reduce((a, k) => a + hojd(k) + 4, 0) + 26 + wrap(not, iw).length * LINE + 4;
+    const r = ram(r0w, Math.min(maxH, total + 32), T(['Shop', 'Butik']), { bandFarg: PAL.rod2 });
+    const R2 = rulla(r.ix - 2, r.iy + 8, r.iw + 4, r.h - 32, total);
+    let y = r.iy + 8 + R2.dy;
     for (const k of KOPORDNING) {
-      const p = KOP[k], ag = ager(k), stor = k === 'allt', h = stor ? 62 : p.forbruk ? 40 : 52;
+      const p = KOP[k], ag = ager(k), stor = k === 'allt', h = hojd(k);
       rect(r.ix - 2, y, r.iw + 4, h, PAL.kontur); rect(r.ix - 1, y + 1, r.iw + 2, h - 2, stor ? PAL.gul0 : PAL.pap1); rect(r.ix - 1, y + 1, r.iw + 2, 1, PAL.vit);
       g.drawImage(kopIkon(k), r.ix + 2, y + 5);
       skriv(T(p.namn), r.ix + 20, y + 4, { color: ink });
-      if (p.basta && !ag) { const s = T(['Best value', 'Bäst värde']), w = textW(s) + 6; rect(r.ix + r.iw - w, y + 3, w, 10, PAL.rod1); skriv(s, r.ix + r.iw - w / 2, y + 4, { align: 'c', color: PAL.vit }); }
-      stycke(T(p.text), r.ix + 20, y + 15, r.iw - 84, { color: ink2 });
+      if (p.basta && !ag) { const s2 = T(['Best value', 'Bäst värde']), w = textW(s2) + 6; rect(r.ix + r.iw - w, y + 3, w, 10, PAL.rod1); skriv(s2, r.ix + r.iw - w / 2, y + 4, { align: 'c', color: PAL.vit }); }
+      stycke(T(p.text), r.ix + 20, y + 16, textB, { color: ink2 });
       const pris = ag ? T(['Owned', 'Köpt']) : H.pris?.(k) || p.usd;
       knapp('kop_' + k, r.ix + r.iw - 60, y + h - 24, 60, 20, pris, () => H.kop?.(k), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
       y += h + 4;
     }
     knapp('aterstall', r.ix, y + 2, r.iw, 20, T(['Restore purchases', 'Återställ köp']), () => H.aterstall?.(), { farg: 'tra' });
-    stycke(T(['No subscriptions. Bundles follow your Apple account; glimmer packs are used up. The whole cave can be beaten for free.', 'Inga prenumerationer. Paketen följer ditt Apple-konto, glimmerpaketen förbrukas. Hela grottan går att klara gratis.']), r.ix, y + 26, r.iw, { color: PAL.pap4, align: 'c' });
+    stycke(not, r.ix, y + 26, r.iw, { color: PAL.pap4, align: 'c' });
+    rullaSlut(R2);
   },
 
   // ===== dagens gåva och svit =====
@@ -283,7 +311,7 @@ const RUTA = {
     const r = ram(236, Math.min(V.H - V.top - V.bot - 24, 330), T(['Weekly top list', 'Veckans topplista']), { bandFarg: PAL.gul2 });
     const tp = H.topp?.();
     let y = r.iy;
-    stycke(T(['Best daily dive this week. Same cave for everyone.', 'Veckans bästa dagliga dykning. Samma grotta för alla.']), r.ix, y, r.iw, { color: ink2, align: 'c' });
+    stycke(T(['Best daily dive this week. Same cave for everyone.', 'Veckans bästa dagliga dykning. Samma grotta för alla.']), r.ix + 4, y, r.iw - 26, { color: ink2, align: 'c' });
     y += 24;
     if (!tp) { skriv(T(['Loading…', 'Hämtar …']), V.W / 2, y + 10, { align: 'c', color: PAL.pap4 }); }
     else {

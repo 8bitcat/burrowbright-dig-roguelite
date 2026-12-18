@@ -63,7 +63,7 @@ for (let i = 0; i < 4; i++) { const z = await ev(() => window.__R.namn); if (!z)
 await shot('byn-guide-kok');
 
 // ---------- en spelare som kommit en bit ----------
-await ev(() => { const S = window.__S; Object.assign(S, { glimmer: 2840, djupast: 5, besegrad: 4, dyk: 9, klaraDyk: 7 }); S.stugor.smedja = 2; S.stugor.stall = 1; S.stugor.bod = 2; S.svit = { n: 4, sista: new Date().toISOString().slice(0, 10), bast: 4, forlat: '' }; S.guide.klar = true; S.kok.liv = 2; S.kok.skada = 1; S.erbj.ladaSedd = true; S.erbj.borr = true; while (window.__R.namn) window.__stang(); });
+await ev(() => { window.__D.aktiv = false; window.__G.var = 'byn'; const S = window.__S; Object.assign(S, { glimmer: 2840, djupast: 5, besegrad: 4, dyk: 9, klaraDyk: 7 }); S.stugor.smedja = 2; S.stugor.stall = 1; S.stugor.bod = 2; S.svit = { n: 4, sista: new Date().toISOString().slice(0, 10), bast: 4, forlat: '' }; S.guide.klar = true; S.kok.liv = 2; S.kok.skada = 1; S.erbj.ladaSedd = true; S.erbj.borr = true; while (window.__R.namn) window.__stang(); });
 await shot('byn-vana', 600);
 for (const [r, d] of [['forbered', {}], ['stuga', { k: 'kok' }], ['stuga', { k: 'bod' }], ['stuga', { k: 'smedja' }], ['stuga', { k: 'stall' }], ['butik', {}], ['gava', {}], ['karta', {}], ['vanner', {}], ['kod', { s: '12' }], ['topp', {}], ['dagens', {}], ['install', {}], ['sprak', {}], ['fler', {}], ['erbjudande', { k: 'gravarlada' }], ['notis', {}], ['paus', {}]]) {
   await ev(([r, d]) => { while (window.__R.namn) window.__stang(); window.__visa(r, d); }, [r, d]);

@@ -1,0 +1,36 @@
+{
+ "store": {
+  "name": "Burrowbright: Gali Roguelite",
+  "subtitle": "Survivor Roguelike Gua RPG",
+  "promo": "Kegelapan terbangun di bawah padang rumput. Pandu Pim si tikus tanah melewati dua belas lapisan bercahaya, pilih kekuatan baru tiap level dan kalahkan penjaganya.",
+  "description": "Di bawah padang rumput Burrowbright, kegelapan telah terbangun dan merayap naik ke desa tikus tanah. Kamu adalah Pim, penggali terkecil di desa, dengan lampu kepala berbintik dan bor yang bisa dibangun ulang. Setiap penyelaman masuk sedikit lebih dalam.\n\nGESER UNTUK MENGGALI, BOR YANG MENYERANG\nGeser di mana saja dengan satu jempol untuk menggerakkan Pim. Bor menusuk makhluk terdekat dengan sendirinya, dan lingkaran cahaya lampumu menjaga kegelapan tetap jauh. Kumpulkan kilau untuk mengisi bar, dan di setiap level baru pilih satu dari tiga peningkatan: Akar Berduri, Katapel Kerikil, Hantaman Tanah, Ngengat Percik, Serpihan Kristal, dan banyak lagi.\n\nDUA BELAS LAPISAN, EMPAT PENJAGA\nTerowongan Akar, Gua Kristal, Gua Jamur Cahaya, dan terakhir Inti Menyala. Saat waktu habis, penjaga lapisan datang: cacing raksasa yang menggali di bawahmu, laba-laba kilap yang melempar serpihan, raksasa jamur, dan Raja Bara. Kalahkan dia, lalu gali lebih dalam atau pulang membawa temuanmu.\n\nBANGUN DESA\nDi rumah, kilau yang kamu bawa naik membeli peningkatan permanen di Dapur Nenek, bor baru di Pandai Besi, dan teman kumbang di Kandang Kumbang. Gubuk Jamur menumbuhkan kilau saat kamu pergi. Peta lapisan menunjukkan setiap lapisan yang sudah kamu terangi dan penjaga berikutnya yang menunggu di bawah.\n\nGUA BARU SETIAP HARI\nPenyelaman harian adalah gua yang sama untuk semua orang, dengan peringkat mingguan. Hadiah harian dengan tujuh kartu dan rentetan yang pemaaf: lewat satu hari pun tetap dihitung. Teman kumbang baru bergabung di hari ke-3, 7, dan 14 berturut-turut.\n\nGALI BERSAMA TEMAN\nTukar kode teman enam digit dan lihat seberapa dalam teman-temanmu di penyelaman hari ini. Tanpa akun, tanpa chat.\n\nPixel art buatan tangan yang hangat, musik dan suara yang dibuat khusus untuk game ini, dan penyelaman singkat yang pas untuk waktu minum kopi.\n\nGratis dimainkan, tanpa iklan, tanpa timer energi, dan tanpa pelacakan. Seluruh gua bisa ditamatkan tanpa membayar. Pembelian opsional: Peti Penggali, Gubuk Jamur Ganda, Bor Kristal, Paket Seluruh Liang, dan paket kilau.\n\n15 bahasa: Inggris, Swedia, Jerman, Prancis, Spanyol, Italia, Portugis, Belanda, Denmark, Norwegia, Finlandia, Polandia, Turki, Indonesia, dan Melayu.",
+  "keywords": "mol,menggali,pixel,petualangan,aksi,arkade,pahlawan,penambang,offline,dungeon,bertahan,game",
+  "whatsNew": "Penyelaman pertama ke Burrowbright. Selamat datang, Pim!"
+ },
+ "iap": {
+  "allt": [
+   "Paket Seluruh Liang",
+   "Semua paket: Pijar, gubuk, bor"
+  ],
+  "gravarlada": [
+   "Peti Penggali",
+   "Pijar, 1.500 kilau, pilihan ekstra"
+  ],
+  "dubbelbod": [
+   "Gubuk Jamur Ganda",
+   "Gubuk tumbuh dua kali lebih cepat"
+  ],
+  "kristallborr": [
+   "Bor Kristal",
+   "Bor baru dengan lima peningkatan"
+  ],
+  "skattkista": [
+   "Peti Harta",
+   "40.000 kilau"
+  ],
+  "glimmerpung": [
+   "Kantong Kilau",
+   "2.000 kilau"
+  ]
+ }
+}
