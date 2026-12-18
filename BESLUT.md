@@ -19,3 +19,4 @@
 - 2026-12-18 Likhetskoll: högst 10 % mot våra andra spel (pixel-heroes-forslag) utan hjälpfilerna, gränsen är 30 %.
 - 2026-12-18 Guiden kortades från 11 till 6 steg (grundregel 1c: 3–6 steg): GRÄV!, GRÄV! i förberedelsen, dra (glimmertexten ihop), välj kort, Mormors kök och svampboden (skördatexten ihop). Vaktens, hemvägens, köpets och skördens egna steg togs bort; knapparna har tydliga namn. Bygge 2 görs för att få med det.
 - 2026-12-18 Smedjans Bygg ut-knapp täckte en del av stängkrysset. Rättat i koden (raden flyttad 12 bildpunkter ner) och går ut som självuppdatering 1.0.1 när 1.0 är godkänd, så att inskicket inte väntar på ett nytt bygge och nya skärmbilder.
+- 2026-12-18 Inskickad: 1.0 bygge 2, reviewSubmission a59e07a1-d9e9-4d49-abd2-493ff50ec55d (WAITING_FOR_REVIEW), AFTER_APPROVAL, med alla 6 köp i samma inskick. Skärmbilder på 15 språk (iPhone 6,9", 6,5" och iPad 13"). Carl står som INVITED i TestFlight (inbjudan skickad igen).

@@ -2,7 +2,10 @@
 
 ## Läget
 - **App Store Connect:** Apple ID 6849147299, bundle `io.eightbitcat.burrowbright`, SKU burrowbright, App ID-prefix 2767S8255F.
-  Version 1.0 med bygge 1 kopplat. Bygge 1 är VALID och IN_BETA_TESTING i den interna gruppen «Intern» (Carl inbjuden).
+  **1.0 bygge 2 är inskickad** (reviewSubmission a59e07a1-d9e9-4d49-abd2-493ff50ec55d, WAITING_FOR_REVIEW 18 dec 16:32, AFTER_APPROVAL)
+  med 6 köp. Bygge 1 och 2 är IN_BETA_TESTING i gruppen «Intern». Carl står som INVITED (inbjudan skickad igen).
+- **Väntar på 1.0.1 (självuppdatering efter godkännandet):** smedjans Bygg ut-knapp täckte stängkrysset (rättat i master,
+  db49906). Släpp med `node tools/slapp.mjs 1.0.1 "Smedjan"` när 1.0 är READY_FOR_SALE.
 - **Köp (6, READY_TO_SUBMIT, 15 språk, granskningsbild):** allt $12.99, gravarlada $1.99 (startpaket G2), dubbelbod $4.99,
   kristallborr $7.99 (engångsköp), skattkista $19.99 och glimmerpung $0.99 (förbrukningsköp). Följer med 1.0 i samma
   reviewSubmission (`node app/tools/asc-app.mjs skicka`).
