@@ -1,0 +1,7 @@
+2026-12-18 14:21:34,15 bw_start.cmd job-000245 
+C:\Users\palss\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.1-full_build\bin\ffmpeg.exe
+C:\Windows\System32\nvidia-smi.exe
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+job-000245 kör på kingensdator:0, stoppvakt 3 min: C:\Program Files\Git\bin\bash.exe /d/GamesProjects/ai-ljud/bw_kedja.sh
+köns rad: 73 (jobb job-000245 via kor)
+14:21:36 start gen_bw_musik.py byn  -> ut-bw-musik-byn.log
