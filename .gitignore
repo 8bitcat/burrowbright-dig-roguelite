@@ -7,3 +7,4 @@ build/
 *.log
 *.ipa
 node_modules/
+shots/

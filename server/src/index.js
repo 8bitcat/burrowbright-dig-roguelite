@@ -29,7 +29,7 @@ const TOKEN_RE = /^[0-9a-f]{64,200}$/i;
 const DAG_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MIN = 60e3, H = 3600e3, DAG = 24 * H;
 const MAX_VANNER = 30, INNE = 5 * MIN;
-const TB1 = 3 * DAG, TB2 = 7 * DAG, GLOM = 180 * DAG;
+const TB1 = 3 * DAG, TB2 = 7 * DAG, TB3 = 14 * DAG, GLOM = 180 * DAG;
 const PER_VARV = 40; // gratisnivån: högst 50 utgående anrop per körning
 
 const TITEL = 'Burrowbright';
@@ -52,14 +52,41 @@ const TEXT = {
     id: (n, t) => `${n} baru saja mencapai lapisan ${t} di galian hari ini. Bisa melewatinya?`,
     ms: (n, t) => `${n} baru sahaja sampai lapisan ${t} dalam galian hari ini. Boleh potong?`,
   },
+  // «vi saknar dig» (grundregel 15): steg 1 efter 3 dagar, 2 efter 7, 3 efter 14. Spelet ger en välkommen-tillbaka-gåva.
   tillbaka: {
-    en: () => 'The mushroom shed is full of glimmer, and the dark is creeping up again. Pim needs you!',
-    sv: () => 'Svampboden är full av glimmer, och mörkret kryper uppåt igen. Pim behöver dig!',
+    en: () => 'The mushroom shed is full of glimmer, and Granny has a welcome-back gift for you. Pim misses you!',
+    sv: () => 'Svampboden är full av glimmer, och mormor har en välkommen-tillbaka-gåva till dig. Pim saknar dig!',
+    de: () => 'Der Pilzschuppen ist voller Glimmer, und Oma hat ein Willkommensgeschenk für dich. Pim vermisst dich!',
+    fr: () => 'La cabane à champignons déborde d\'éclats, et Mamie a un cadeau de retour pour toi. Pim s\'ennuie de toi !',
+    es: () => 'El cobertizo de setas está lleno de destellos y la abuela tiene un regalo de bienvenida. ¡Pim te echa de menos!',
+    it: () => 'Il capanno dei funghi è pieno di bagliori e la nonna ha un regalo di bentornato. Pim sente la tua mancanza!',
+    pt: () => 'O galpão de cogumelos está cheio de brilho e a vovó tem um presente de boas-vindas. O Pim sente sua falta!',
+    nl: () => 'De paddenstoelenschuur zit vol glinsters en oma heeft een welkom-terug-cadeau. Pim mist je!',
+    da: () => 'Svampeskuret er fuldt af glimmer, og mormor har en velkommen-tilbage-gave til dig. Pim savner dig!',
+    nb: () => 'Soppboden er full av glimmer, og mormor har en velkommen-tilbake-gave til deg. Pim savner deg!',
+    fi: () => 'Sienivaja on täynnä kimallusta, ja mummolla on sinulle tervetuliaislahja. Pim kaipaa sinua!',
+    pl: () => 'Grzybowa szopa jest pełna blasku, a babcia ma dla ciebie prezent na powitanie. Pim tęskni!',
+    tr: () => 'Mantar kulübesi pırıltıyla dolu ve büyükanne sana hoş geldin hediyesi hazırladı. Pim seni özledi!',
+    id: () => 'Gudang jamur penuh kilau, dan Nenek punya hadiah selamat datang untukmu. Pim merindukanmu!',
+    ms: () => 'Bangsal cendawan penuh kilauan, dan Nenek ada hadiah selamat kembali untukmu. Pim rindu kamu!',
   },
 };
 const text = (typ, sprak, ...a) => (TEXT[typ][sprak] || TEXT[typ].en)(...a);
 // veckan (måndag–söndag) som 'YYYY-MM-DD' för måndagen, räknat på spelarens kalenderdag
 function veckaAv(dag) { const d = new Date(dag + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
+
+// ---------- App Store Server Notifications V2 (G6) ----------
+const b64url = (s) => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0))); };
+const jwsBody = (jws) => { const p = String(jws || '').split('.'); if (p.length !== 3) return null; try { return JSON.parse(b64url(p[1])); } catch { return null; } };
+function asnLas(t) {
+  let d; try { d = JSON.parse(t); } catch { return null; }
+  const p = jwsBody(d && d.signedPayload);
+  if (!p || typeof p.notificationType !== 'string') return null;
+  const tr = jwsBody(p.data && p.data.signedTransactionInfo) || {};
+  const s = (v, n = 80) => (v == null ? null : String(v).slice(0, n));
+  return { uuid: s(p.notificationUUID), typ: s(p.notificationType, 40), sub: s(p.subtype, 40), miljo: s(p.data && p.data.environment, 20),
+    produkt: s(tr.productId), trans: s(tr.transactionId), orig: s(tr.originalTransactionId), pris: Number.isFinite(+tr.price) ? +tr.price : null, valuta: s(tr.currency, 3), land: s(tr.storefront, 3) };
+}
 
 // ---------- tvätt av indata ----------
 const heltal = (v, min, max) => Math.max(min, Math.min(max, Math.round(+v || 0)));
@@ -135,7 +162,7 @@ async function kompisPush(env, namn, tips, lista) {
   if (bort.length) await hubOf(env).glomToken(bort);
   return res;
 }
-// kom tillbaka-push (cron): en gång efter 3 dagar utan besök, en gång efter 7, sedan tyst
+// kom tillbaka-push (Durable Object-larm var 20:e minut): efter 3, 7 och 14 dagar utan besök, sedan tyst
 async function tillbaka(env, nu) {
   const hub = hubOf(env);
   await hub.rensa(nu);
@@ -185,9 +212,20 @@ export default {
         if (!ID_RE.test(id)) return svar({ ok: false, fel: 'id', topp: [] }, 400);
         return svar(await hub.topp(id, dagOk(dag, nu) ? veckaAv(dag) : veckaAv(new Date(nu).toISOString().slice(0, 10)), nu));
       }
+      if (sok === '/test/asn') return svar({ ok: true, rader: await hub.asnLista() });
       return svar({ ok: false, fel: 'okänd adress' }, 404);
     }
     if (req.method !== 'POST') return svar({ ok: false, fel: 'metod' }, 405);
+    ctx.waitUntil(hub.vakt().catch(() => {}));
+    // köp och återbetalningar loggas (signaturkedjan verifieras inte än, så raden ger aldrig något i spelet)
+    if (sok === '/asn') {
+      const t = await req.text();
+      if (t.length > 60000) return svar({ ok: false }, 413);
+      const n = asnLas(t);
+      if (!n) return svar({ ok: false }, 400);
+      await hub.asn(n, nu);
+      return svar({ ok: true });
+    }
 
     let d;
     try { const t = await req.text(); if (t.length > 4000) return svar({ ok: false, fel: 'för stort' }, 413); d = JSON.parse(t); } catch { return svar({ ok: false, fel: 'trasig JSON' }, 400); }
@@ -269,7 +307,22 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS spelare_vecka ON spelare (vecka, vlager, vpoang);
       CREATE INDEX IF NOT EXISTS spelare_sedd ON spelare (sedd);
       CREATE INDEX IF NOT EXISTS spelare_token ON spelare (token);
-      CREATE TABLE IF NOT EXISTS vanner (a TEXT NOT NULL, b TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (a, b));`);
+      CREATE TABLE IF NOT EXISTS vanner (a TEXT NOT NULL, b TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (a, b));
+      CREATE TABLE IF NOT EXISTS kop (uuid TEXT PRIMARY KEY, t INTEGER NOT NULL, typ TEXT, sub TEXT, miljo TEXT, produkt TEXT,
+        trans TEXT, orig TEXT, pris REAL, valuta TEXT, land TEXT);`);
+  }
+  async asn(n, nu) {
+    this.sql.exec('INSERT OR IGNORE INTO kop (uuid, t, typ, sub, miljo, produkt, trans, orig, pris, valuta, land) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+      n.uuid || ('x' + nu), nu, n.typ, n.sub, n.miljo, n.produkt, n.trans, n.orig, n.pris, n.valuta, n.land);
+    this.sql.exec('DELETE FROM kop WHERE uuid IN (SELECT uuid FROM kop ORDER BY t DESC LIMIT -1 OFFSET 5000)');
+    return true;
+  }
+  async asnLista() { return this.rader('SELECT * FROM kop ORDER BY t DESC LIMIT 50'); }
+  // kom tillbaka-push via larm (kontot har inga lediga cron-triggers): startas av första POST, sedan var 20:e minut
+  async vakt() { if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now() + MIN); return true; }
+  async alarm() {
+    try { await tillbaka(this.env, Date.now()); }
+    finally { await this.ctx.storage.setAlarm(Date.now() + 20 * MIN); }
   }
   rader(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
   rad(q, ...a) { return this.rader(q, ...a)[0] || null; }
@@ -382,12 +435,12 @@ export class Hub extends DurableObject {
     this.sql.exec('DELETE FROM vanner WHERE a IN (SELECT kod FROM spelare WHERE sedd < ?) OR b IN (SELECT kod FROM spelare WHERE sedd < ?)', nu - GLOM, nu - GLOM);
     this.sql.exec('DELETE FROM spelare WHERE sedd < ?', nu - GLOM);
   }
-  // kom tillbaka: steg 1 efter 3 dagar utan besök, steg 2 efter 7, sedan tyst. Bara 17–20 i mottagarens egen tid.
+  // kom tillbaka: steg 1 efter 3 dagar utan besök, steg 2 efter 7, steg 3 efter 14, sedan tyst. Bara 17–20 i mottagarens egen tid.
   plan(nu, bara) {
-    return this.rader(`SELECT kod, token, sprak, tz, sedd, tb FROM spelare WHERE token IS NOT NULL AND tb < 2 AND sedd < ?
+    return this.rader(`SELECT kod, token, sprak, tz, sedd, tb FROM spelare WHERE token IS NOT NULL AND tb < 3 AND sedd < ?
       AND (tb_t IS NULL OR tb_t < ?) ORDER BY sedd LIMIT 2000`, nu - TB1, nu - TB1)
       .filter((r) => !bara || bara.includes(r.kod))
-      .map((r) => ({ kod: r.kod, token: r.token, sprak: r.sprak, tz: r.tz, steg: nu - r.sedd >= TB2 ? 2 : 1, tb: r.tb }))
+      .map((r) => ({ kod: r.kod, token: r.token, sprak: r.sprak, tz: r.tz, steg: nu - r.sedd >= TB3 ? 3 : nu - r.sedd >= TB2 ? 2 : 1, tb: r.tb }))
       .filter((r) => r.steg > r.tb)
       .filter((r) => { const h = lokal(nu, r.tz).h; return h >= 17 && h < 20; })
       .slice(0, PER_VARV);

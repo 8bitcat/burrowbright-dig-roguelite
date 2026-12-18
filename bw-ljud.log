@@ -5,3 +5,49 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 job-000245 kör på kingensdator:0, stoppvakt 3 min: C:\Program Files\Git\bin\bash.exe /d/GamesProjects/ai-ljud/bw_kedja.sh
 köns rad: 73 (jobb job-000245 via kor)
 14:21:36 start gen_bw_musik.py byn  -> ut-bw-musik-byn.log
+14:25:05 klar gen_bw_musik.py rc=0
+14:25:05 start gen_bw_musik.py rotter  -> ut-bw-musik-rotter.log
+14:26:08 klar gen_bw_musik.py rc=0
+14:26:08 start gen_bw_musik.py kristall  -> ut-bw-musik-kristall.log
+14:27:16 klar gen_bw_musik.py rc=0
+14:27:17 start gen_bw_musik.py karnan  -> ut-bw-musik-karnan.log
+14:28:19 klar gen_bw_musik.py rc=0
+14:28:19 start gen_bw_musik.py vakten  -> ut-bw-musik-vakten.log
+14:29:23 klar gen_bw_musik.py rc=0
+14:29:23 start gen_bw_sfx.py   -> ut-bw-sfx.log
+14:58:28 klar gen_bw_sfx.py rc=0
+14:58:28 start bw_valj.py auto -> ut-bw-valj.log
+music\byn.m4a           73.50 s  medel  -15.0 dB  topp  -0.6 dB  
+music\karnan.m4a        71.12 s  medel  -16.0 dB  topp  -1.1 dB  
+music\kristall.m4a      53.48 s  medel  -14.1 dB  topp  -1.0 dB  
+music\rotter.m4a        72.96 s  medel  -13.0 dB  topp  -0.8 dB  
+music\vakten.m4a        67.82 s  medel  -16.3 dB  topp  -1.2 dB  
+sfx\boss.m4a             1.69 s  medel  -13.8 dB  topp  -0.9 dB  
+sfx\bossdown.m4a         1.15 s  medel  -16.1 dB  topp  -1.2 dB  
+sfx\build.m4a            0.11 s  medel  -18.7 dB  topp  -1.2 dB  
+sfx\buy.m4a              0.90 s  medel  -26.7 dB  topp  -1.3 dB  
+sfx\close.m4a            0.28 s  medel  -25.0 dB  topp  -1.0 dB  
+sfx\collect.m4a          1.20 s  medel  -21.4 dB  topp  -1.7 dB  
+sfx\crystal.m4a          0.38 s  medel  -26.9 dB  topp  -1.5 dB  
+sfx\deeper.m4a           0.74 s  medel  -21.9 dB  topp  -1.0 dB  
+sfx\dig.m4a              0.13 s  medel  -28.6 dB  topp  -1.3 dB  
+sfx\gift.m4a             1.20 s  medel  -31.1 dB  topp  -1.1 dB  
+sfx\hit.m4a              0.13 s  medel  -29.8 dB  topp  -1.7 dB  
+sfx\hurt.m4a             0.40 s  medel  -11.2 dB  topp  -1.1 dB  
+sfx\lamp.m4a             0.37 s  medel  -32.4 dB  topp  -6.9 dB  
+sfx\levelup.m4a          1.20 s  medel  -22.0 dB  topp  -1.3 dB  
+sfx\lose.m4a             2.00 s  medel  -15.4 dB  topp  -1.1 dB  
+sfx\open.m4a             0.50 s  medel  -26.7 dB  topp  -1.6 dB  
+sfx\pim_glad.m4a         0.20 s  medel  -12.5 dB  topp  -1.0 dB  
+sfx\plop.m4a             0.08 s  medel  -21.2 dB  topp  -1.4 dB  
+sfx\pop.m4a              0.08 s  medel  -20.7 dB  topp  -1.0 dB  
+sfx\quake.m4a            0.19 s  medel  -14.8 dB  topp  -1.0 dB  
+sfx\spark.m4a            0.03 s  medel  -15.1 dB  topp  -1.6 dB  FÖR KORT?
+sfx\tap.m4a              0.08 s  medel  -25.1 dB  topp  -1.1 dB  
+sfx\unlock.m4a           1.80 s  medel  -24.2 dB  topp  -1.2 dB  
+sfx\warn.m4a             1.68 s  medel  -21.3 dB  topp  -1.5 dB  
+sfx\win.m4a              2.00 s  medel  -16.4 dB  topp  -1.0 dB  
+SAKNAS: inget | varningar: 1
+14:59:27 SLUT MED FEL: kontroll (kör om: ställ dig i kön och kör bw_start.cmd <jobb>; färdigt hoppas över)
+job-000245 klart (2273 s, grafikminne +8137 MB)
+2026-12-18 14:59:27,88 bw_start.cmd slut, kod 0 
