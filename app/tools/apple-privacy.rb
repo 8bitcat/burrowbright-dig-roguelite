@@ -1,4 +1,4 @@
-# App Privacy för Smartphone Empire och Console Empire i App Store Connect (inget officiellt API – går via Carls Apple
+# App Privacy för Burrowbright i App Store Connect (inget officiellt API – går via Carls Apple
 # ID-session, samma väg som imperium/app/tools/apple-privacy.rb och apple-webb.rb). Skickar ALDRIG ett lösenord: är
 # sessionen ute skriver skriptet SESSION_UTGANGEN och slutar – kör då /apple-inloggning (apple-inloggning.ps1 -Tyst).
 #   ruby app/tools/apple-privacy.rb [visa] [konsol]    visar det som står i App Store Connect nu
@@ -9,13 +9,16 @@
 # för att skicka notiser). Allt annat – sparningen, köpen – stannar på telefonen eller sköts av Apple.
 require 'spaceship'
 
-BUNDLE = 'io.eightbitcat.combhollowhive'
-# Combhollow Hive (1.0, 2026-12-13): kompisfunktionen skickar ett slumpat installations-id, smeknamn ur spelets lista,
-# rang, svit och dagens resultat till combhollow.8bitcat.io = User ID + Gameplay Content, för appens funktion, inte
-# kopplat till någon identitet (inga konton), ingen spårning. Statistiken läggs till med stats-server/tools/privacy-statistik.rb.
+BUNDLE = 'io.eightbitcat.burrowbright'
+# Burrowbright (1.0, 2026-12-18): kompisfunktionen och veckans topplista skickar ett slumpat installations-id, smeknamn ur
+# spelets lista, djupaste lager, svit och dagens/veckans resultat till burrowbright.8bitcat.io = User ID + Gameplay Content,
+# för appens funktion, inte kopplat till någon identitet (inga konton), ingen spårning. Apples serveraviseringar (ASN) ger
+# servern produkt, pris, land och transaktionsnummer för varje köp = Purchase History, för analys, inte kopplat till dig.
+# Statistiken läggs till med stats-server/tools/privacy-statistik.rb (körs EFTER satt, som ersätter allt).
 DEKLARATION = [
   { 'category' => 'GAMEPLAY_CONTENT', 'purposes' => %w[APP_FUNCTIONALITY], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
   { 'category' => 'USER_ID', 'purposes' => %w[APP_FUNCTIONALITY], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
+  { 'category' => 'PURCHASE_HISTORY', 'purposes' => %w[ANALYTICS], 'data_protections' => %w[DATA_NOT_LINKED_TO_YOU] },
 ].freeze
 
 IDFIL = File.join(Dir.home, '.secrets', 'apple-id.txt')

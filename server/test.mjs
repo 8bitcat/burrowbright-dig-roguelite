@@ -72,7 +72,7 @@ try {
   check(!till.includes(C.kod), 'C får ingen push (tysta timmar 22–08 hos C)');
   check(!till.includes(D.kod), 'D får ingen push (ingen pushkod)');
   const tB = (d1.push || []).find((x) => x.kod === B.kod)?.text;
-  check(tB === "Foggy Owl solved today's case with 2 hints. Can you beat that?", `engelsk text till B: «${tB}»`);
+  check(tB === "Foggy Owl just reached layer 3 in today's dive. Can you dig past them?", `engelsk text till B: «${tB}»`);
   const bl2 = await get(`/vanner?id=${B.id}&dag=${idag}`);
   const a2 = bl2.vanner.find((x) => x.kod === A.kod);
   check(a2 && a2.idag && a2.idag.stjarnor === 3 && a2.idag.tips === 2 && a2.idag.ledtradar === 7 && a2.idag.t > 0 && a2.streak === 5 && a2.rang === 2, 'B ser A:s resultat i dag (stjärnor, tips, ledtrådar, t) + streak och rang');
@@ -88,7 +88,7 @@ try {
   const G = await ny('Copper Hare', 'en', TZ_DAG);
   await post('/van', { id: G.id, kod: F.kod });
   const d5 = await post('/dag', { id: G.id, dag: idag, stjarnor: 3, tips: 1, ledtradar: 2, nyckel, torr: true });
-  check(d5.push?.[0]?.text === 'Copper Hare löste dagens fall med 1 tips. Klarar du det?', `svensk text till F: «${d5.push?.[0]?.text}»`);
+  check(d5.push?.[0]?.text === 'Copper Hare nådde precis lager 3 i dagens dykning. Hinner du förbi?', `svensk text till F: «${d5.push?.[0]?.text}»`);
   check((await post('/dag', { id: G.id, dag: idag, stjarnor: 3, tips: 1, ledtradar: 2 })).ok, '/dag utan testnyckel svarar { ok }');
 
   // ---- ta bort en kompis ----
@@ -103,18 +103,20 @@ try {
   check(sista.ok === false && sista.fel === 'full' && (await get(`/vanner?id=${M.id}`)).vanner.length === 30, "den 31:a kompisen nekas (fel:'full'), listan har 30");
 
   // ---- kom tillbaka-push (torrkörning av cronens plan, bara testkoderna) ----
-  // F (pushkod, klockan 12 hos F nu) hörs inte av. Planen provas vid 17:30 hos F efter 3, 7 och 10 dagar.
+  // F (pushkod, klockan 12 hos F nu) hörs inte av. Planen provas vid 17:30 hos F efter 3, 7 och 14 dagar.
   const kl1730 = (dagar) => { const t = new Date(nu + dagar * DAG); t.setUTCHours(0, 30, 0, 0); return t.getTime() + ((17 + TZ_DAG / 60 + 24) % 24) * H + DAG; };
   const koder = [F.kod, G.kod];
   const plan = async (vid) => (await post('/test/tillbaka', { nyckel, nu: vid, koder })).plan || [];
   check((await plan(nu + H)).length === 0, 'nyss sedd: ingen kom tillbaka-push');
   check((await plan(kl1730(3) + 5 * H)).length === 0, 'efter 3 dagar men 22:30 hos mottagaren: ingen push');
   const p3 = await plan(kl1730(3));
-  check(p3.length === 1 && p3[0].kod === F.kod && p3[0].steg === 1 && p3[0].text.includes('Bläckhornet'), `efter 3 dagar, 17:30: en push till F på svenska («${p3[0]?.text}»)`);
+  check(p3.length === 1 && p3[0].kod === F.kod && p3[0].steg === 1 && p3[0].text.includes('Pim saknar dig'), `efter 3 dagar, 17:30: en push till F på svenska («${p3[0]?.text}»)`);
   check((await plan(kl1730(4))).length === 0, 'dagen efter: ingen ny push');
   const p7 = await plan(kl1730(7));
-  check(p7.length === 1 && p7[0].kod === F.kod && p7[0].steg === 2, 'efter 7 dagar: den andra (sista) pushen');
-  check((await plan(kl1730(11))).length === 0 && (await plan(kl1730(20))).length === 0, 'sedan tyst (dag 11 och dag 20)');
+  check(p7.length === 1 && p7[0].kod === F.kod && p7[0].steg === 2, 'efter 7 dagar: den andra pushen');
+  const p14 = await plan(kl1730(14));
+  check((await plan(kl1730(11))).length === 0 && p14.length === 1 && p14[0].steg === 3, 'efter 14 dagar: den tredje (sista) pushen, tyst dag 11');
+  check((await plan(kl1730(20))).length === 0, 'sedan tyst (dag 20)');
   check((await post('/test/tillbaka', { nyckel: 'fel', nu, koder })).status === 403, 'fel testnyckel nekas');
   await post('/reg', { id: F.id });
   const pN = await plan(kl1730(3));
