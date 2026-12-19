@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Nine'nin bugünkü görevleri",
   "Granny's task done! Collect it in the kitchen.": "Nine'nin görevi tamam! Mutfaktan al.",
   "Granny's chest!": "Nine'nin sandığı!",
+  "Cave-in! Keep moving!": "Göçük! Durma!",
 };

@@ -27,3 +27,8 @@
 - 2026-12-19 Översättningarna för 1.1 (128 + 3 texter) på alla 13 språk (e426ffa). i18n.mjs läser nu också texter med dubbla citattecken, som missades förut («Granny's tasks today»). Etiketterna Gåva/Meny skjuts isär när orden är långa (Geschenk).
 - 2026-12-19 1.1 släpps som självuppdatering först när 1.0 är READY_FOR_SALE, så att granskarna ser exakt det inskickade bygget. 1.0.1-fixen följer med i 1.1.
 - 2026-12-19 p6: nya App Store-bilder med rubrik i spelets pixeltypsnitt (tools/storerubrik.mjs), ljusaste striden först, ingen kortruta. Läggs upp som PPO-test efter släppet, inte som ny standard direkt.
+- 2026-12-19 Carl: «alldeles för lätt … nivå 2 måste bli mycket svårare … när man uppgraderat klarar man sig genom att bara stå still i mitten» och «svårare och komma fler monster». Ändrat för 1.1:
+  krypen har 2,5–2,7 gånger mer liv och kommer dubbelt så tätt från lager 2 (lager 1 nästan som förut), svärmar med öppning, tre elitkryp per lager, upp till 240 kryp.
+  Varje kryp biter för sig (0,7 s), förut bet alla tillsammans högst en gång per 0,6 s. Ras från lager 2 (sten med 0,9 s varning; står Pim still: 2–3 stenar ungefär varje sekund).
+  Spottare (miljöns tredje kryp, från lager 3 även en del av det andra). Mellanmålen kommer lika ofta som förut fast krypen är fler. Den som börjar djupare får lager × 4 gratiskort (förut × 1,5).
+  Simulering (tools/sim.mjs, ny `still`-flagga): boten som står still dör på lager 1 efter 30 s; boten som rör sig med kök 3–5 går ner till 55–65 % hälsa på lager 2 och faller ibland mot vakt 2.

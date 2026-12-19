@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Tugas Nenek hari ini",
   "Granny's task done! Collect it in the kitchen.": "Tugas Nenek selesai! Ambil di dapur.",
   "Granny's chest!": "Peti Nenek!",
+  "Cave-in! Keep moving!": "Runtuh! Terus bergerak!",
 };

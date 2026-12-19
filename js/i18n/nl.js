@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Oma's taken vandaag",
   "Granny's task done! Collect it in the kitchen.": "Oma's taak klaar! Haal hem op in de keuken.",
   "Granny's chest!": "Oma's kist!",
+  "Cave-in! Keep moving!": "Instorting! Blijf bewegen!",
 };

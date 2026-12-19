@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Bestemors oppdrag i dag",
   "Granny's task done! Collect it in the kitchen.": "Bestemors oppdrag klart! Hent det på kjøkkenet.",
   "Granny's chest!": "Bestemors kiste!",
+  "Cave-in! Keep moving!": "Ras! Ikke stå stille!",
 };

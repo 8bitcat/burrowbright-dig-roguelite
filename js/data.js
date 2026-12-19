@@ -8,29 +8,32 @@ export const MILJO = {
   svp: { namn: ['Glowshroom Grotto', 'Lyssvampsgrottan'], golv: 'svp', fiender: ['sporboll', 'svampis', 'snigel'], vakt: 'svampjatte', musik: 'kristall' },
   glo: { namn: ['The Glowing Core', 'Den glödande kärnan'], golv: 'glo', fiender: ['glodlarv', 'magmasnigel', 'gnista'], vakt: 'glodkung', musik: 'karnan' },
 };
-// lager 1–12: miljö, vaktens namn och hur svårt det är (h = fiendernas liv, n = hur många)
+// lager 1–12: miljö, vaktens namn och hur svårt det är (h = krypens liv, n = hur många, vh = vaktens liv)
 export const LAGER = [
   null,
-  { m: 'rot', vakt: ['Old Wormy', 'Gamle Masken'], h: 1.0, n: 1.0 },
-  { m: 'rot', vakt: ['Rootgnaw', 'Rotgnagaren'], h: 1.3, n: 1.12 },
-  { m: 'rot', vakt: ['Mother Loam', 'Mylla-Mor'], h: 1.6, n: 1.24 },
-  { m: 'kri', vakt: ['The Glitter Spider', 'Glitterspindeln'], h: 2.0, n: 1.32 },
-  { m: 'kri', vakt: ['Prism Widow', 'Prismaänkan'], h: 2.4, n: 1.42 },
-  { m: 'kri', vakt: ['Queen Shard', 'Drottning Skärva'], h: 2.8, n: 1.52 },
-  { m: 'svp', vakt: ['Puffcap the Big', 'Puffhatt den store'], h: 3.3, n: 1.6 },
-  { m: 'svp', vakt: ['Old Mossbeard', 'Gamle Mossaskägg'], h: 3.8, n: 1.7 },
-  { m: 'svp', vakt: ['The Spore King', 'Sporkungen'], h: 4.4, n: 1.8 },
-  { m: 'glo', vakt: ['Ember Beetle', 'Glödbaggen'], h: 5.0, n: 1.88 },
-  { m: 'glo', vakt: ['Cinder Lord', 'Askherren'], h: 5.7, n: 1.96 },
-  { m: 'glo', vakt: ['The Core Heart', 'Kärnhjärtat'], h: 6.5, n: 2.1 },
+// Carl 19 dec: «alldeles för lätt … nivå 2 måste bli mycket svårare … fler monster». Från lager 2 stiger liv och antal brant.
+  { m: 'rot', vakt: ['Old Wormy', 'Gamle Masken'], h: 1.0, n: 1.15, vh: 1.0 },
+  { m: 'rot', vakt: ['Rootgnaw', 'Rotgnagaren'], h: 3.3, n: 2.35, vh: 1.3 },
+  { m: 'rot', vakt: ['Mother Loam', 'Mylla-Mor'], h: 4.3, n: 2.55, vh: 1.6 },
+  { m: 'kri', vakt: ['The Glitter Spider', 'Glitterspindeln'], h: 5.5, n: 2.7, vh: 2.0 },
+  { m: 'kri', vakt: ['Prism Widow', 'Prismaänkan'], h: 6.0, n: 2.8, vh: 2.4 },
+  { m: 'kri', vakt: ['Queen Shard', 'Drottning Skärva'], h: 6.6, n: 2.9, vh: 2.8 },
+  { m: 'svp', vakt: ['Puffcap the Big', 'Puffhatt den store'], h: 7.3, n: 3.0, vh: 3.3 },
+  { m: 'svp', vakt: ['Old Mossbeard', 'Gamle Mossaskägg'], h: 8.0, n: 3.05, vh: 3.8 },
+  { m: 'svp', vakt: ['The Spore King', 'Sporkungen'], h: 8.7, n: 3.1, vh: 4.4 },
+  { m: 'glo', vakt: ['Ember Beetle', 'Glödbaggen'], h: 9.4, n: 3.15, vh: 5.0 },
+  { m: 'glo', vakt: ['Cinder Lord', 'Askherren'], h: 10.2, n: 3.2, vh: 5.7 },
+  { m: 'glo', vakt: ['The Core Heart', 'Kärnhjärtat'], h: 11.0, n: 3.3, vh: 6.5 },
 ];
 export const ANTAL_LAGER = 12;
 // Djupet (s4): efter lager 12 fortsätter grottan i den glödande kärnan, 12 % starkare kryp per lager
 export function lagerInfo(l) {
   if (l <= ANTAL_LAGER) return LAGER[l];
   const n = l - ANTAL_LAGER, B = LAGER[ANTAL_LAGER];
-  return { m: 'glo', vakt: ['Deep Guardian', 'Djupets vakt'], h: B.h * Math.pow(1.12, n), n: Math.min(2.8, B.n + n * 0.05), djupet: true };
+  return { m: 'glo', vakt: ['Deep Guardian', 'Djupets vakt'], h: B.h * Math.pow(1.12, n), vh: B.vh * Math.pow(1.12, n), n: Math.min(4.6, B.n + n * 0.08), djupet: true };
 }
+// spottarna: miljöns tredje kryp spottar mot Pim från lager 2 (så att det inte går att stå still i mitten)
+export const SPOTT = { loppa: 1, mal: 1, snigel: 1, gnista: 1 };
 export const STARTLAGER = [1, 4, 7, 10];   // man kan börja här när vakten ovanför är besegrad
 
 // ---------- fienderna (storlek i bildpunkter, fart i bildpunkter/s, liv, skada per beröring och sekund) ----------
@@ -179,6 +182,6 @@ export const GAVOR = [
 export const TID = { lager: 180, forsta: 95, dagens: 90 };
 // XP som behövs till nästa nivå
 // de tre första nivåerna går fort (m3): nivå 2 efter ungefär 9 s, nivå 3 efter 20 s, nivå 4 efter 35 s
-export const xpTill = (niva) => (niva <= 3 ? [0, 2, 5, 9][niva] : Math.round(5 + niva * 4 + niva * niva * 0.35));
+export const xpTill = (niva) => (niva <= 3 ? [0, 2, 5, 9][niva] : Math.round(5 + niva * 5 + niva * niva * 0.5));
 // glimmer man tar hem: ju djupare, desto mer per korn
 export const glimmerFaktor = (lager) => 1 + (lager - 1) * 0.22;

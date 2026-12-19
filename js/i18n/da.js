@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Mormors opgaver i dag",
   "Granny's task done! Collect it in the kitchen.": "Mormors opgave klaret! Hent den i køkkenet.",
   "Granny's chest!": "Mormors kiste!",
+  "Cave-in! Keep moving!": "Skred! Stå ikke stille!",
 };

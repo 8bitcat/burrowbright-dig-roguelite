@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Tarefas da Vovó hoje",
   "Granny's task done! Collect it in the kitchen.": "Tarefa da Vovó feita! Pegue na cozinha.",
   "Granny's chest!": "Baú da Vovó!",
+  "Cave-in! Keep moving!": "Desabamento! Não pare!",
 };

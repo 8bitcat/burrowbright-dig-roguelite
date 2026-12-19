@@ -1,7 +1,7 @@
 // Burrowbright – dykningen: Pim, krypen, vakten, vapnen, glimret och nivåerna. Bara simulering, ritas i dykvy.js.
 // Ett lager tar 3 minuter (första dykningen 95 s, dagens dykning 90 s per lager). Sedan kommer lagrets vakt.
 // Besegrad vakt: gå djupare eller vänd hem med fynden. Faller Pim flyr den hem och tappar 40 % av fynden.
-import { LAGER, MILJO, FIENDE, VAKT, VAPEN, EGEN, MAXNIVA, PLATSER, TID, LAMPOR, xpTill, glimmerFaktor, ANTAL_LAGER, lagerInfo, EVO, RELIKER } from './data.js';
+import { LAGER, MILJO, FIENDE, VAKT, VAPEN, EGEN, MAXNIVA, PLATSER, TID, LAMPOR, xpTill, glimmerFaktor, ANTAL_LAGER, lagerInfo, EVO, RELIKER, SPOTT } from './data.js';
 import { S, vapenPool, egenPool, extraVal, harRelik, baggSteg } from './lager.js';
 
 export const D = { aktiv: false };
@@ -34,11 +34,11 @@ export function startaDyk({ lager = 1, dagens = false, forsta = false, borr = nu
     vapen: { borr: { n: 1, cd: 0.4 } }, egen: {}, xp: 0, niva: 1,
     fiender: [], skott: [], fskott: [], moln: [], plock: [], fx: [], ringar: [], spar: [], vakt: null, varning: 0,
     bagge: { typ: S.val.bagge, x: -10, y: 6, cd: 0, skydd: S.val.bagge === 'pansar' ? (baggSteg('pansar') >= 3 ? 2 : 1) : 0, f: 0, steg: baggSteg(S.val.bagge) },
-    malar: [], rotVinkel: 0, spawnAck: 0, elit: [55, 120], svarm: [40, 95, 150], valKo: 0, val: null, idNr: 1, gratis: 0, autoGratis: false, valGratis: false, valKista: false, relikSkydd: 0, kistaGlimmer: 20, kistaKo: 0, valSerie: null, nivaFx: 0, nivaText: 0, kistaText: 0, slowmo: 0, kamT: 0, fallT: 0, dodade: {}, elitKistor: 0, forstaKorn: forsta, evoText: null, relikText: null, provBorr: !!borr,
+    malar: [], rotVinkel: 0, spawnAck: 0, elit: [55, 120], svarm: [40, 95, 150], ras: [], rasCd: 6, skadaKalla: {}, stilla: 0, ankare: { x: 0, y: 0 }, rasText: 0, rasSett: false, valKo: 0, val: null, idNr: 1, gratis: 0, autoGratis: false, valGratis: false, valKista: false, relikSkydd: 0, kistaGlimmer: 20, kistaKo: 0, valSerie: null, nivaFx: 0, nivaText: 0, kistaText: 0, slowmo: 0, kamT: 0, fallT: 0, dodade: {}, elitKistor: 0, forstaKorn: forsta, evoText: null, relikText: null, provBorr: !!borr,
     borr: borr || S.val.borr, borrsteg: S.borrsteg[borr || S.val.borr] || 0, styr: { x: 0, y: 0 }, skak: 0, ny: { forstaNiva: false }, efterVakt: 0, lugn: false, vaktKommer: false,
   });
   if (lager > 1) { // börjar man djupare får man lite startkraft (gratiskorten kan väljas åt en, m6)
-    D.vapen.lampa = { n: 1, cd: 0 }; D.niva = 1 + Math.round(lager * 1.5); D.valKo = Math.round(lager * 1.5); D.gratis = D.valKo;
+    D.vapen.lampa = { n: 1, cd: 0 }; D.niva = 1 + Math.round(lager * 4); D.valKo = Math.round(lager * 4); D.gratis = D.valKo;   // lika stark som den som dykt hela vägen ner
   }
   if (harRelik('start')) D.valKo++;
   if (S.extraKort > 0 && !dagens) { D.valKo += S.extraKort; D.kistaKo += S.extraKort; S.extraKort = 0; }   // kistan från Mormors uppdrag
@@ -95,11 +95,12 @@ export function uppdatera(dt) {
     D.gravt = (D.gravt || 0) + dt; if (D.gravt > 0.42) { D.gravt = 0; hand('grav'); }
   } else { p.vx = 0; p.vy = 0; p.f = 0; }
   p.x += p.vx * dt; p.y += p.vy * dt;
-  p.skydd = Math.max(0, p.skydd - dt); p.ont = Math.max(0, p.ont - dt); p.slag = Math.max(0, p.slag - dt);
+  p.skydd = Math.max(0, p.skydd - dt); p.ont = Math.max(0, p.ont - dt); p.ontLjud = Math.max(0, (p.ontLjud || 0) - dt); p.slag = Math.max(0, p.slag - dt);
   if (D.laka) p.hp = Math.min(p.max, p.hp + D.laka * dt);
   D.skak = Math.max(0, D.skak - dt * 6);
 
   spawna(dt);
+  rasUppdatera(dt);
   vaktUppdatera(dt);
   fienderUppdatera(dt);
   vapenUppdatera(dt);
@@ -113,6 +114,35 @@ export function uppdatera(dt) {
   if (D.varning > 0) { D.varning -= dt; if (D.varning <= 0 && !D.vakt) skapaVakt(); }
   if (D.valKo > 0 && D.laget === 'spel' && !(D.nivaFx > 0) && !(D.kistaText > 0.5)) oppnaVal();
   if (p.hp <= 0) { D.laget = 'faller'; D.fallT = 0; p.hp = 0; D.skak = 1.2; hand('faller'); }
+}
+// Ras (Carl 19 dec: «klarar sig genom att bara stå still i mitten»): från lager 2 faller stenar där Pim står.
+// En blinkande ring varnar 0,9 s innan. Står Pim still faller de oftare och flera på en gång.
+function rasUppdatera(dt) {
+  const p = D.pim;
+  if (Math.hypot(p.x - D.ankare.x, p.y - D.ankare.y) > 26) { D.ankare = { x: p.x, y: p.y }; D.stilla = 0; } else D.stilla += dt;
+  D.rasText = Math.max(0, D.rasText - dt);
+  for (const r of D.ras) {
+    r.t += dt;
+    if (r.t >= 0 && !r.gjord) {
+      r.gjord = true;
+      D.ringar.push({ x: r.x, y: r.y, r: r.r, t: 0, max: 0.3, skada: r.skada, fiende: true, kalla: 'ras' });
+      for (let i = 0; i < 8; i++) D.fx.push({ x: r.x + slump(-4, 4), y: r.y, vx: slump(-50, 50), vy: slump(-60, -10), t: 0, max: slump(0.3, 0.55), farg: valjEn(['#96643c', '#74482c', '#5a5048']), g: 160, st: 2 });
+      D.skak = Math.max(D.skak, 0.8); hand('ras');
+    }
+  }
+  D.ras = D.ras.filter((r) => r.t < 0.05);
+  if (D.lager < 2 || D.lugn || D.efterVakt > 0) return;
+  D.rasCd -= dt;
+  if (D.rasCd > 0) return;
+  const still = D.stilla > 1.6, L = Math.min(D.lager, 16);
+  D.rasCd = still ? Math.max(0.9, 1.6 - L * 0.05) : Math.max(2.2, 5 - L * 0.25);
+  const antal = still ? 2 + (D.lager >= 6 ? 1 : 0) : 1, skada = (still ? 12 : 8) + D.lager * 3;
+  for (let i = 0; i < antal; i++) {
+    // när Pim rör sig siktar varannan sten dit Pim är på väg (det går inte att gå i samma cirkel hela tiden)
+    const a = rnd() * TAU, off = i === 0 ? 0 : slump(14, 30), fram = !still && rnd() < 0.5 ? 0.8 : 0;
+    D.ras.push({ x: p.x + p.vx * fram + Math.cos(a) * off, y: p.y + p.vy * fram + Math.sin(a) * off, r: 14, t: -0.9, skada });
+  }
+  if (!D.rasSett) { D.rasSett = true; D.rasText = 2.6; }
 }
 // a5: Pim snurrar, lampan flimrar och slocknar, och Pim gräver ner sig. Sedan resultatet.
 export const FALL_TID = 1.3;
@@ -128,12 +158,12 @@ function fallUppdatera(dt) {
 function spawna(dt) {
   if (D.lugn) return;
   const L = lagerInfo(D.lager), miljo = MILJO[miljoFor(D.lager)], andel = Math.min(1, D.t / D.lagerTid);
-  let takt = (1.7 + andel * 2.8) * L.n * (D.forsta ? 0.85 : 1);
-  if (D.vakt) takt *= 0.35;
+  let takt = (2.2 + andel * 4.2) * L.n * (D.forsta ? 0.6 : 1) * startMjuk(andel);
+  if (D.vakt) takt *= 0.55;
   D.spawnAck += takt * dt;
   while (D.spawnAck >= 1) {
     D.spawnAck -= 1;
-    if (D.fiender.length >= 170) break;
+    if (D.fiender.length >= 240) break;
     const v = rnd(), typ = andel < 0.3 ? (v < 0.8 ? miljo.fiender[0] : miljo.fiender[1]) : andel < 0.66 ? (v < 0.45 ? miljo.fiender[0] : v < 0.85 ? miljo.fiender[1] : miljo.fiender[2]) : (v < 0.3 ? miljo.fiender[0] : v < 0.62 ? miljo.fiender[1] : miljo.fiender[2]);
     nyFiende(typ, ...kantPunkt());
   }
@@ -141,8 +171,9 @@ function spawna(dt) {
     if (D.elit.length && D.t >= D.elit[0] * (D.lagerTid / 180)) { D.elit.shift(); nyFiende(valjEn(miljo.fiender), ...kantPunkt(), true); }
     if (D.svarm.length && D.t >= D.svarm[0] * (D.lagerTid / 180)) {
       D.svarm.shift();
-      const n = Math.round(14 * L.n), r = 150, typ = miljo.fiender[0];
-      for (let i = 0; i < n; i++) { const a = (i / n) * TAU; nyFiende(typ, D.pim.x + Math.cos(a) * r, D.pim.y + Math.sin(a) * r); }
+      const n = Math.round(Math.min(40, 16 * L.n) * startMjuk(andel)), r = 150, typ = miljo.fiender[D.lager >= 2 && rnd() < 0.5 ? 1 : 0];
+      const gap = 1.4, g0 = rnd() * TAU;   // ringen har en öppning att fly genom
+      for (let i = 0; i < n; i++) { const a = g0 + gap / 2 + (i / Math.max(1, n - 1)) * (TAU - gap); nyFiende(typ, D.pim.x + Math.cos(a) * r, D.pim.y + Math.sin(a) * r); }
       hand('svarm');
     }
   }
@@ -152,10 +183,12 @@ function kantPunkt() {
   const a = rnd() * TAU, r = Math.max(110, D.ljus * 1.25) + rnd() * 30;
   return [D.pim.x + Math.cos(a) * r, D.pim.y + Math.sin(a) * r * 1.2];
 }
+// startlagret djupare ner börjar mjukare (liv och antal), så att gratiskorten hinner göra Pim stark
+const startMjuk = (andel) => (D.lager === D.startLager && D.lager > 1 ? 0.45 + Math.min(1, andel * 1.6) * 0.55 : 1);
 function nyFiende(typ, x, y, elit = false) {
-  const F = FIENDE[typ], L = lagerInfo(D.lager), andel = Math.min(1, D.t / D.lagerTid);
-  const liv = F.liv * L.h * (1 + andel * 0.55) * (elit ? 9 : 1) * (D.forsta ? 0.8 : 1);
-  D.fiender.push({ id: D.idNr++, typ, x, y, hp: liv, max: liv, r: F.r * (elit ? 2 : 1), fart: F.fart * (elit ? 0.8 : 1) * slump(0.9, 1.1), skada: F.skada * (0.92 + D.lager * 0.07) * (elit ? 1.5 : 1), xp: F.xp * (elit ? 10 : 1), elit, f: rnd() * 2, ont: 0, slow: 0, bran: 0, kbx: 0, kby: 0, fas: rnd() * TAU });
+  const F = FIENDE[typ], L = lagerInfo(D.lager), andel = Math.min(1, D.t / D.lagerTid), mjuk = startMjuk(andel);
+  const liv = F.liv * L.h * mjuk * (1 + andel * (D.lager >= 2 ? 1.0 : 0.55)) * (elit ? 9 : 1) * (D.forsta ? 0.8 : 1);
+  D.fiender.push({ id: D.idNr++, typ, x, y, hp: liv, max: liv, r: F.r * (elit ? 2 : 1), fart: F.fart * (elit ? 0.8 : 1) * slump(0.9, 1.1) * Math.min(1.7, 1 + (D.lager - 1) * 0.06), skada: F.skada * (0.9 + Math.min(D.lager, 6) * 0.12 + Math.max(0, D.lager - 6) * 0.06) * (elit ? 1.5 : 1), spott: (SPOTT[typ] && D.lager >= 2 && rnd() < 0.5) || (D.lager >= 3 && typ === MILJO[miljoFor(D.lager)].fiender[1] && rnd() < 0.25) ? slump(1.5, 3.5) : 0, xp: F.xp * (elit ? 10 : 1), elit, f: rnd() * 2, ont: 0, slow: 0, bran: 0, kbx: 0, kby: 0, fas: rnd() * TAU });
 }
 // rutnät för grannar (så att krypen inte staplas i en hög)
 const RUT = 14;
@@ -193,18 +226,31 @@ function fienderUppdatera(dt) {
     f.kbx *= Math.pow(0.02, dt); f.kby *= Math.pow(0.02, dt);
     // för långt bort (bakom Pim): flytta fram dem igen
     if (d > 320 && !f.elit) { const [nx, ny] = kantPunkt(); f.x = nx; f.y = ny; }
-    // beröring
-    if (d < f.r + 5 && p.skydd <= 0) traffaPim(f.skada);
+    // spottarna (lager 2+): skjuter mot Pim när de är i närheten
+    if (f.spott) { f.spott -= dt; if (f.spott <= 0) { f.spott = slump(3, 4.5) - Math.min(1, D.lager * 0.06); if (d < 110 && d > 24) { const sv = 62 + D.lager * 2; D.fskott.push({ typ: D.lager >= 10 ? 'glod' : 'kri', x: f.x, y: f.y, vx: (dx / d) * sv, vy: (dy / d) * sv, liv: 2.6, skada: f.skada * 0.6, kalla: 'spott' }); } } }
+    // beröring: varje kryp biter för sig (egen spärr 0,7 s), så att det är farligt att bli omringad
+    f.bit = Math.max(0, (f.bit || 0) - dt);
+    if (d < f.r + 5 && f.bit <= 0) { f.bit = 0.7; bitPim(f.skada * (D.forsta ? 0.6 : 1)); }
   }
   D.fiender = D.fiender.filter((f) => f.hp > 0);
 }
-export function traffaPim(skada) {
+export function traffaPim(skada, kalla = 'annat') {
   const p = D.pim;
   if (p.skydd > 0 || D.laget !== 'spel') return;
   if (D.relikSkydd > 0) { D.relikSkydd = 0; p.skydd = 0.8; hand('sköld'); D.fx.push({ ring: true, x: p.x, y: p.y, r: 4, max: 0.35, t: 0, farg: '#f0e4cc', vr: 60 }); return; }
   if (D.bagge.typ === 'pansar' && D.bagge.skydd > 0) { D.bagge.skydd--; p.skydd = 0.8; hand('sköld'); D.fx.push({ ring: true, x: p.x, y: p.y, r: 4, max: 0.35, t: 0, farg: '#a8d65a', vr: 60 }); return; }
-  p.hp -= skada * D.tal; p.skydd = 0.6; p.ont = 0.25; D.skak = 1;
+  D.skadaKalla[kalla] = (D.skadaKalla[kalla] || 0) + skada * D.tal;
+  p.hp -= skada * D.tal; p.skydd = 0.4; p.ont = 0.25; D.skak = 1;
   hand('ont');
+}
+function bitPim(skada) {
+  const p = D.pim;
+  if (D.laget !== 'spel') return;
+  if (p.skydd > 0.2) return;   // strax efter en sköld eller ett ras
+  if (D.relikSkydd > 0 || (D.bagge.typ === 'pansar' && D.bagge.skydd > 0)) { traffaPim(skada); return; }
+  D.skadaKalla.bett = (D.skadaKalla.bett || 0) + skada * D.tal;
+  p.hp -= skada * D.tal; p.ont = 0.25; D.skak = Math.max(D.skak, 0.5);
+  if (!(p.ontLjud > 0)) { p.ontLjud = 0.3; hand('ont'); }
 }
 function skadaFiende(f, s, tyst = false) {
   if (f.hp <= 0) return;
@@ -220,7 +266,7 @@ function dodFiende(f) {
   let xp = f.xp;
   if (f.elit) { D.plock.push({ typ: 'kista', x: f.x, y: f.y, v: 1 }); hand('elit'); }
   while (xp > 0) { const st = xp >= 10 ? 2 : xp >= 3 ? 1 : 0, v = [1, 3, 10][st]; xp -= v; D.plock.push({ typ: 'gl', st, x: f.x + slump(-4, 4), y: f.y + slump(-4, 4), v }); }
-  if (rnd() < 0.012 * (harRelik('mat') ? 2 : 1)) D.plock.push({ typ: 'mat', x: f.x, y: f.y });
+  if (rnd() < (0.012 / Math.max(1, lagerInfo(D.lager).n)) * (harRelik('mat') ? 2 : 1)) D.plock.push({ typ: 'mat', x: f.x, y: f.y });   // fler kryp ⇒ samma mängd mat, inte mer
   if (rnd() < 0.004 * (harRelik('magnet') ? 2 : 1)) D.plock.push({ typ: 'magnet', x: f.x, y: f.y });
   hand('pop', { elit: f.elit });
 }
@@ -230,7 +276,7 @@ function skapaVakt() {
   const m = miljoFor(D.lager), typ = MILJO[m].vakt, V = VAKT[typ], L = lagerInfo(D.lager);
   // dagens dykning blandar miljöerna: vakten får ett namn ur sin egen miljö
   const namn = D.dagens ? LAGER.filter((x) => x && x.m === m)[(D.lager - 1) % 3].vakt : L.vakt;
-  const liv = V.liv * L.h * (D.forsta ? 0.6 : 1) * (D.dagens ? 0.7 : 1);
+  const liv = V.liv * (L.vh || L.h) * (D.forsta ? 0.6 : 1) * (D.dagens ? 0.7 : 1);
   const a = rnd() * TAU;
   D.vakt = { typ, x: D.pim.x + Math.cos(a) * 150, y: D.pim.y + Math.sin(a) * 150, hp: liv, max: liv, r: V.r, fart: V.fart, skada: V.skada * (0.9 + D.lager * 0.1), t: 0, f: 0, ont: 0, slow: 0, under: false, mal: null, led: [], cd1: 3, cd2: 5, laddar: 0, dash: 0, namn };
   D.kamT = 1.1;   // m5: kameran glider mot vakten när den dyker upp
@@ -293,7 +339,7 @@ function vaktBesegrad() {
   D.fynd += Math.round(60 * D.lager * D.tur);
   D.vakt = null; D.vaktKommer = true; D.lugn = true; D.vaktBesegrad = D.lager; D.skak = 2;
   for (const f of D.fiender) { D.kryp++; D.plock.push({ typ: 'gl', st: 0, x: f.x, y: f.y, v: 1 }); D.fx.push({ x: f.x, y: f.y, vx: slump(-30, 30), vy: slump(-40, 0), t: 0, max: 0.4, farg: '#fff8ec', g: 100 }); }
-  D.fiender = []; D.fskott = []; D.moln = D.moln.filter((m) => !m.fiende);
+  D.fiender = []; D.fskott = []; D.ras = []; D.moln = D.moln.filter((m) => !m.fiende);
   if (harRelik('vaktkort')) D.valKo++;
   hand('besegrad', { lager: D.lager });
   // samla allt glimmer på skärmen
@@ -303,7 +349,7 @@ function vaktBesegrad() {
 // gå ner ett lager med allt man har
 export function djupare() {
   if (D.lager >= ANTAL_LAGER && D.dagens) return slut(true, true);
-  D.lager++; D.t = 0; D.vaktKommer = false; D.lugn = false; D.varning = 0; D.elit = [55, 120]; D.svarm = [40, 95, 150];
+  D.lager++; D.t = 0; D.vaktKommer = false; D.lugn = false; D.varning = 0; D.elit = [45, 95, 145]; D.svarm = [30, 70, 110, 150]; D.ras = []; D.rasCd = 4;
   D.lagerTid = (D.dagens ? TID.dagens : TID.lager) + (harRelik('tid') ? 10 : 0);
   if (harRelik('skydd')) D.relikSkydd = 1;
   D.fiender = []; D.fskott = []; D.moln = []; D.plock = D.plock.filter((p) => p.typ === 'gl');
@@ -413,13 +459,13 @@ function vapenUppdatera(dt) {
   for (const m of D.moln) {
     m.t += dt;
     if (m.t < 0) continue;
-    if (m.fiende) { if (Math.hypot(D.pim.x - m.x, D.pim.y - m.y) < m.r && D.pim.skydd <= 0) traffaPim(m.dps * 0.6); continue; }
+    if (m.fiende) { if (Math.hypot(D.pim.x - m.x, D.pim.y - m.y) < m.r && D.pim.skydd <= 0) traffaPim(m.dps * 0.6, 'vakt'); continue; }
     m.tick = (m.tick || 0) - dt;
     if (m.tick <= 0) { m.tick = 0.4; inom(m.x, m.y, m.r, (f) => traffa(f, m.dps * 0.4)); if (m.lak && Math.hypot(D.pim.x - m.x, D.pim.y - m.y) < m.r) D.pim.hp = Math.min(D.pim.max, D.pim.hp + D.pim.max * 0.01); }
   }
   D.moln = D.moln.filter((m) => m.t < m.max);
   // ringar (skalv) som skadar Pim (vakten)
-  for (const r of D.ringar) { r.t += dt; if (r.fiende && !r.gjord && r.t > 0.05) { r.gjord = true; if (Math.hypot(D.pim.x - r.x, D.pim.y - r.y) < r.r) traffaPim(r.skada); } }
+  for (const r of D.ringar) { r.t += dt; if (r.fiende && !r.gjord && r.t > 0.05) { r.gjord = true; if (Math.hypot(D.pim.x - r.x, D.pim.y - r.y) < r.r) traffaPim(r.skada, r.kalla || 'vakt'); } }
   D.ringar = D.ringar.filter((r) => r.t < r.max);
 }
 function baggeUppdatera(dt) {
@@ -449,7 +495,7 @@ function skottUppdatera(dt) {
   const p = D.pim;
   for (const s of D.fskott) {
     s.x += s.vx * dt; s.y += s.vy * dt; s.liv -= dt;
-    if (Math.hypot(s.x - p.x, s.y - p.y) < 6 && p.skydd <= 0) { traffaPim(s.skada); s.liv = 0; }
+    if (Math.hypot(s.x - p.x, s.y - p.y) < 6 && p.skydd <= 0) { traffaPim(s.skada, s.kalla || 'vakt'); s.liv = 0; }
   }
   D.fskott = D.fskott.filter((s) => s.liv > 0);
 }
@@ -475,7 +521,7 @@ function ta(pl) {
     D.forstaKorn = false;
     let behov = xpTill(D.niva);
     while (D.xp >= behov) { D.xp -= behov; D.niva++; D.valKo++; behov = xpTill(D.niva); nivaHopp(); }
-  } else if (pl.typ === 'mat') { D.pim.hp = Math.min(D.pim.max, D.pim.hp + D.pim.max * 0.3); hand('mat'); }
+  } else if (pl.typ === 'mat') { D.pim.hp = Math.min(D.pim.max, D.pim.hp + D.pim.max * (D.lager >= 2 ? 0.2 : 0.3)); hand('mat'); }
   else if (pl.typ === 'magnet') { for (const q of D.plock) if (q.typ === 'gl') q.drag = true; hand('magnet'); }
   else if (pl.typ === 'kista') oppnaKista(pl);
 }

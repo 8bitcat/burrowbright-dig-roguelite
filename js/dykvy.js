@@ -109,6 +109,12 @@ export function ritaDyk(t) {
     if (pl.typ === 'gl') { const b = RT.glimmer(pl.st, fl + (pl.x | 0)); g.drawImage(b, sx(pl.x) - 4, sy(pl.y) - 4); }
     else { const b = pl.typ === 'mat' ? RT.hjartmat() : pl.typ === 'kista' ? RT.kista(fl) : RT.magnet(); skugga(sx(pl.x), sy(pl.y) + 5, 4, 1); g.drawImage(b, sx(pl.x) - (b.width >> 1), sy(pl.y) - (b.height >> 1) - (fl % 2)); }
   }
+  // raset: blinkande ring och en skugga som växer där stenen landar
+  for (const r of D.ras) {
+    const k = 1 + r.t / 0.9;   // 0 → 1 medan stenen faller
+    ringRita(sx(r.x), sy(r.y), r.r, PAL.rod1, Math.floor(t * 10) % 2 ? 1 : 0.45);
+    skugga(sx(r.x), sy(r.y), Math.max(2, Math.round(3 + k * 6)), 2);
+  }
   // vaktens varningar
   const v = D.vakt;
   if (v?.mal && (v.laddar > 0 || v.under)) {
@@ -139,6 +145,7 @@ export function ritaDyk(t) {
     else if (f.blixt) blixtRita(sx(f.x), sy(f.y), sx(f.x2), sy(f.y2));
     else { const a = 1 - f.t / f.max; g.globalAlpha = Math.max(0, a); rect(sx(f.x), sy(f.y), f.st || 1, f.st || 1, f.farg); g.globalAlpha = 1; }
   }
+  for (const r of D.ras) { const k = 1 + r.t / 0.9, x = sx(r.x), y = sy(r.y) - Math.round((1 - k) * 110); stenRita(x, y); }
   for (const r of D.ringar) ringRita(sx(r.x), sy(r.y), Math.round(r.r * (0.4 + (r.t / r.max) * 0.6)), r.fiende ? PAL.rod1 : PAL.jord1, 1 - r.t / r.max);
 
   // ---------- mörkret ----------
@@ -342,6 +349,10 @@ function vaktPil(t) {
 // texterna mitt på skärmen: NIVÅ! (a3), kistan (m4), utvecklat vapen (s2), relik (s6), första glimret (m2)
 function texterMitt(t) {
   const p = D.pim, px0 = sx(p.x), py0 = sy(p.y);
+  if (D.rasText > 0) {
+    const rs = T(['Cave-in! Keep moving!', 'Ras! Stå inte still!']);
+    skriv(rs, V.W / 2, V.top + 150 + (Math.floor(t * 4) % 2), { align: 'c', color: PAL.rod1, outline: PAL.natt, scale: textW(rs) * 2 <= V.W - 10 ? 2 : 1 });
+  }
   if (D.nivaText > 0) {
     const a = 0.9 - D.nivaText, y = py0 - 22 - Math.round(Math.min(1, a / 0.15) * 6) + (a > 0.15 && a < 0.25 ? 2 : 0);
     skriv(T(['LEVEL UP!', 'NIVÅ!']), px0, y, { align: 'c', color: PAL.kri0, outline: PAL.natt, scale: 2 });
@@ -373,4 +384,11 @@ function texterMitt(t) {
       }
     }
   }
+}
+
+// en fallande sten (raset), 8×7 bildpunkter, ljus uppifrån vänster
+function stenRita(x, y) {
+  rect(x - 4, y - 3, 8, 6, PAL.kontur); rect(x - 3, y - 4, 6, 8, PAL.kontur);
+  rect(x - 3, y - 3, 6, 6, PAL.sten2); rect(x - 3, y - 3, 4, 2, PAL.sten1); px(x - 3, y - 3, PAL.sten0);
+  rect(x + 1, y + 1, 2, 2, PAL.sten3); rect(x - 3, y + 2, 6, 1, PAL.sten4);
 }

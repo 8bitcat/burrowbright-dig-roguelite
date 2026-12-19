@@ -69,6 +69,14 @@ await ev(() => { window.__stang(); window.__D.lager = 12; window.__visa('djup', 
 await shot('djup-12');
 await tapZon('djupare'); await shot('djupet-13', 1500);
 kontroll(await ev(() => window.__D.lager === 13), 'lager 13 i Djupet');
+// Carl 19 dec: ras när Pim står still, spottare och fler kryp från lager 2
+await ev(() => { while (window.__R.namn) window.__stang(); const D = window.__D; D.val = null; D.valKo = 0; D.laget = 'spel'; D.pim.hp = D.pim.max = 99999; D.rasCd = 0.2; D.stilla = 5; });
+for (let i = 0; i < 20 && !(await ev(() => window.__D.ras.length > 0)); i++) await pg.waitForTimeout(150);
+await shot('ras-varning', 250);
+kontroll(await ev(() => window.__D.ras.length >= 2), 'raset faller (flera stenar när Pim står still)');
+await pg.waitForTimeout(1200);
+await shot('ras-landat', 50);
+kontroll(await ev(() => (window.__D.skadaKalla.ras || 0) > 0), 'raset träffar den som står still');
 // a5: Pim faller
 await ev(() => { while (window.__R.namn) window.__stang(); const D = window.__D; D.val = null; D.valKo = 0; D.laget = 'spel'; D.pim.hp = 0; });
 await shot('faller-1', 300); await shot('faller-2', 500); await shot('faller-3', 400);

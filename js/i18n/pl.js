@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Zadania Babci na dziś",
   "Granny's task done! Collect it in the kitchen.": "Zadanie Babci wykonane! Odbierz je w kuchni.",
   "Granny's chest!": "Skrzynia Babci!",
+  "Cave-in! Keep moving!": "Zawał! Ruszaj się!",
 };

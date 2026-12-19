@@ -7,7 +7,7 @@ const SFX = ['tap', 'open', 'close', 'buy', 'gift', 'unlock', 'build', 'dig', 'h
   'crystal', 'quake', 'spark', 'warn', 'boss', 'bossdown', 'deeper', 'win', 'lose', 'collect', 'pim_glad'];
 // spelets händelser → ljudfil
 const ALIAS = {
-  grav: 'dig', valt: 'tap', val: 'levelup', forstaNiva: 'levelup', ont: 'hurt', varning: 'warn', svarm: 'warn', elit: 'warn',
+  grav: 'dig', ras: 'hit', valt: 'tap', val: 'levelup', forstaNiva: 'levelup', ont: 'hurt', varning: 'warn', svarm: 'warn', elit: 'warn',
   vakt: 'boss', besegrad: 'bossdown', djupare: 'deeper', hugg: 'hit', slunga: 'hit', skalv: 'quake', kristall: 'crystal',
   lampa: 'lamp', gnista: 'spark', mat: 'collect', magnet: 'collect', kista: 'gift', 'sköld': 'unlock', kop: 'buy', bygg: 'build',
   gava: 'gift', glad: 'pim_glad', vinst: 'win', forlust: 'lose',

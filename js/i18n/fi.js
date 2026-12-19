@@ -435,4 +435,5 @@ export default {
   "Granny's tasks today": "Mummon tehtävät tänään",
   "Granny's task done! Collect it in the kitchen.": "Mummon tehtävä tehty! Nouda se keittiöstä.",
   "Granny's chest!": "Mummon arkku!",
+  "Cave-in! Keep moving!": "Sortuma! Liiku!",
 };
