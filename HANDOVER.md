@@ -1,94 +1,57 @@
-# Burrowbright: Dig Roguelite – överlämning (2026-12-19 kväll, session «Burrowbright: Dig Roguelite»)
+# Burrowbright: Dig Roguelite – överlämning (2026-12-19 22:15, session «Burrowbright: Dig Roguelite»)
 
-## Uppdatering 19 dec 22:05: TestFlight 1.1 bygge 3
-- Bygget är VALID och IN_BETA_TESTING, och Carl står som INSTALLED. Det är byggt på Carls begäran.
-- **Skicka inte 1.1 till App Review** så länge PPO-testet «Rubriker» väntar eller pågår, eftersom en ny version avbryter testet.
-
-## Uppdatering 19 dec ~20:20: 1.0 ute, 1.1.0 släppt
-- **1.0 är READY_FOR_SALE** (släppt 19 dec, AFTER_APPROVAL).
-- **1.1.0 släppt som självuppdatering:** commit 45933a3, tagg v1.1.0.
-  - version.json på Pages visar 1.1.0. sha256 c64832…f3cf4a stämmer mot paketet.
-  - Köpen och priserna är orörda.
-  - `slapp.mjs` pushar med fel gh-konto. Pusha efteråt med `bash tools/push.sh origin main` och `… origin v1.1.0`.
-- **p6 PPO-testet «Rubriker»:** `node app/tools/asc-ppo.mjs skapa|skicka|lista|starta`.
-  - en-US och sv, 50 %, med iPhone 6,9/6,5 och iPad. Respekterar `_lock/asc-paus.json`.
-  - Skapat och inskickat 19 dec 21:00 (reviewSubmission 0fbbcd1e-d01a-4046-b1c5-865a9b6d7dd0, WAITING_FOR_REVIEW). Skicka går först när Apple bearbetat bilderna (409 ASSET_IN_POST_PROCESSING annars). När det är godkänt: `starta` + `framsteg.mjs --rapport burrowbright-dig-roguelite --klar p6`.
-- **NÄSTA STEG NÄR JAG VÄCKS:** kör först `node app/tools/asc-ppo.mjs lista`.
-  - Står «Rubriker» som godkänt eller READY: kör `node app/tools/asc-ppo.mjs starta`, sedan `--klar p6` i tornet.
-  - Avslag: läs Apples svar, byt bilderna och kör `skapa` + `skicka`.
-- **Kvar:** p7 In-App Event veckan efter (≈ 26 dec).
-
-## Läget nu (före släppet)
-- **App Review:** 1.0 **bygge 2** är inskickad som reviewSubmission `a59e07a1-d9e9-4d49-abd2-493ff50ec55d`.
-  Den står som WAITING_FOR_REVIEW sedan 18 dec 16:32 och går ut med AFTER_APPROVAL, med alla 6 köp i samma inskick.
-- **TestFlight:** bygge 1 och 2 är VALID och IN_BETA_TESTING. **Carl: INSTALLED ✓** (kollat 19 dec kväll).
-- **Inga jobb körs:** inga bakgrundsskal, vakter, loopar, inget i byggkön och inget på grafikkortet.
-- **1.1 är klar i main men inte släppt.** Den släpps som självuppdatering när 1.0 är READY_FOR_SALE.
-  Släpps den före godkännandet når självuppdateringen granskarna.
+## Läget nu
+- **App Store:** 1.0 är READY_FOR_SALE sedan 19 dec.
+- **Självuppdateringen:** 1.1.0 är ute sedan 19 dec ~20:20 (commit 45933a3, tagg v1.1.0). version.json på Pages visar 1.1.0.
+- **TestFlight:** 1.1 bygge 3 är VALID och IN_BETA_TESTING sedan 22:02. Carl står som **INSTALLED ✓**. Det byggdes på Carls begäran.
+  Bygge 1 och 2 (1.0) finns kvar.
+- **PPO-testet «Rubriker» (p6):** en-US och sv, 50 %, rubrikbilderna mot originalen.
+  Inskickat 19 dec 21:00 som reviewSubmission `0fbbcd1e-d01a-4046-b1c5-865a9b6d7dd0`, WAITING_FOR_REVIEW.
+- **Inga jobb körs:** inga bakgrundsskal, ingen vakt, inget i byggkön (raden bygg:259 är borttagen) och inget på grafikkortet.
 - **App Store Connect:**
   - Appen: Apple ID 6849147299, bundle `io.eightbitcat.burrowbright`, SKU burrowbright.
-  - Kategori Games → Action / Role Playing, 9+. Gratis i 174 länder, inte Kina.
-  - Texter och skärmbilder på 15 språk.
-  - Köp: allt $12.99, gravarlada $1.99, dubbelbod $4.99, kristallborr $7.99, skattkista $19.99 och glimmerpung $0.99.
-- **Server och GitHub:**
-  - Servern är Cloudflare Worker `burrowbright` på burrowbright.8bitcat.io.
-  - GitHub-repot är 8bitcat/burrowbright-dig-roguelite (publikt, Pages). Pusha med `bash tools/push.sh`.
+  - Köpen är orörda: allt $12.99, gravarlada $1.99, dubbelbod $4.99, kristallborr $7.99, skattkista $19.99 och glimmerpung $0.99.
 
-## Klart i 1.1 (i main, väntar på släpp)
-1. **Alla 35 förslag från apprapporten 19 dec** (https://kingensdator.taildec823.ts.net/rapport/burrowbright-dig-roguelite/), commit a9d2efe:
-   - UX u1–u9, spelmoment m1–m8, animationer a1–a7, utbyggnad s1–s6, försäljning p2, p3 och p5.
-   - Tornets framsteg står på 33/35. p6 är förberedd, p7 görs efter släppet.
-2. **Översättningar:** 13 språk plus en, sv (e426ffa). `node tools/i18n.mjs koll` ger ✓ på alla med 421 texter.
-3. **Svårigheten (Carl 19 dec: «alldeles för lätt … nivå 2 måste bli mycket svårare … stå still i mitten» och «fler monster»)**, commit 2c54ec3:
-   - fler och tåligare kryp från lager 2
-   - varje kryp biter för sig
-   - ras där Pim står still
-   - spottare
-   - maten skalar inte med antalet kryp
-   - fler gratiskort när man börjar djupare (lager × 4)
-
-   Detaljer och simuleringssiffror står i BESLUT.md.
-4. **1.0.1-fixen:** db49906, smedjans Bygg ut över krysset, följer med i 1.1.
-5. **p6, rubrikbilder:** `tools/storerubrik.mjs` (e6f8dfe). Bilderna ligger i `app/store/rubrik/<språk>/<enhet>-1..5.png` på 15 språk (ignoreras av git).
-   De görs om med `node tools/storebilder.mjs alla` och sedan `node tools/storerubrik.mjs alla`, ett jobb i taget.
+## Klart
+- **1.1 (självuppdatering och TestFlight bygge 3):**
+  - alla 35 förslag från apprapporten 19 dec (a9d2efe)
+  - översättningar till 15 språk (e426ffa)
+  - mycket svårare från lager 2 (2c54ec3): fler och tåligare kryp, bett per kryp, ras där Pim står still, spottare, mat som inte skalar med antalet och lager × 4 gratiskort vid djupare start
+  - smedjans rättning (db49906)
+- **p6:** rubrikbilderna (`tools/storerubrik.mjs`, bilderna i `app/store/rubrik/`, utanför git) och PPO-verktyget `app/tools/asc-ppo.mjs`.
+- **Tornet:** framsteg 33/35, där p6 står som pågående.
 
 ## Väntar på
-- **Apple, granskningen av 1.0:** tornet väcker mig när läget ändras.
+- **Apple:** granskningen av PPO-testet «Rubriker». Tornet väcker mig.
 
 ## Nästa steg när jag väcks
-1. **1.0 är godkänd och READY_FOR_SALE:**
-   1. `node tools/slapp.mjs 1.1.0 "Mormors uppdrag, Djupet och svårare grottor"`.
-   2. Kolla att version.json på Pages visar 1.1.0.
-   3. `klart.mjs --app 'Burrowbright Dig Roguelite' --typ slappt --text '…'`, och säg till App Store-läget.
-   4. Lägg upp p6 som PPO-test i ASC: originalet mot rubrikbilderna. Kör sedan `framsteg.mjs --rapport burrowbright-dig-roguelite --klar p6`.
-   5. Veckan efter: lägg upp p7, In-App Event «Glödkungen vaknar» (dagens dykning och veckans topplista), och kör `--klar p7`.
-2. **1.0 får avslag:**
-   1. Läs Apples svar.
-   2. Rätta felet och lägg till en rad i `D:\GamesProjects\APPLE-FEL.md`.
-   3. Behövs ett nytt bygge: byggkön (`jobb.mjs ny --ko bygg …`, sedan `kor bygg:<nr> -- wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/burrowbright-dig-roguelite/ios-linux/kor-bygg.sh 1.0`).
-      - Obs: main innehåller nu 1.1. Bygg i så fall från taggen/commiten för 1.0 (d350414) plus rättningen, eller skicka 1.1 som version.
-   4. Koppla bygget med `node app/tools/asc-app.mjs bygge` och skicka med `node app/tools/asc-app.mjs skicka`.
-   5. Gäller avslaget 4.3: skicka inte om. Carl ska se en plan först.
-3. **Carl vill prova svårigheten före godkännandet:** bygg 1.1 som ett nytt TestFlight-bygge via byggkön (erbjudet, inte beställt). Kör sedan `asc-testflight.mjs --bundle io.eightbitcat.burrowbright`.
+1. Kör `node app/tools/asc-ppo.mjs lista`.
+   - **Godkänt eller READY:** kör `node app/tools/asc-ppo.mjs starta` och sedan `node D:/GamesProjects/kontrolltorn/app/tools/framsteg.mjs --rapport burrowbright-dig-roguelite --klar p6`.
+   - **Avslag:** läs Apples svar, byt bilderna och kör `skapa` + `skicka` igen.
+2. **Ungefär 26 dec (p7):** In-App Event «Glödkungen vaknar», om dagens dykning och veckans topplista.
+   Mönster: `D:\GamesProjects\mobilfabriken\app\tools\asc-event.mjs`. Sedan `--klar p7` och `klart.mjs`.
+3. **Skicka INTE 1.1 till App Review** så länge PPO-testet väntar eller pågår, eftersom en ny version avbryter testet.
+   Självuppdateringen räcker för koden.
+4. **Pusha med `bash tools/push.sh origin main`:** `slapp.mjs` pushar med fel gh-konto. main ligger lokalt före origin (bara dokumentation).
 
 ## Öppna frågor
-- **Svårigheten:** Carl har inte spelat den nya balansen än.
-  - Lager 7–10 är svåra för simuleringsboten: den dör efter 1–2 minuter vid start på lager 7–10, ungefär som med den gamla balansen.
-  - Boten väjer inte för spott och hittar inte öppningen i svärmen, så riktiga spelare klarar sig bättre.
-  - Justera efter Carls svar och statistiken (vakt_N, foll_l<lager>_t<min>).
+- **Svårigheten:** Carl provar nu 1.1 i TestFlight. Justera efter hans svar i `js/data.js` (LAGER h/n/vh) och `js/dyk.js` (spawna, rasUppdatera, bitPim), och följ statistiken (vakt_N, foll_l<lager>_t<min>).
+  Simuleringsboten dör efter 1–2 minuter vid start på lager 7–10.
 - **Butiksbilderna:** de flesta språk togs med den gamla balansen. Gör om dem om krypen ska synas tätare.
 - Inga andra frågor till Carl.
 
 ## Bevis
+- **Bygget:**
+  - `bygg-1.1.log`: inskickskoll 0 fel och 1 varning, uppladdning COMPLETE, VALID 21:02 UTC.
+  - `asc-testflight.mjs`: bygge 3 IN_BETA_TESTING ✓, Carl INSTALLED ✓.
 - **Prov:**
-  - `node tools/prov.mjs sv|de` är grön (bara den avsiktliga 503:an och 404:an för Tinker Lanes ikon). Bilderna ligger i `shots/`.
-  - `node tools/prov-nytt.mjs sv` är grön med alla ✓, inklusive raset (`shots/nytt-sv-14-ras-varning.png`, `-15-ras-landat.png`).
-- **Balans:** `node tools/sim.mjs <lager> <sek> <kök 0–5> <forsta 0/1> <still 0/1>` skriver ut SKADA per källa (bett, ras, spott, vakt).
-- **Beslut:** `BESLUT.md`, en rad per val, med 19 dec för 1.1 och svårigheten.
-- **ASC:** `node app/tools/asc-app.mjs inskick` och `koll`.
+  - `node tools/prov.mjs sv|de` och `node tools/prov-nytt.mjs sv` är gröna. Bilderna ligger i `shots/`, och raset syns i `nytt-sv-14/15`.
+- **Balans:** `node tools/sim.mjs <lager> <sek> <kök> <forsta 0/1> <still 0/1>` skriver ut SKADA per källa.
+- **Beslut:** `BESLUT.md`, en rad per val.
 
 ## Verktyg
 - **Prov och balans:** `tools/prov.mjs`, `tools/prov-nytt.mjs` och `tools/sim.mjs`.
-- **Texter och bilder:** `tools/i18n.mjs ut|koll` (läser nu även texter med "…"), `tools/storebilder.mjs`, `tools/storerubrik.mjs` och `tools/ikon.mjs`.
-- **Släpp:** `tools/slapp.mjs` (självuppdatering), `tools/fas.py` och `tools/server-deploy.sh`.
-- **App Store Connect:** `app/tools/asc-app.mjs`, `asc-iap.mjs`, `asc-testflight.mjs` och `apple-privacy.rb`.
+- **Texter och bilder:** `tools/i18n.mjs ut|koll`, `tools/storebilder.mjs`, `tools/storerubrik.mjs` och `tools/ikon.mjs`.
+- **Släpp:** `tools/slapp.mjs` och `tools/push.sh`.
+  Bygge hemma: `ios-linux/kor-bygg.sh <version>` via `jobb.mjs ny --ko bygg` + `kor bygg:<nr> -- wsl.exe -d Ubuntu -- bash …`.
+- **App Store Connect:** `app/tools/asc-app.mjs`, `asc-iap.mjs`, `asc-testflight.mjs`, `asc-ppo.mjs` och `apple-privacy.rb`.
