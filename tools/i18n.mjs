@@ -8,16 +8,17 @@ import { fileURLToPath } from 'url';
 const ROT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JS = path.join(ROT, 'js'), UT = path.join(ROT, 'tools', 'i18n');
 const SPRAK = ['de', 'fr', 'es', 'it', 'pt', 'nl', 'da', 'nb', 'fi', 'pl', 'tr', 'id', 'ms'];
-const STR = String.raw`'((?:[^'\\]|\\.)*)'`;
+// en text står med '…' eller "…" (t.ex. "Granny's tasks today")
+const STR = String.raw`(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")`;
 const PAR = new RegExp(String.raw`\[\s*${STR}\s*,\s*${STR}\s*\]`, 'g');
-const avEsc = (s) => s.replace(/\\'/g, "'").replace(/\\\\/g, '\\').replace(/\\n/g, '\n');
+const avEsc = (s) => s.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g, '\\').replace(/\\n/g, '\n');
 
 function samla() {
   const ut = new Map();
   for (const f of fs.readdirSync(JS).filter((f) => f.endsWith('.js') && !['stats8.js', 'flerspel8.js', 'kit.js', 'font.js', 'i18n'].includes(f))) {
     const src = fs.readFileSync(path.join(JS, f), 'utf8');
     for (const m of src.matchAll(PAR)) {
-      const en = avEsc(m[1]), sv = avEsc(m[2]);
+      const en = avEsc(m[1] ?? m[2]), sv = avEsc(m[3] ?? m[4]);
       if (!/[A-Za-z]/.test(en) || /^\d+$/.test(en)) continue;
       if (f === 'main.js' && /^\d{10}$/.test(en)) continue;
       if (!ut.has(en)) ut.set(en, { en, sv, fil: f });

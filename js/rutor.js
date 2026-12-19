@@ -615,7 +615,7 @@ function bod(t) {
   skriv(T(['{0} per hour · holds {1}', '{0} i timmen · rymmer {1}'], tal(bodTakt()), tal(tak)), r.ix, y, { color: ink2 });
   y += 13;
   stapel(r.ix, y, r.iw, 10, inne / tak, PAL.gul1);
-  skriv(`${tal(inne)} / ${tal(tak)}`, V.W / 2, y + 2, { align: 'c', color: PAL.ink });
+  skriv(`${tal(inne)} / ${tal(tak)}`, V.W / 2, y + 2, { align: 'c', color: PAL.vit, outline: PAL.kontur });
   y += 13;
   const kvar = (bodFullTid() - Date.now()) / 60000;
   skriv(inne >= tak ? T(['Full! Harvest so it keeps growing.', 'Full! Skörda så att den växer igen.']) : T(['Full in {0} h', 'Full om {0} h'], tid(kvar)), V.W / 2, y, { align: 'c', color: inne >= tak ? PAL.rod2 : PAL.pap4 });

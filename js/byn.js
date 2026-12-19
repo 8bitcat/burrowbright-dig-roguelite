@@ -104,8 +104,12 @@ export function ritaByn(t, oppna, o = {}) {
   knapp('gava', W - gb * 2 - 8, ty - 1, gb, 20, '', () => oppna('gava'), { farg: 'rod', ikon: RT.ikon('gava'), ljud: 'open' });
   if (gavaKlar()) prick(W - gb - 12, ty);
   knapp('install', W - gb - 4, ty - 1, gb, 20, '', () => oppna('install'), { farg: 'tra', ikon: RT.ikon('install'), ljud: 'open' });
-  skriv(T(['Gift', 'Gåva']), W - gb * 1.5 - 8, ty + 21, { align: 'c', color: PAL.vit, outline: PAL.tra4 });
-  skriv(T(['Menu', 'Meny']), W - gb / 2 - 4, ty + 21, { align: 'c', color: PAL.vit, outline: PAL.tra4 });
+  // etiketterna får inte krocka när orden är långa («Geschenk», «Valikko»): skjut dem isär vid behov
+  const ga = T(['Gift', 'Gåva']), me = T(['Menu', 'Meny']);
+  const meX = Math.min(W - gb / 2 - 4, W - 2 - textW(me) / 2);
+  const gaX = Math.min(W - gb * 1.5 - 8, meX - textW(me) / 2 - 4 - textW(ga) / 2);
+  skriv(ga, Math.round(gaX), ty + 21, { align: 'c', color: PAL.vit, outline: PAL.tra4 });
+  skriv(me, Math.round(meX), ty + 21, { align: 'c', color: PAL.vit, outline: PAL.tra4 });
 
   // ---------- nederdelen: GRÄV, dagens dykning och flikarna ----------
   const bot = H - V.bot - 4, fh = 28, fy = bot - fh;

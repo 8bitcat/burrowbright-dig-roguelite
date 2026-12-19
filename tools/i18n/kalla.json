@@ -808,6 +808,10 @@
   "sv": "{0} växte till steg {1}!"
  },
  {
+  "en": "Granny's task done! Collect it in the kitchen.",
+  "sv": "Mormors uppdrag klart! Hämta det i köket."
+ },
+ {
   "en": "New beetle friend!",
   "sv": "Ny skalbaggsvän!"
  },
@@ -858,6 +862,10 @@
  {
   "en": "glimmer",
   "sv": "glimmer"
+ },
+ {
+  "en": "Granny's chest!",
+  "sv": "Mormors kista!"
  },
  {
   "en": "All three tasks done! You get +1 card at the start of your next dive.",
@@ -1434,6 +1442,10 @@
  {
   "en": "Nice!",
   "sv": "Toppen!"
+ },
+ {
+  "en": "Granny's tasks today",
+  "sv": "Mormors uppdrag i dag"
  },
  {
   "en": "Collect",
