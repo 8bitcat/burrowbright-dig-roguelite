@@ -8,7 +8,7 @@
   - `slapp.mjs` pushar med fel gh-konto. Pusha efteråt med `bash tools/push.sh origin main` och `… origin v1.1.0`.
 - **p6 PPO-testet «Rubriker»:** `node app/tools/asc-ppo.mjs skapa|skicka|lista|starta`.
   - en-US och sv, 50 %, med iPhone 6,9/6,5 och iPad. Respekterar `_lock/asc-paus.json`.
-  - Steg: skapa → skicka (eget inskick) → när det är godkänt: `starta` + `framsteg.mjs --rapport burrowbright-dig-roguelite --klar p6`.
+  - Skapat och inskickat 19 dec 21:00 (reviewSubmission 0fbbcd1e-d01a-4046-b1c5-865a9b6d7dd0, WAITING_FOR_REVIEW). Skicka går först när Apple bearbetat bilderna (409 ASSET_IN_POST_PROCESSING annars). När det är godkänt: `starta` + `framsteg.mjs --rapport burrowbright-dig-roguelite --klar p6`.
 - **Kvar:** p7 In-App Event veckan efter (≈ 26 dec).
 
 ## Läget nu (före släppet)
