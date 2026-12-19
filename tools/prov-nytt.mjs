@@ -38,7 +38,12 @@ kontroll(await ev(() => window.__G.var === 'dyk'), 'övergången slutar i grotta
 // u4: vapenlistan
 await ev(() => { const D = window.__D; D.vapen.rotter = { n: 5, cd: 0 }; D.egen.pansar = 1; D.vapen.sten = { n: 3, cd: 0 }; });
 await pg.waitForTimeout(200); for (let i = 0; i < 20 && (await ev(() => window.__R.namn)) === 'val'; i++) { await tapZon('kort0'); await pg.waitForTimeout(300); }
-await tapZon('platser'); await shot('platser');
+for (let i = 0; i < 5 && (await ev(() => window.__R.namn)) !== 'platser'; i++) {
+  await pg.waitForFunction(() => !window.__G.over && (!window.__R.namn || window.__R.namn === 'val'), null, { timeout: 4000 }).catch(() => {});
+  if ((await ev(() => window.__R.namn)) === 'val') { await tapZon('kort0'); await pg.waitForTimeout(300); continue; }
+  await pg.waitForTimeout(150); await tapZon('platser'); await pg.waitForTimeout(150);
+}
+await shot('platser');
 kontroll(await ev(() => window.__R.namn === 'platser'), 'platserna öppnar listan');
 await ev(() => window.__stang());
 // s2 + s6: kistan utvecklar Taggrötter och ger en relik (var tionde)
