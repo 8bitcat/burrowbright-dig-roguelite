@@ -34,3 +34,4 @@
   Simulering (tools/sim.mjs, ny `still`-flagga): boten som står still dör på lager 1 efter 30 s; boten som rör sig med kök 3–5 går ner till 55–65 % hälsa på lager 2 och faller ibland mot vakt 2.
 
 - 2026-12-19: 1.0 READY_FOR_SALE → 1.1.0 som självuppdatering direkt (enligt överlämningen). p6 som PPO «Rubriker» i en-US+sv, 50 %, alla tre bildstorlekar (rekommenderat val).
+- 2026-12-19 Carl: «bygg ett testflight». 1.1 bygge 3 byggt hemma (bygg:259), VALID 22:02 och IN_BETA_TESTING; Carl INSTALLED. Inte inskickat till App Review: PPO-testet «Rubriker» väntar, och en ny version skulle avbryta det.

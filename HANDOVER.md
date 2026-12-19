@@ -1,5 +1,9 @@
 # Burrowbright: Dig Roguelite – överlämning (2026-12-19 kväll, session «Burrowbright: Dig Roguelite»)
 
+## Uppdatering 19 dec 22:05: TestFlight 1.1 bygge 3
+- Bygget är VALID och IN_BETA_TESTING, och Carl står som INSTALLED. Det är byggt på Carls begäran.
+- **Skicka inte 1.1 till App Review** så länge PPO-testet «Rubriker» väntar eller pågår, eftersom en ny version avbryter testet.
+
 ## Uppdatering 19 dec ~20:20: 1.0 ute, 1.1.0 släppt
 - **1.0 är READY_FOR_SALE** (släppt 19 dec, AFTER_APPROVAL).
 - **1.1.0 släppt som självuppdatering:** commit 45933a3, tagg v1.1.0.
