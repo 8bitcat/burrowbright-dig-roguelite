@@ -32,3 +32,5 @@
   Varje kryp biter för sig (0,7 s), förut bet alla tillsammans högst en gång per 0,6 s. Ras från lager 2 (sten med 0,9 s varning; står Pim still: 2–3 stenar ungefär varje sekund).
   Spottare (miljöns tredje kryp, från lager 3 även en del av det andra). Mellanmålen kommer lika ofta som förut fast krypen är fler. Den som börjar djupare får lager × 4 gratiskort (förut × 1,5).
   Simulering (tools/sim.mjs, ny `still`-flagga): boten som står still dör på lager 1 efter 30 s; boten som rör sig med kök 3–5 går ner till 55–65 % hälsa på lager 2 och faller ibland mot vakt 2.
+
+- 2026-12-19: 1.0 READY_FOR_SALE → 1.1.0 som självuppdatering direkt (enligt överlämningen). p6 som PPO «Rubriker» i en-US+sv, 50 %, alla tre bildstorlekar (rekommenderat val).

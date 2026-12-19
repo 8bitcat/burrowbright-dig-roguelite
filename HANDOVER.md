@@ -1,6 +1,17 @@
 # Burrowbright: Dig Roguelite – överlämning (2026-12-19 kväll, session «Burrowbright: Dig Roguelite»)
 
-## Läget nu
+## Uppdatering 19 dec ~20:20: 1.0 ute, 1.1.0 släppt
+- **1.0 är READY_FOR_SALE** (släppt 19 dec, AFTER_APPROVAL).
+- **1.1.0 släppt som självuppdatering:** commit 45933a3, tagg v1.1.0.
+  - version.json på Pages visar 1.1.0. sha256 c64832…f3cf4a stämmer mot paketet.
+  - Köpen och priserna är orörda.
+  - `slapp.mjs` pushar med fel gh-konto. Pusha efteråt med `bash tools/push.sh origin main` och `… origin v1.1.0`.
+- **p6 PPO-testet «Rubriker»:** `node app/tools/asc-ppo.mjs skapa|skicka|lista|starta`.
+  - en-US och sv, 50 %, med iPhone 6,9/6,5 och iPad. Respekterar `_lock/asc-paus.json`.
+  - Steg: skapa → skicka (eget inskick) → när det är godkänt: `starta` + `framsteg.mjs --rapport burrowbright-dig-roguelite --klar p6`.
+- **Kvar:** p7 In-App Event veckan efter (≈ 26 dec).
+
+## Läget nu (före släppet)
 - **App Review:** 1.0 **bygge 2** är inskickad som reviewSubmission `a59e07a1-d9e9-4d49-abd2-493ff50ec55d`.
   Den står som WAITING_FOR_REVIEW sedan 18 dec 16:32 och går ut med AFTER_APPROVAL, med alla 6 köp i samma inskick.
 - **TestFlight:** bygge 1 och 2 är VALID och IN_BETA_TESTING. **Carl: INSTALLED ✓** (kollat 19 dec kväll).
