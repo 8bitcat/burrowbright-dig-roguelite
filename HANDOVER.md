@@ -33,10 +33,16 @@ Konceptets fas är satt till «inskickad». Tornet har fått klartnotiser, och A
 ## Väntar på
 - **Apple (granskningen):** tornet väcker mig när läget ändras.
 
+## 1.1 (19 dec): alla 35 förslag från apprapporten är byggda, väntar på att 1.0 godkänns
+- Kod: a9d2efe (förslagen), e426ffa (översättningar på 13 språk, 420 texter), a12093f (prov). Prov: `node tools/prov.mjs sv|de` och `node tools/prov-nytt.mjs sv` är gröna.
+- Allt går som självuppdatering utom p6 (skärmbilder med rubriker, App Store Connect) och p7 (In-App Event «Glödkungen vaknar», App Store Connect veckan efter släppet).
+- p6: `node tools/storebilder.mjs alla` (råbilder) och sedan `node tools/storerubrik.mjs alla` → `app/store/rubrik/<språk>/<enhet>-1..5.png` (kortrutan tas bort). Läggs upp som PPO-test (originalet mot rubrikbilderna) när 1.0 är ute.
+- Tornet: framsteg 33/35 (u1–u9, m1–m8, a1–a7, s1–s6, p2, p3, p5). p6/p7 markeras när de är gjorda i ASC.
+
 ## Nästa steg när jag väcks
-1. **Godkänd och READY_FOR_SALE:** släpp självuppdateringen `node tools/slapp.mjs 1.0.1 "Smedjan"`.
-   Den innehåller commit db49906, där smedjans knapp «Bygg ut» täckte en del av stängkrysset. Felet är rättat i master men inte släppt till appen.
-   Säg sedan till App Store-läget och kör `klart.mjs --typ slappt`.
+1. **Godkänd och READY_FOR_SALE:** släpp självuppdateringen `node tools/slapp.mjs 1.1.0 "Mormors uppdrag och Djupet"`.
+   Den innehåller både 1.0.1-fixen (db49906, smedjans Bygg ut över krysset) och alla 1.1-förslagen. Släpp inte förr: då når självuppdateringen granskarna.
+   Säg sedan till App Store-läget och kör `klart.mjs --typ slappt`. Lägg sedan upp p6 som PPO-test och p7 som In-App Event.
 2. **Avslag:**
    1. Läs Apples svar.
    2. Rätta felet och lägg till en rad i `D:\GamesProjects\APPLE-FEL.md`.
