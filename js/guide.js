@@ -5,10 +5,10 @@ import { g, V, PAL, rect, panel, stycke, knapp, nyaZonerMed, baraZon, wrap, LINE
 import { S, spara, kostKok, bodInne } from './lager.js';
 import { T } from './sprak.js';
 
+// m1: förberedelsen är inget eget steg längre; den visas först när det finns något att välja och förklarar sig själv.
 // var: var steget gäller ('byn' | 'dyk' | rutans namn) · zon: id-prefix som ska tryckas · ok: bara förklaring
 const STEG = [
   { id: 'grav', var: 'byn', zon: 'grav', text: ['Pim lives in a cosy burrow above a deep, dark cave. Tap DIG! to start your first dive.', 'Pim bor i ett mysigt gryt ovanför en djup, mörk grotta. Tryck på GRÄV! för att börja din första dykning.'] },
-  { id: 'start', var: 'forbered', zon: 'dyk_start', text: ['Here you choose drill, lamp and beetle friend before each dive. Tap DIG!', 'Här väljer du borr, lampa och skalbaggsvän före varje dykning. Tryck på GRÄV!'] },
   { id: 'dra', var: 'dyk', text: ['Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.', 'Dra var som helst på skärmen för att flytta Pim. Borren anfaller krypen av sig själv. Krypen tappar glimmer. Gå över det för att plocka upp det och fylla den blå stapeln längst ner.'], fri: true },
   { id: 'val', var: 'val', zon: 'kort', text: ['Level up! Tap one card. Each pick makes a weapon or skill stronger.', 'Ny nivå! Tryck på ett kort. Varje val gör ett vapen eller en egenskap starkare.'] },
   { id: 'kok', var: 'byn', zon: 'stuga_kok', text: ['Back home! Spend glimmer in Granny\'s Kitchen on upgrades that last for every dive.', 'Hemma igen! Använd glimret i Mormors kök till förbättringar som gäller i varje dykning.'] },

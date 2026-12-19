@@ -2,8 +2,9 @@
 // ljuscirkel och kägla, och HUD:en (hälsa, lager, tid, XP, platserna, paus).
 import { g, V, PAL, rect, px, bild, skugga, stapel, skriv, textW, zon, knappRita, pek } from './skarm.js';
 import * as RT from './ritning.js';
-import { D, ljusRadie, lampAura, miljoFor, platserVapen, platserEgen } from './dyk.js';
-import { LAGER, xpTill, MILJO } from './data.js';
+import { D, ljusRadie, lampAura, miljoFor, platserVapen, platserEgen, FALL_TID } from './dyk.js';
+import { lagerInfo, xpTill, MILJO, EVO, RELIKER, VAPEN } from './data.js';
+import { harRelik } from './lager.js';
 import { T, tid } from './sprak.js';
 
 const A = () => window.ARK;
@@ -73,7 +74,10 @@ export function ritaDyk(t) {
   if (!D.aktiv) return;
   const p = D.pim, miljo = miljoFor(D.lager);
   const skak = D.skak > 0 ? Math.round((Math.random() - 0.5) * D.skak * 3) : 0;
-  kx = Math.round(p.x - V.W / 2) + skak; ky = Math.round(p.y - V.H / 2 - 10) + (skak ? Math.round((Math.random() - 0.5) * D.skak * 3) : 0);
+  // m5: kameran glider en stund mot vakten när den dyker upp
+  let ox = 0, oy = 0;
+  if (D.kamT > 0 && D.vakt) { const k = Math.sin(Math.min(1, (1.1 - D.kamT) / 1.1) * Math.PI) * 0.55; ox = (D.vakt.x - p.x) * k; oy = (D.vakt.y - p.y) * k; }
+  kx = Math.round(p.x + ox - V.W / 2) + skak; ky = Math.round(p.y + oy - V.H / 2 - 10) + (skak ? Math.round((Math.random() - 0.5) * D.skak * 3) : 0);
   // marken
   const tx0 = Math.floor(kx / 16), ty0 = Math.floor(ky / 16);
   for (let ty = ty0; ty <= ty0 + Math.ceil(V.H / 16) + 1; ty++) for (let tx = tx0; tx <= tx0 + Math.ceil(V.W / 16) + 1; tx++) {
@@ -143,10 +147,13 @@ export function ritaDyk(t) {
   mo.clearRect(0, 0, V.W, V.H);
   mo.fillStyle = PAL.natt; mo.globalAlpha = 0.8 + djup * 0.12; mo.fillRect(0, 0, V.W, V.H); mo.globalAlpha = 1;
   mo.globalCompositeOperation = 'destination-out';
-  const R = ljusRadie() * (1 + Math.sin(t * 3) * 0.015), c = ljusCirkel(R);
+  // a5: lampan flimrar och slocknar när Pim faller
+  const fall = D.laget === 'faller' ? Math.min(1, D.fallT / FALL_TID) : 0;
+  const flimmer = fall > 0.15 && fall < 0.6 && Math.floor(t * 18) % 3 === 0 ? 0.45 : 1;
+  const R = Math.max(6, ljusRadie() * (1 + Math.sin(t * 3) * 0.015) * (1 - fall * 0.85) * flimmer), c = ljusCirkel(R);
   mo.drawImage(c, sx(p.x) - (c.width >> 1), sy(p.y) - 4 - (c.height >> 1));
-  const kag = ljusKagla(R * 1.55, p.fx > 0 && !(p.vx || p.vy) ? 0 : p.fx < 0 && !(p.vx || p.vy) ? Math.PI : p.dir);
-  mo.drawImage(kag, sx(p.x) - (kag.width >> 1), sy(p.y) - 6 - (kag.height >> 1));
+  if (!fall) { const kag = ljusKagla(R * 1.55, p.fx > 0 && !(p.vx || p.vy) ? 0 : p.fx < 0 && !(p.vx || p.vy) ? Math.PI : p.dir);
+  mo.drawImage(kag, sx(p.x) - (kag.width >> 1), sy(p.y) - 6 - (kag.height >> 1)); }
   for (const l of lysande) { const lc = ljusCirkel(20); mo.globalAlpha = 0.75; mo.drawImage(lc, sx(l.x) - 20, sy(l.y) - 20); mo.globalAlpha = 1; }
   if (v) { const lc = ljusCirkel(v.r + 12); mo.globalAlpha = 0.6; mo.drawImage(lc, sx(v.x) - (lc.width >> 1), sy(v.y) - (lc.height >> 1)); mo.globalAlpha = 1; }
   for (const s of D.skott) { const lc = ljusCirkel(6); mo.drawImage(lc, sx(s.x) - 6, sy(s.y) - 6); }
@@ -165,7 +172,8 @@ export function ritaDyk(t) {
     const dx = Math.sign(p.x - f.x), x = sx(f.x) + dx * 2, y = sy(f.y) - 2;
     px(x - 1, y, ogon); px(x + 1, y, ogon);
   }
-  for (const pl of D.plock) if (pl.typ === 'gl' && (pl.x - p.x) ** 2 + (pl.y - p.y) ** 2 > r2 && (fl + (pl.x | 0)) % 3 === 0) px(sx(pl.x), sy(pl.y), PAL.gul0);
+  const lys = harRelik('lysglim');
+  for (const pl of D.plock) if (pl.typ === 'gl' && (pl.x - p.x) ** 2 + (pl.y - p.y) ** 2 > r2 && (lys || (fl + (pl.x | 0)) % 3 === 0)) { px(sx(pl.x), sy(pl.y), PAL.gul0); if (lys) { px(sx(pl.x) + 1, sy(pl.y), PAL.gul1); px(sx(pl.x), sy(pl.y) + 1, PAL.gul1); } }
   for (const l of lysande) if ((l.x - p.x) ** 2 + (l.y - p.y) ** 2 > r2) { px(sx(l.x), sy(l.y) - 2, l.f); px(sx(l.x) - 2, sy(l.y) + 1, l.f); }
   ritaHud(t);
 }
@@ -235,11 +243,22 @@ function ritaVakt(v, t) {
   }
   const b = RT.vakt(v.typ, f);
   skugga(sx(v.x), sy(v.y) + (b.height >> 1) - 2, Math.round(b.width / 2.6), 3);
-  const vand = D.pim.x < v.x;
-  bild(b, sx(v.x) - (b.width >> 1), sy(v.y) - (b.height >> 1), vand);
+  const vand = D.pim.x < v.x, sk = v.doende != null ? Math.round((Math.random() - 0.5) * 3) : 0;
+  bild(b, sx(v.x) - (b.width >> 1) + sk, sy(v.y) - (b.height >> 1), vand);
+  // a1: tre vita blinkar innan vakten spricker
+  if (v.doende != null && Math.floor(v.doende * 10) % 2 === 0) { g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 3; i++) bild(b, sx(v.x) - (b.width >> 1) + sk, sy(v.y) - (b.height >> 1), vand); g.globalCompositeOperation = 'source-over'; return; }
   if (v.ont > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.5; bild(b, sx(v.x) - (b.width >> 1), sy(v.y) - (b.height >> 1), vand); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
 }
 function ritaPim(p, t) {
+  if (D.laget === 'faller') {   // a5: Pim snurrar (vänder sig fort), sedan gräver den ner sig i en jordhög
+    const ft = D.fallT, b = RT.pim(ft < 0.7 ? Math.floor(ft * 12) % 4 : 0, { ont: ft < 0.25 });
+    const ner = ft < 0.7 ? 0 : Math.min(18, Math.round((ft - 0.7) / 0.5 * 18)), x = sx(p.x), y = sy(p.y);
+    skugga(x, y + 7, 7, 2);
+    if (ft < 0.7) bild(b, x - 10, y - 10, Math.floor(ft * 14) % 2 === 1);
+    else if (ner < 18) g.drawImage(b, 0, 0, b.width, b.height - ner, x - 10, y - 10 + ner, b.width, b.height - ner);
+    if (ft >= 0.6) { rect(x - 8, y + 4, 16, 4, PAL.jord2); rect(x - 6, y + 2, 12, 2, PAL.jord1); rect(x - 3, y + 1, 6, 1, PAL.jord0); }
+    return;
+  }
   const blink = p.skydd > 0 && Math.floor(t * 20) % 2 === 0 && p.ont <= 0;
   if (blink) return;
   const b = RT.pim(p.f, { slag: p.slag > 0, ont: p.ont > 0, borr: D.borr });
@@ -249,7 +268,7 @@ function ritaPim(p, t) {
 
 // ---------- HUD ----------
 export function ritaHud(t) {
-  const p = D.pim, top = V.top + 3, L = LAGER[D.lager];
+  const p = D.pim, top = V.top + 3, L = lagerInfo(D.lager);
   // hälsa
   const hw = Math.min(90, Math.round(V.W * 0.36));
   rect(3, top, hw + 16, 13, 'rgba(27,20,32,0.72)');
@@ -272,24 +291,28 @@ export function ritaHud(t) {
     rect(x - 2, y - 1, w + 4, 15, 'rgba(27,20,32,0.72)');
     skriv(T(D.vakt.namn || L.vakt), V.W / 2, y + 1, { align: 'c', color: PAL.rod0 });
     stapel(x, y + 9, w, 4, D.vakt.hp / D.vakt.max, PAL.rod1);
+    vaktPil(t);
   } else if (D.varning > 0 && Math.floor(t * 4) % 2) {
     skriv(T(['The guardian is coming!', 'Vakten kommer!']), V.W / 2, top + 30, { align: 'c', color: PAL.rod0, outline: PAL.natt });
   }
-  // XP och nivå
+  texterMitt(t);
+  // XP och nivå (u4: hur långt det är kvar, «62 / 100»)
   const by = V.H - V.bot - 30;
   rect(0, by - 2, V.W, 32 + V.bot, 'rgba(27,20,32,0.72)');
-  const nivTxt = T(['LV {0}', 'NIV {0}'], D.niva);
-  stapel(4, by, V.W - 12 - textW(nivTxt), 6, D.xp / xpTill(D.niva), PAL.kri1);
+  const nivTxt = T(['LV {0}', 'NIV {0}'], D.niva), xpTxt = `${Math.floor(D.xp)}/${xpTill(D.niva)}`;
+  stapel(4, by, V.W - 16 - textW(nivTxt) - textW(xpTxt), 6, D.xp / xpTill(D.niva), PAL.kri1);
+  skriv(xpTxt, V.W - 8 - textW(nivTxt), by - 1, { align: 'r', color: PAL.vit2 });
   skriv(nivTxt, V.W - 4, by - 1, { align: 'r', color: PAL.kri0 });
-  // platserna: vapen och egenskaper
+  // platserna: vapen och egenskaper med nivåsiffran; tryck för listan (u4)
   let x = 4;
-  for (const [k, w] of platserVapen()) { platsRita(x, by + 9, k, w.n); x += 17; }
+  for (const [k, w] of platserVapen()) { platsRita(x, by + 9, k, w.n, false, w.evo); x += 17; }
   x += 4;
   for (const [k, n] of platserEgen()) { platsRita(x, by + 9, k, n, true); x += 17; }
-  // glimmer i den här dykningen
-  const gtxt = `${Math.floor(D.fynd)}`;
-  g.drawImage(RT.ikon('glimmer'), V.W - 18 - textW(gtxt), by + 10);
-  skriv(gtxt, V.W - 3, by + 13, { align: 'r', color: PAL.gul0 });
+  if (x > 8) zon('platser', 2, by + 7, x - 2, 20, () => window.__platser?.(), { nyp: 2 });
+  // glimmer i den här dykningen, större (u4)
+  const gtxt = `${Math.floor(D.fynd)}`, gw = textW(gtxt) * 2;
+  g.drawImage(RT.ikon('glimmer'), V.W - 20 - gw, by + 10);
+  skriv(gtxt, V.W - 3, by + 10, { align: 'r', color: PAL.gul0, scale: 2, shadow: PAL.natt });
   // tummens styrspak
   if (window.__spak?.aktiv) {
     const s = window.__spak;
@@ -297,8 +320,57 @@ export function ritaHud(t) {
     rect(Math.round(s.x) - 4, Math.round(s.y) - 4, 8, 8, 'rgba(255,248,236,0.55)'); rect(Math.round(s.x) - 3, Math.round(s.y) - 5, 6, 10, 'rgba(255,248,236,0.55)');
   }
 }
-function platsRita(x, y, k, n, egen = false) {
-  rect(x, y, 16, 16, egen ? PAL.natt2 : PAL.jord5); rect(x, y, 16, 1, PAL.natt3);
+function platsRita(x, y, k, n, egen = false, evo = false) {
+  rect(x, y, 16, 16, evo ? PAL.gul2 : egen ? PAL.natt2 : PAL.jord5); rect(x, y, 16, 1, evo ? PAL.gul0 : PAL.natt3);
+  if (evo) rect(x + 1, y + 1, 14, 14, PAL.jord5);
   g.drawImage(RT.ikon(k), x + 1, y + 1);
   for (let i = 0; i < n; i++) px(x + 2 + i * 3, y + 14, PAL.gul1);
+  skriv(evo ? '+' : `${n}`, x + 15, y - 1, { align: 'r', color: n >= 5 || evo ? PAL.gul0 : PAL.vit, outline: PAL.natt });
+}
+// u4/m5: en pil vid skärmkanten pekar mot vakten när den är utanför bild
+function vaktPil(t) {
+  const v = D.vakt; if (!v) return;
+  const x = sx(v.x), y = sy(v.y), m = 10, y0 = V.top + 44, y1 = V.H - V.bot - 44;
+  if (x > m && x < V.W - m && y > y0 && y < y1) return;
+  const cx = V.W / 2, cy = (y0 + y1) / 2, dx = x - cx, dy = y - cy;
+  const k = Math.min((V.W / 2 - m) / Math.abs(dx || 1e-3), ((y1 - y0) / 2) / Math.abs(dy || 1e-3));
+  const ax = Math.round(cx + dx * k), ay = Math.round(cy + dy * k), a = Math.atan2(dy, dx), studs = Math.floor(t * 4) % 2;
+  for (let i = 0; i < 7; i++) { const w = 7 - i; for (let j = -w; j <= w; j++) { const bx = ax - Math.cos(a) * (i + studs * 2) - Math.sin(a) * j * 0.6, by2 = ay - Math.sin(a) * (i + studs * 2) + Math.cos(a) * j * 0.6; px(Math.round(bx), Math.round(by2), i === 0 || Math.abs(j) === w ? PAL.kontur : PAL.rod1); } }
+  const tx = Math.round(ax - Math.cos(a) * 16), ty = Math.round(ay - Math.sin(a) * 16) - 3;
+  skriv('!', tx, ty, { align: 'c', color: PAL.rod0, outline: PAL.natt });
+}
+// texterna mitt på skärmen: NIVÅ! (a3), kistan (m4), utvecklat vapen (s2), relik (s6), första glimret (m2)
+function texterMitt(t) {
+  const p = D.pim, px0 = sx(p.x), py0 = sy(p.y);
+  if (D.nivaText > 0) {
+    const a = 0.9 - D.nivaText, y = py0 - 22 - Math.round(Math.min(1, a / 0.15) * 6) + (a > 0.15 && a < 0.25 ? 2 : 0);
+    skriv(T(['LEVEL UP!', 'NIVÅ!']), px0, y, { align: 'c', color: PAL.kri0, outline: PAL.natt, scale: 2 });
+  }
+  if (D.kistaText > 0) {
+    const a = 1.4 - D.kistaText, y = V.top + 60 - Math.round(Math.min(1, a / 0.2) * 6);
+    skriv(T(['Chest!', 'Kista!']), V.W / 2, y, { align: 'c', color: PAL.gul0, outline: PAL.natt, scale: 2 });
+    skriv(D.evoText ? T(['+{0} glimmer', '+{0} glimmer'], D.kistaGlimmer || 20) : T(['+1 card, +{0} glimmer', '+1 kort, +{0} glimmer'], D.kistaGlimmer || 20), V.W / 2, y + 18, { align: 'c', color: PAL.vit, outline: PAL.natt });
+  }
+  if (D.evoText) {
+    const E = EVO[D.evoText.k], y = V.top + 96;
+    skriv(T(['{0} became {1}!', '{0} blev {1}!'], T(VAPEN[D.evoText.k].namn), T(E.namn)), V.W / 2, y, { align: 'c', color: PAL.gul0, outline: PAL.natt });
+    skriv(T(E.text), V.W / 2, y + 11, { align: 'c', color: PAL.vit, outline: PAL.natt });
+  }
+  if (D.relikText) {
+    const Rl = RELIKER[D.relikText.k], y = V.top + 124;
+    skriv(T(['Relic: {0}!', 'Relik: {0}!'], T(Rl.namn)), V.W / 2, y, { align: 'c', color: PAL.kri0, outline: PAL.natt });
+    skriv(T(Rl.text), V.W / 2, y + 11, { align: 'c', color: PAL.vit, outline: PAL.natt });
+  }
+  // m2: det första glimret får en pil och texten «Glimmer!»
+  if (D.forstaKorn && D.t < 40) {
+    let b = null, bd = 1e9;
+    for (const pl of D.plock) if (pl.typ === 'gl') { const d = (pl.x - p.x) ** 2 + (pl.y - p.y) ** 2; if (d < bd) { bd = d; b = pl; } }
+    if (b) {
+      const x = sx(b.x), y = sy(b.y), studs = Math.floor(t * 4) % 2;
+      if (x > 6 && x < V.W - 6 && y > V.top + 30 && y < V.H - V.bot - 40) {
+        for (let i = 0; i < 4; i++) rect(x - 3 + i, y - 8 - i - studs, 7 - i * 2, 1, PAL.gul0);
+        skriv(T(['Glimmer!', 'Glimmer!']), x, y - 22 - studs, { align: 'c', color: PAL.gul0, outline: PAL.natt });
+      }
+    }
+  }
 }

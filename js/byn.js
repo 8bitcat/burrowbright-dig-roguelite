@@ -2,8 +2,8 @@
 // Det viktiga nås direkt: GRÄV, dagens gåva, butiken, kartan, kompisarna (grundregel 2).
 import { g, V, PAL, rect, px, bild, skugga, skriv, textW, zon, knapp, knappRita, prick, stapel, pek, band } from './skarm.js';
 import * as RT from './ritning.js';
-import { S, bodInne, bodTak, bodFull, gavaKlar, svitNu, kostStuga, kostKok, ladaErbjudande, ager, idag } from './lager.js';
-import { STUGOR, KOK } from './data.js';
+import { S, bodInne, bodTak, bodFull, gavaKlar, svitNu, kostStuga, kostKok, ladaErbjudande, ager, idag, uppdragKlara, bokKlara } from './lager.js';
+import { STUGOR, KOK, KOP } from './data.js';
 import { T, tal, tid } from './sprak.js';
 
 const A = () => window.ARK;
@@ -23,12 +23,12 @@ export function stugPlatser() {
 // har stugan något som väntar (röd prick)?
 export function stugPrick(k) {
   if (k === 'bod') return bodInne() >= Math.max(20, bodTak() * 0.5);
-  if (k === 'kok') return Object.keys(KOK).some((n) => { const c = kostKok(n); return c != null && S.glimmer >= c; });
+  if (k === 'kok') return uppdragKlara() > 0 || Object.keys(KOK).some((n) => { const c = kostKok(n); return c != null && S.glimmer >= c; });
   if (k === 'smedja' || k === 'stall') { const c = kostStuga(k); return S.stugor[k] === 0 && c != null && S.glimmer >= c; }
   return false;
 }
 
-export function ritaByn(t, oppna) {
+export function ritaByn(t, oppna, o = {}) {
   const W = V.W, H = V.H, top = V.top;
   // himmel och äng
   rect(0, 0, W, top + 40, '#8fd0f0');
@@ -71,17 +71,19 @@ export function ritaByn(t, oppna) {
   // rök från smedjan
   if (S.stugor.smedja) for (let i = 0; i < 3; i++) { const a = (t * 0.6 + i / 3) % 1, x = P.smedja.x + 47 + Math.round(Math.sin(a * 6 + i) * 2), y = P.smedja.y - Math.round(a * 18); g.globalAlpha = 1 - a; rect(x, y, 3, 3, PAL.sten1); g.globalAlpha = 1; }
   // erbjudandet i smedjan
+  // u5: erbjudandeskylten är större (44 pt) och säger vad som erbjuds
   const kvar = ladaErbjudande();
   if (kvar && S.stugor.smedja) {
-    const s = `${T(['Offer', 'Erbjudande'])} ${tid(kvar / 1000 / 60) }`, w = textW(s) + 8, x = Math.round(P.smedja.x + 32 - w / 2), y = P.smedja.y - 12;
-    rect(x, y, w, 11, PAL.kontur); rect(x + 1, y + 1, w - 2, 9, Math.floor(t * 2) % 2 ? PAL.rod1 : PAL.rod2);
-    skriv(s, x + w / 2, y + 2, { align: 'c', color: PAL.vit });
-    zon('erbj_lada', x, y, w, 11, () => oppna('erbjudande', { k: 'gravarlada' }), { ljud: 'open' });
+    const s1 = T(KOP.gravarlada.namn), s2 = tid(kvar / 1000 / 60), w = Math.max(textW(s1), textW(s2)) + 12, x = Math.round(P.smedja.x + 32 - w / 2), y = P.smedja.y - 22;
+    rect(x, y, w, 20, PAL.kontur); rect(x + 1, y + 1, w - 2, 18, Math.floor(t * 2) % 2 ? PAL.rod1 : PAL.rod2); rect(x + 1, y + 1, w - 2, 1, PAL.rod0);
+    skriv(s1, x + w / 2, y + 2, { align: 'c', color: PAL.vit });
+    skriv(s2, x + w / 2, y + 11, { align: 'c', color: PAL.gul0 });
+    zon('erbj_lada', x, y, w, 20, () => oppna('erbjudande', { k: 'gravarlada' }), { ljud: 'open', nyp: 4 });
   }
   // grävhålet och Pim
   { const p = P.hal; g.drawImage(RT.stuga('hal'), p.x, p.y);
     const pf = Math.floor(t * 2) % 4 === 0 ? 1 : 0, pb = RT.pim(pf);
-    skugga(p.x + 8, p.y + 44, 6, 2); bild(pb, p.x - 2, p.y + 26);
+    if (!o.dold) { skugga(p.x + 8, p.y + 44, 6, 2); bild(pb, p.x - 2, p.y + 26); }
     zon('hal', p.x + 8, p.y + 14, 48, 40, () => oppna('forbered'), { ljud: 'open' }); }
   // lysmaskar
   if (!flugor) flugor = Array.from({ length: 7 }, (_, i) => ({ x: A().hash(i, 1) * W, y: jordTop + 20 + A().hash(i, 2) * (H - jordTop - 120), f: A().hash(i, 3) * 6 }));
@@ -92,20 +94,31 @@ export function ritaByn(t, oppna) {
   rect(0, top, W, 22, 'rgba(27,20,32,0.55)');
   g.drawImage(RT.ikon('glimmer'), 4, ty + 1);
   skriv(tal(S.glimmer), 20, ty + 4, { color: PAL.gul0, shadow: PAL.natt });
-  const sv = svitNu(), svx = 30 + textW(tal(S.glimmer)) + 8;
-  g.drawImage(RT.ikon('svit'), svx, ty + 1); skriv(`${sv}`, svx + 15, ty + 4, { color: sv ? PAL.glod0 : PAL.vit2, shadow: PAL.natt });
-  zon('svit', svx, ty, 30, 16, () => oppna('gava'), { ljud: 'open' });
+  // u5: sviten som ett chip med text, «4 dagar i rad», som går att trycka på
+  const sv = svitNu(), svx = 30 + textW(tal(S.glimmer)) + 6, svs = sv === 1 ? T(['1 day in a row', '1 dag i rad']) : sv ? T(['{0} days in a row', '{0} dagar i rad'], sv) : T(['Start a streak', 'Börja en svit']);
+  const svw = Math.min(textW(svs) + 22, W - svx - 66);
+  rect(svx, ty, svw, 16, PAL.kontur); rect(svx + 1, ty + 1, svw - 2, 14, sv ? PAL.glod3 : PAL.tra3); rect(svx + 1, ty + 1, svw - 2, 1, sv ? PAL.glod1 : PAL.tra2);
+  g.drawImage(RT.ikon('svit'), svx + 1, ty + 1); skriv(svs, svx + 16, ty + 5, { color: PAL.vit, shadow: PAL.natt });
+  zon('svit', svx, ty, svw, 16, () => oppna('gava'), { ljud: 'open' });
   const gb = 26;
   knapp('gava', W - gb * 2 - 8, ty - 1, gb, 20, '', () => oppna('gava'), { farg: 'rod', ikon: RT.ikon('gava'), ljud: 'open' });
   if (gavaKlar()) prick(W - gb - 12, ty);
   knapp('install', W - gb - 4, ty - 1, gb, 20, '', () => oppna('install'), { farg: 'tra', ikon: RT.ikon('install'), ljud: 'open' });
+  skriv(T(['Gift', 'Gåva']), W - gb * 1.5 - 8, ty + 21, { align: 'c', color: PAL.vit, outline: PAL.tra4 });
+  skriv(T(['Menu', 'Meny']), W - gb / 2 - 4, ty + 21, { align: 'c', color: PAL.vit, outline: PAL.tra4 });
 
   // ---------- nederdelen: GRÄV, dagens dykning och flikarna ----------
   const bot = H - V.bot - 4, fh = 28, fy = bot - fh;
   const gy = fy - 34, gw = Math.min(150, W - 70);
-  knapp('grav', Math.round(W / 2 - gw / 2) - 16, gy, gw, 30, T(['DIG!', 'GRÄV!']), () => oppna('forbered'), { farg: 'gul', ljud: 'open' });
-  const dx = Math.round(W / 2 + gw / 2) - 10, dg = S.dagens.datum === idag() && S.dagens.gjord;
-  knapp('dagens', dx, gy, 36, 30, '', () => oppna('dagens'), { farg: 'bla', ikon: RT.ikon('dagens'), ljud: 'open' });
+  // u5: GRÄV! visar bästa lager, Dagens har en text
+  const gx = Math.round(W / 2 - gw / 2) - 16, gNere = pek.ner && pek.zon?.id === 'grav';
+  knapp('grav', gx, gy, gw, 30, S.basta.lager ? '' : T(['DIG!', 'GRÄV!']), () => oppna('forbered'), { farg: 'gul', ljud: 'open' });
+  if (S.basta.lager) { skriv(T(['DIG!', 'GRÄV!']), gx + gw / 2, gy + 5 + (gNere ? 1 : 0), { align: 'c', color: PAL.tra4 }); skriv(T(['Best: layer {0}', 'Bäst: lager {0}'], S.djupast || S.basta.lager), gx + gw / 2, gy + 16 + (gNere ? 1 : 0), { align: 'c', color: PAL.tra3 }); }
+  const dx = Math.round(W / 2 + gw / 2) - 10, dg = S.dagens.datum === idag() && S.dagens.gjord, dNere = pek.ner && pek.zon?.id === 'dagens';
+  knappRita(dx, gy, 36, 30, '', { farg: 'bla', nere: dNere });
+  g.drawImage(RT.ikon('dagens'), dx + 11, gy + 2 + (dNere ? 2 : 0));
+  skriv(T(['Daily', 'Dagens']), dx + 18, gy + 17 + (dNere ? 2 : 0), { align: 'c', color: PAL.vit, shadow: 'rgba(0,0,0,0.3)' });
+  zon('dagens', dx, gy, 36, 30, () => oppna('dagens'), { ljud: 'open' });
   if (!dg) prick(dx + 33, gy + 1);
   const flikar = [['karta', T(['Map', 'Karta'])], ['butik', T(['Shop', 'Butik'])], ['vanner', T(['Friends', 'Kompisar'])], ['topp', T(['Top', 'Topp'])]];
   const fw = Math.floor((W - 10) / 4);
@@ -116,5 +129,6 @@ export function ritaByn(t, oppna) {
     g.drawImage(ik, Math.round(x + fw / 2 - 7), yy + 2);
     skriv(s, x + fw / 2, yy + 16, { align: 'c', color: PAL.vit, shadow: 'rgba(0,0,0,0.3)' });
     zon('flik_' + k, x + 1, fy, fw - 2, fh, () => oppna(k), { ljud: 'open' });
+    if (k === 'karta' && bokKlara() > 0) prick(x + fw - 6, fy + 1);
   });
 }

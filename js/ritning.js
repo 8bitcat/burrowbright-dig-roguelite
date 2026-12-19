@@ -327,6 +327,47 @@ export function kista(f = 0) {
     P.rect(1, 2, 1, 9, R.gul[2]); P.rect(12, 2, 1, 9, R.gul[2]);
   });
 }
+// stora köpbilder (40×30) i erbjudandet och butiken: vad man faktiskt får
+function glimHog(P, cx, by, n) { for (let i = 0; i < n; i++) { const x = cx + ((i * 7) % 11) - 5, y = by - Math.floor(i / 3) * 3; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (Math.abs(dx) + Math.abs(dy) <= 2) P.px(x + dx, y + dy, Math.abs(dx) + Math.abs(dy) === 2 ? R.gul[2] : dx + dy < 0 ? R.gul[0] : R.gul[1]); } }
+function storKista(P, x, y, oppen) {
+  P.rect(x, y + 8, 22, 12, R.tra[2]); P.rect(x, y + 8, 22, 1, R.tra[1]); P.rect(x, y + 17, 22, 3, R.tra[3]);
+  if (oppen) { P.rect(x, y, 22, 5, R.tra[1]); P.rect(x, y, 22, 1, R.tra[0]); P.rect(x + 2, y + 5, 18, 3, R.natt[1]); }
+  else { P.rect(x, y + 3, 22, 6, R.tra[1]); P.rect(x, y + 3, 22, 1, R.tra[0]); }
+  for (const bx of [x, x + 21]) P.rect(bx, y + (oppen ? 0 : 3), 1, oppen ? 20 : 17, R.gul[2]);
+  P.rect(x + 9, y + 8, 4, 5, R.gul[1]); P.px(x + 9, y + 8, R.gul[0]); P.px(x + 11, y + 11, R.gul[3]);
+}
+function stordBagge(P, x, y, skal) {
+  for (const bx of [3, 8, 13]) P.rect(x + bx, y + 13, 2, 2, R.natt[2]);
+  klot(P, x + 9, y + 8, 8, 6, skal); klot(P, x + 17, y + 8, 3, 3, R.natt.slice(0, 3));
+  P.px(x + 18, y + 6, R.vit[0]); P.px(x + 19, y + 6, R.vit[0]);
+  for (let yy = 3; yy <= 13; yy++) P.px(x + 9, y + yy, skal[skal.length - 1]);
+}
+export function kopBild(k) {
+  return gor(`kopbild_${k}`, 40, 30, (P) => {
+    if (k === 'gravarlada') {   // lådan med Glödis på och glimmer
+      P.rect(4, 14, 24, 14, R.tra[2]); P.rect(4, 14, 24, 1, R.tra[1]); P.rect(4, 20, 24, 1, R.tra[3]); P.rect(4, 26, 24, 2, R.tra[3]);
+      for (const bx of [4, 27]) P.rect(bx, 14, 1, 14, R.tra[3]);
+      stordBagge(P, 7, 0, R.glod.slice(1)); P.px(13, 5, R.gul[0]); P.px(19, 8, R.glod[0]);
+      glimHog(P, 33, 26, 5);
+    } else if (k === 'dubbelbod') {   // två stora svampar
+      for (const [x, r] of [[11, 9], [28, 8]]) { P.rect(x - 2, 14, 5, 15, R.vit[1]); P.rect(x - 2, 14, 1, 15, R.vit[0]); P.rect(x + 2, 14, 1, 15, R.vit[2]); klot(P, x, 11, r, 6, R.svamp); for (const [dx, dy] of [[-4, -2], [2, -4], [5, 0]]) { P.px(x + dx, 11 + dy, R.vit[0]); P.px(x + dx + 1, 11 + dy, R.vit[1]); } }
+      glimHog(P, 20, 27, 3);
+    } else if (k === 'kristallborr') {   // borren snett uppåt med skärvor
+      P.rect(3, 20, 12, 6, R.tra[2]); P.rect(3, 20, 12, 1, R.tra[1]); P.rect(3, 25, 12, 1, R.tra[3]);
+      for (let i = 0; i < 20; i++) { const x = 15 + i, y = 22 - Math.round(i * 0.75), w = Math.max(1, 4 - Math.floor(i / 5)); for (let j = -w; j <= w; j++) P.px(x, y + j, j < 0 ? R.kri[0] : j === 0 ? R.kri[1] : j < w ? R.kri[2] : R.kri[4]); }
+      for (const [x, y] of [[30, 16], [36, 10], [26, 4]]) { P.px(x, y, R.kri[0]); P.px(x + 1, y, R.kri[2]); P.px(x, y + 1, R.kri[3]); }
+    } else if (k === 'allt') {   // öppen kista med allt i
+      storKista(P, 9, 8, true);
+      glimHog(P, 20, 12, 4); stordBagge(P, 1, 13, R.glod.slice(1));
+      for (let i = 0; i < 8; i++) P.px(30 + i, 10 - Math.round(i * 0.7), i < 4 ? R.kri[1] : R.kri[0]);
+    } else if (k === 'skattkista') {   // stängd kista på en hög glimmer
+      glimHog(P, 20, 27, 9); storKista(P, 9, 4, false); glimHog(P, 6, 27, 2); glimHog(P, 34, 27, 2);
+    } else {   // glimmerpung
+      klot(P, 20, 18, 10, 9, R.jord.slice(0, 4)); P.rect(16, 7, 8, 3, R.jord[2]); P.rect(15, 9, 10, 1, R.rod[1]);
+      glimHog(P, 20, 8, 3); P.px(16, 14, R.jord[0]);
+    }
+  });
+}
 export function magnet() { return gor('magnet', 12, 12, (P) => { klot(P, 6, 6, 5, 5, R.kri.slice(1)); P.rect(4, 3, 4, 6, R.vit[0]); P.rect(5, 4, 2, 4, R.kri[3]); }); }
 export function kisel() { return gor('kisel', 5, 5, (P) => klot(P, 2, 2, 2, 2, R.sten.slice(0, 4))); }
 export function skarva(vinkel) {

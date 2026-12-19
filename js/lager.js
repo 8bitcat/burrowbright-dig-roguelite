@@ -23,6 +23,10 @@ function ny() {
     guide: { steg: 0, klar: false },
     dagar: [], glada: 0, nick: '', ljud: { musik: 0.7, ljud: 1 }, sett: {},
     ab: Math.random() < 0.5 ? 'a' : 'b',   // G4: A/B-variant per installation (b får Grävarlådan efter 2 dykningar, a efter 3)
+    uppdrag: { datum: '', lista: [], kista: false },          // s1 Mormors uppdrag
+    bok: { kryp: {}, vakt: {}, tagna: {} },                    // s3 Krypboken
+    baggXp: {}, reliker: [], elitKistor: 0, extraKort: 0,      // s5 skalbaggarna växer, s6 reliker, kistan från uppdragen
+    prov: null,                                                // p3 prova Kristallborren en dykning
   };
 }
 function lasIn() {
@@ -31,7 +35,7 @@ function lasIn() {
     if (s && s.v === 1) {
       const b = ny();
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
-      for (const k of ['stugor', 'kok', 'borrsteg', 'val', 'svit', 'gava', 'bod', 'kop', 'erbj', 'dagens', 'guide', 'ljud', 'basta']) s[k] = { ...b[k], ...(s[k] || {}) };
+      for (const k of ['stugor', 'kok', 'borrsteg', 'val', 'svit', 'gava', 'bod', 'kop', 'erbj', 'dagens', 'guide', 'ljud', 'basta', 'bok']) s[k] = { ...b[k], ...(s[k] || {}) };
       return s;
     }
   } catch { /* trasig sparning: börja om */ }
@@ -107,6 +111,7 @@ export function bodSkorda() {
   const n = bodInne();
   if (n <= 0) return 0;
   S.glimmer += n; S.glimmerTot += n; S.bod.t = Date.now();
+  uppdragNotera('bod');
   spara();
   return n;
 }
@@ -165,7 +170,7 @@ export const kostKok = (k) => KOK[k].kost[S.kok[k]] ?? null;
 export function kopKok(k) {
   const c = kostKok(k);
   if (c == null || S.glimmer < c) return false;
-  S.glimmer -= c; S.kok[k] += 1; spara(true); return true;
+  S.glimmer -= c; S.kok[k] += 1; uppdragNotera('kok'); spara(true); return true;
 }
 export const kostBorr = (b) => BORRSTEG[S.borrsteg[b]]?.kost ?? null;
 export function kopBorr(b) {
@@ -173,6 +178,63 @@ export function kopBorr(b) {
   if (c == null || S.glimmer < c || !harBorr(b)) return false;
   S.glimmer -= c; S.borrsteg[b] += 1; spara(true); return true;
 }
+
+// ---------- Mormors uppdrag (s1): tre små mål om dagen, alla tre ger en kista (+1 kort i nästa dykning) ----------
+const runda = (n, s) => Math.round(n / s) * s;
+export const UPPDRAG = {
+  kryp: { text: ['Defeat {0} critters', 'Besegra {0} kryp'], mal: () => runda(150 + Math.min(450, S.dyk * 15), 50) },
+  lager: { text: ['Reach layer {0}', 'Nå lager {0}'], mal: () => Math.max(2, Math.min(12, S.djupast)) },
+  bod: { text: ['Harvest the Mushroom Shed', 'Skörda svampboden'], mal: () => 1 },
+  glimmer: { text: ['Bring home {0} glimmer', 'Ta hem {0} glimmer'], mal: () => runda(300 + Math.min(1700, S.dyk * 40), 100) },
+  vakt: { text: ['Defeat a guardian', 'Besegra en vakt'], mal: () => 1 },
+  dyk: { text: ['Dig {0} times', 'Gräv {0} gånger'], mal: () => 2 },
+  kok: { text: ['Buy something in the kitchen', 'Köp något i köket'], mal: () => 1 },
+};
+export const UPPDRAG_GLIMMER = 150;
+export function uppdragIdag() {
+  const d = idag();
+  if (S.uppdrag?.datum !== d || !S.uppdrag.lista?.length) {
+    const nycklar = Object.keys(UPPDRAG), lista = [];
+    let fro = Math.floor(Date.parse(d + 'T12:00:00') / DAG) % 233280;
+    while (lista.length < 3) { fro = (fro * 9301 + 49297) % 233280; const k = nycklar[fro % nycklar.length]; if (!lista.some((u) => u.id === k)) lista.push({ id: k, mal: UPPDRAG[k].mal(), n: 0, tagen: false }); }
+    S.uppdrag = { datum: d, lista, kista: false }; spara();
+  }
+  return S.uppdrag;
+}
+// n = hur mycket det ökar; hogst = sätt till det högsta värdet (lager)
+export function uppdragNotera(id, n = 1, hogst = false) {
+  const u = uppdragIdag();
+  for (const x of u.lista) if (x.id === id && !x.tagen) x.n = hogst ? Math.max(x.n, n) : x.n + n;
+  spara();
+}
+export function uppdragTa(i) {
+  const u = uppdragIdag(), x = u.lista[i];
+  if (!x || x.tagen || x.n < x.mal) return null;
+  x.tagen = true; S.glimmer += UPPDRAG_GLIMMER; S.glimmerTot += UPPDRAG_GLIMMER;
+  let kista = false;
+  if (!u.kista && u.lista.every((y) => y.tagen)) { u.kista = true; S.extraKort = (S.extraKort || 0) + 1; kista = true; }
+  spara(true);
+  return { glimmer: UPPDRAG_GLIMMER, kista };
+}
+export const uppdragKlara = () => uppdragIdag().lista.filter((x) => !x.tagen && x.n >= x.mal).length;
+
+// ---------- Krypboken (s3): varje sort fylls i, 100/500/2 000 besegrade ger glimmer ----------
+export const BOK_STEG = [100, 500, 2000], BOK_GLIMMER = [50, 150, 400];
+export function bokTa(typ) {
+  const n = S.bok.kryp[typ] || 0, t = S.bok.tagna[typ] || 0;
+  if (t >= 3 || n < BOK_STEG[t]) return 0;
+  S.bok.tagna[typ] = t + 1; const gl = BOK_GLIMMER[t]; S.glimmer += gl; S.glimmerTot += gl;
+  spara(true);
+  return gl;
+}
+export const bokKlara = () => Object.keys(S.bok.kryp).filter((k) => { const t = S.bok.tagna[k] || 0; return t < 3 && (S.bok.kryp[k] || 0) >= BOK_STEG[t]; }).length;
+
+// ---------- skalbaggarna växer (s5): erfarenhet = kryp som besegrats med baggen med ----------
+export const BAGG_STEG = [0, 400, 2000];
+export const baggSteg = (k) => { const x = S.baggXp[k] || 0; return x >= BAGG_STEG[2] ? 3 : x >= BAGG_STEG[1] ? 2 : 1; };
+
+// ---------- reliker (s6) ----------
+export const harRelik = (k) => S.reliker.includes(k);
 
 // ---------- erbjudanden ----------
 // Grävarlådan (startpaketet, G2) erbjuds efter tredje (variant b: andra) hemkomsten, i 72 timmar (sedan finns den kvar i butiken)

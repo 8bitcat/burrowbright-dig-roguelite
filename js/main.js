@@ -1,14 +1,14 @@
 // Burrowbright – start, bildrutan, styrspaken och allt som binder ihop byn, dykningen, rutorna, ljudet och appen.
 import { VERSION, WEB, APP_STORE_ID, BUNDLE, STATS_APP } from './config.js';
 import { T, tal } from './sprak.js';
-import { g, V, PAL, anpassa, rect, panel, skriv, textW, zonerKlara, pekskarm, pek, zonAv } from './skarm.js';
+import { g, V, PAL, anpassa, rect, panel, skriv, textW, zonerKlara, pekskarm, pek, zonAv, zon, bild } from './skarm.js';
 import * as RT from './ritning.js';
-import { S, nySpelare, spara, markeraDag, speldagar, svitDyk, idag, bodFull, ladaErbjudande, ager } from './lager.js';
-import { MILJO, KOP } from './data.js';
-import { D, vidHandelse, startaDyk, uppdatera, styr, djupare, slut, avsluta, paus, miljoFor } from './dyk.js';
+import { S, nySpelare, spara, markeraDag, speldagar, svitDyk, idag, bodFull, ladaErbjudande, ager, uppdragNotera, uppdragKlara, baggSteg, startlager, harBorr, harLampa, harBagge } from './lager.js';
+import { MILJO, KOP, BAGGAR, BORRAR, LAMPOR } from './data.js';
+import { D, vidHandelse, startaDyk, uppdatera, styr, djupare, slut, avsluta, paus, miljoFor, valjBasta } from './dyk.js';
 import { ritaDyk } from './dykvy.js';
-import { ritaByn } from './byn.js';
-import { R, visa, stang, oppen, ritaRuta, handlingar } from './rutor.js';
+import { ritaByn, stugPlatser } from './byn.js';
+import { R, visa, ovanpa, stang, oppen, ritaRuta, handlingar } from './rutor.js';
 import * as ljud from './ljud.js';
 import { ritaGuide, guideTryck, guideHandelse, guideHandlingar, guideAktiv, startaOm } from './guide.js';
 import { startShop, buy, restore, priceText, canBuy } from './shop.js';
@@ -40,12 +40,21 @@ function musikNu() {
 }
 
 // ---------- dykningen ----------
-function dyk({ lager = 1, dagens = false } = {}) {
+// a4: Pim hoppar ner i hålet, skärmen sluts i en cirkel runt hålet och öppnas igen i grottan
+function dyk(o = {}) { if (G.over) return; G.over = { fas: 'ner', t: 0, o }; ljud.spela('hopp'); }
+function dykNu({ lager = 1, dagens = false } = {}) {
   const forsta = S.dyk === 0 && !dagens;
-  startaDyk({ lager: forsta ? 1 : lager, dagens, forsta });
+  // p3: provdykningen med Kristallborren
+  let borr = null;
+  if (S.prov?.kvar > 0 && !dagens && !ager('kristallborr')) { borr = S.prov.borr; S.prov.kvar = 0; spara(); st8('prov_borr'); }
+  startaDyk({ lager: forsta ? 1 : lager, dagens, forsta, borr });
   G.var = 'dyk';
   G.dragSum = 0;
   musikNu();
+}
+// m1: förberedelsen visas först när det finns något att välja
+function forberedBehovs() {
+  return startlager().length > 1 || Object.keys(BORRAR).filter(harBorr).length > 1 || Object.keys(LAMPOR).filter(harLampa).length > 1 || Object.keys(BAGGAR).filter(harBagge).length > 1;
 }
 vidHandelse((typ, d) => {
   switch (typ) {
@@ -54,7 +63,7 @@ vidHandelse((typ, d) => {
     case 'plopp': ljud.spela('plop'); break;
     case 'vakt': ljud.spela('boss'); ljud.musik('vakten'); guideHandelse('vakt'); break;
     case 'besegrad': {
-      ljud.spela('bossdown');
+      ljud.spela('bossdown'); uppdragNotera('vakt');
       const ny = d.lager > S.besegrad;
       S.besegrad = Math.max(S.besegrad, d.lager); S.djupast = Math.max(S.djupast, d.lager); spara();
       if (ny) { st8('vakt_' + d.lager); if (d.lager === 1) st8('forsta_vakt'); if (d.lager >= 2) happyMoment('vakt', speldagar()); }
@@ -64,9 +73,13 @@ vidHandelse((typ, d) => {
     }
     case 'valDjup': visa('djup', { lager: d.lager }); break;
     case 'djupare': ljud.spela('deeper'); S.djupast = Math.max(S.djupast, d.lager); spara(); musikNu(); break;
-    case 'val': ljud.spela('levelup'); guideHandelse('val'); visa('val'); break;
+    case 'val':
+      if (D.autoGratis && D.valGratis) { valjBasta(); break; }   // m6: «Välj åt mig» tar även resten av gratiskorten
+      ljud.spela('levelup'); guideHandelse('val'); visa('val'); break;
     case 'slut': slutet(d); break;
-    case 'valt': break;
+    case 'valt': st8('val_' + d.k); break;
+    case 'evo': ljud.spela('evo'); st8('evo_' + d.k); break;
+    case 'relik': ljud.spela('relik'); st8('relik_' + d.k); spara(true); break;
     default: ljud.spela(typ);
   }
 });
@@ -85,13 +98,26 @@ function slutet(res) {
     vanner.rapportera({ dag: idag(), stjarnor: res.lager, tips: Math.min(99999, poang), streak: sv.n, rang: S.djupast }).catch?.(() => {});
     st8('dagens_klar');
   }
+  // s3 Krypboken, s6 elitkistorna, s5 baggen växer, s1 uppdragen
+  for (const [k, n] of Object.entries(res.dodade || {})) S.bok.kryp[k] = (S.bok.kryp[k] || 0) + n;
+  S.elitKistor = (S.elitKistor || 0) + (res.elitKistor || 0);
+  const nyheter = [];
+  if (res.bagge && res.bagge !== 'ingen') {
+    const fore = baggSteg(res.bagge);
+    S.baggXp[res.bagge] = (S.baggXp[res.bagge] || 0) + res.kryp;
+    const efter = baggSteg(res.bagge);
+    if (efter > fore) { nyheter.push(T(['{0} grew to stage {1}!', '{0} växte till steg {1}!'], T(BAGGAR[res.bagge].namn), efter)); st8('bagge_steg' + efter); }
+  }
+  uppdragNotera('kryp', res.kryp); uppdragNotera('lager', res.lager, true); uppdragNotera('glimmer', res.glimmer); uppdragNotera('dyk');
+  if (uppdragKlara() > 0) nyheter.push(T(["Granny's task done! Collect it in the kitchen.", 'Mormors uppdrag klart! Hämta det i köket.']));
   spara(true);
   ljud.spela(res.hemma ? 'win' : 'lose');
   st8(res.hemma ? 'dyk_hem' : 'dyk_foll');
+  if (!res.hemma) st8(`foll_l${res.lager}_t${Math.floor(res.tid / 60)}`);   // p5: var och när Pim faller
   if (forstaHem) st8('forsta_hem');
   if (rekord && S.dyk > 1 && res.lager >= 3) happyMoment('rekord', speldagar());
   guideHandelse('slut');
-  visa('slut', { res, rekord: rekord && S.dyk > 1 });
+  visa('slut', { res, rekord: rekord && S.dyk > 1, nyheter });
 }
 function tillByn() {
   avsluta(); G.var = 'byn'; musikNu();
@@ -110,10 +136,17 @@ function erbjudanden() {
   if (guideAktiv()) return;
   const kvar = ladaErbjudande();
   if (kvar && !S.erbj.ladaSedd) { S.erbj.ladaSedd = true; st8('erbjudande_visat'); st8('erbj_lada'); visa('erbjudande', { k: 'gravarlada', kvar: ladaErbjudande }); return; }
-  if (S.besegrad >= 4 && !S.erbj.borr && !ager('kristallborr')) { S.erbj.borr = true; st8('erbjudande_visat'); st8('erbj_borr'); visa('erbjudande', { k: 'kristallborr' }); return; }
+  // p3: efter vakten på lager 4 får spelaren prova Kristallborren en dykning, sedan erbjudandet
+  if (S.besegrad >= 4 && !S.erbj.borr && !ager('kristallborr')) {
+    S.erbj.borr = true; S.prov = { borr: 'kristall', kvar: 1 }; spara(); st8('prov_erbjuden');
+    visa('beloning', { titel: T(['Try the Crystal Drill!', 'Prova Kristallborren!']), bild: RT.kopBild('kristallborr'), text: T(['Your next dive is with the Crystal Drill, for free. Every hit splinters into shards!', 'Nästa dykning gör du med Kristallborren, gratis. Varje träff splittras i skärvor!']) });
+    return;
+  }
+  if (S.prov && S.prov.kvar === 0 && !S.prov.visad && !ager('kristallborr')) { S.prov.visad = true; spara(); st8('erbjudande_visat'); st8('erbj_borr'); visa('erbjudande', { k: 'kristallborr', prov: true }); return; }
   if (S.dyk >= 2 && bodFull() && !S.erbj.bod && !ager('dubbelbod')) { S.erbj.bod = true; st8('erbjudande_visat'); st8('erbj_bod'); visa('erbjudande', { k: 'dubbelbod' }); }
 }
-window.__visa = visa; window.__stang = stang; window.__dyk = (o) => dyk(o); window.__V = V; window.__zon = zonAv;
+window.__visa = visa; window.__stang = stang; window.__dyk = (o) => dykNu(o); window.__V = V; window.__zon = zonAv;
+window.__platser = () => { if (G.var === 'dyk' && D.laget === 'spel' && !oppen()) visa('platser'); };
 window.__paus = () => { if (D.laget !== 'spel' || oppen()) return; paus(true); visa('paus'); };
 
 // ---------- köpen ----------
@@ -146,8 +179,22 @@ handlingar({
   dyk, djupare: () => { djupare(); }, hem: (hemma, karnan) => slut(hemma, karnan), fortsatt: () => paus(false), geUpp: () => slut(false),
   tillByn,
   byggt: (k) => { ljud.spela('build'); st8('bygg_' + k); toast(T(['Built!', 'Byggt!']), PAL.gul0); },
-  kopt: () => { ljud.spela('buy'); },
-  saknas: () => { ljud.spela('warn'); toast(T(['Not enough glimmer yet.', 'Inte tillräckligt med glimmer än.']), PAL.rod0); },
+  kopt: (ev) => { ljud.spela('buy'); if (ev) st8(ev); },   // p5: kok_<sak>, smedja_<sak>
+  // p2: glimret räcker inte. Glimmerpungen erbjuds högst en gång om dagen (när den räcker), annars en rad.
+  saknas: (behov = 0, sak = '') => {
+    ljud.spela('warn');
+    if (sak) st8('glimmer_saknas_' + sak);
+    if (behov > 0 && behov <= KOP.glimmerpung.glimmer && S.sett.pungDag !== idag() && R.namn !== 'saknas') { S.sett.pungDag = idag(); spara(); st8('erbj_pung'); ovanpa('saknas', { behov }); return; }
+    toast(T(['Not enough glimmer yet.', 'Inte tillräckligt med glimmer än.']), PAL.rod0);
+  },
+  erbjNej: (k) => st8('erbj_nej_' + k),
+  gravIgen: () => { tillByn(); if (!oppen()) oppna('forbered'); },
+  valjAtMig: () => { D.autoGratis = true; valjBasta(); },
+  uppdragTaget: (res) => {
+    ljud.spela('collect'); st8('uppdrag_tagen'); toast(`+${tal(res.glimmer)} ` + T(['glimmer', 'glimmer']), PAL.gul0);
+    if (res.kista) { st8('uppdrag_kista'); ovanpa('beloning', { titel: T(["Granny's chest!", 'Mormors kista!']), bild: RT.kista(1), text: T(['All three tasks done! You get +1 card at the start of your next dive.', 'Alla tre uppdragen klara! Du får +1 kort i början av nästa dykning.']) }); }
+  },
+  bokTaget: (gl) => { ljud.spela('collect'); st8('bok_steg'); toast(`+${tal(gl)} ` + T(['glimmer', 'glimmer']), PAL.gul0); },
   skordat: (n) => { ljud.spela('collect'); toast(`+${tal(n)} ` + T(['glimmer', 'glimmer']), PAL.gul0); st8('bod_skord'); },
   gava: (res) => { ljud.spela('gift'); st8('gava'); stang(); visa('beloning', { titel: T(['Daily gift', 'Dagens gåva']), ikon: 'gava', text: T(['+{0} glimmer! Come back tomorrow for the next card.', '+{0} glimmer! Kom tillbaka i morgon för nästa kort.'], tal(res.glimmer)) }); },
   pris: (k) => priceText(k), kop, aterstall: async () => { const n = await restore(false); if (n === 'web') toast(T(['Purchases are made in the app.', 'Köpen görs i appen.'])); else if (n === 'error') toast(T(['Could not reach the App Store.', 'Kunde inte nå App Store.']), PAL.rod0); else toast(n ? T(['Purchases restored!', 'Köpen återställda!']) : T(['No purchases to restore.', 'Inga köp att återställa.'])); },
@@ -184,6 +231,7 @@ async function hamtaFler() {
 
 // ---------- byn öppnar rutor ----------
 function oppna(namn, data = {}) {
+  if (namn === 'forbered' && !forberedBehovs()) return dyk({ lager: 1 });
   if (namn === 'dagens' && S.dagens.datum === idag() && S.dagens.gjord) return visa('topp');
   visa(namn, data);
 }
@@ -238,9 +286,41 @@ function ritaToast(nu) {
   panel(x, y, w, 20, 'mork');
   skriv(tt.s, V.W / 2, y + 6, { align: 'c', color: tt.f });
 }
+// a4: cirkeln som sluts runt hålet och öppnas runt Pim (hela bildpunkter)
+function iris(cx, cy, r) {
+  for (let y = 0; y < V.H; y++) {
+    const dy = y - cy;
+    if (Math.abs(dy) >= r) { rect(0, y, V.W, 1, PAL.natt); continue; }
+    const w = Math.round(Math.sqrt(r * r - dy * dy));
+    if (cx - w > 0) rect(0, y, Math.round(cx - w), 1, PAL.natt);
+    if (cx + w < V.W) rect(Math.round(cx + w), y, V.W - Math.round(cx + w), 1, PAL.natt);
+  }
+}
+function overgang(dt, t) {
+  const o = G.over, maxR = Math.hypot(V.W, V.H);
+  o.t += dt;
+  if (o.fas === 'ner') {
+    ritaByn(t, () => {}, { dold: true });
+    const p = stugPlatser().hal, k = Math.min(1, o.t / 0.3), hx = p.x + 32, hy = p.y + 34;
+    if (k < 1) { const x = (p.x + 8) + (hx - p.x - 8) * k, y = (p.y + 35) + (hy - p.y - 35) * k - Math.sin(k * Math.PI) * 16; bild(RT.pim(1), Math.round(x - 10), Math.round(y - 10)); }
+    iris(hx, hy, Math.max(0, maxR * (1 - o.t / 0.5)));
+    if (o.t >= 0.5) { dykNu(o.o); o.fas = 'upp'; o.t = 0; }
+  } else {
+    uppdatera(dt); ritaDyk(t);
+    iris(V.W / 2, V.H / 2 + 6, maxR * Math.min(1, o.t / 0.45));
+    if (o.t >= 0.45) G.over = null;
+  }
+}
 function bildruta(nu) {
   const dt = Math.min(0.1, (nu - forra) / 1000); forra = nu;
   const t = nu / 1000;
+  if (G.over) {
+    overgang(dt, t);
+    zon('over', 0, 0, V.W, V.H, null, { ljud: null, nyp: 0 });
+    zonerKlara();
+    requestAnimationFrame(bildruta);
+    return;
+  }
   if (G.var === 'dyk') {
     if (!oppen()) uppdatera(dt); else uppdatera(0);
     ritaDyk(t);

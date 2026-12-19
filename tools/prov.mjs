@@ -38,8 +38,8 @@ await pg.waitForFunction(() => !!window.__G, null, { timeout: 20000 });
 
 // ---------- ny spelare: guiden ----------
 await shot('byn-ny');
-await tapZon('grav'); await shot('guide-forbered');
-await tapZon('dyk_start'); await shot('dyk-start', 800);
+await tapZon('grav'); await shot('hopp-ner', 250);   // m1: första dykningen går direkt ner (a4: hoppet ner i hålet)
+await shot('dyk-start', 1200);
 // låtsas dra: spaken
 await ev(() => { for (let i = 0; i < 45; i++) window.__G.dragSum = 99; });
 await pg.mouse.move(W / 2, H * 0.7); await pg.mouse.down(); for (let i = 0; i < 12; i++) await pg.mouse.move(W / 2 + i * 6, H * 0.7 - i * 3);
@@ -50,12 +50,14 @@ await ev(() => { window.__D.valKo = 1; });
 await shot('val', 900);
 await tapZon('kort0'); await shot('efter-val', 1200);
 await ev(() => { window.__D.t = window.__D.lagerTid - 1; });
-await shot('vakt', 3500);
+// korten kommer tätare de första nivåerna: välj tills vakten är framme
+for (let i = 0; i < 30; i++) { const [r, v] = await ev(() => [window.__R.namn, !!window.__D.vakt]); if (v && !r) break; if (r === 'val') await tapZon('kort0'); await pg.waitForTimeout(500); }
+await shot('vakt', 1500);
 await ev(() => { if (window.__D.vakt) window.__D.vakt.hp = 1; });
 await shot('vakt-nastan', 2500);
 await ev(() => { const v = window.__D.vakt; if (v) { v.hp = 0; } });
 await shot('besegrad', 2500);
-for (let i = 0; i < 12; i++) { const r = await ev(() => window.__R.namn); if (r === 'djup') break; if (r === 'val') await tapZon('kort0'); await pg.waitForTimeout(700); }
+for (let i = 0; i < 30; i++) { const r = await ev(() => window.__R.namn); if (r === 'djup') break; if (r === 'val') await tapZon('kort0'); await ev(() => { if (window.__D.vakt) window.__D.vakt.hp = 0; }); await pg.waitForTimeout(600); }
 await shot('djup');
 if (await tapZon('hem')) await shot('slut', 600);
 await tapZon('tillbyn'); await shot('byn-efter', 800);

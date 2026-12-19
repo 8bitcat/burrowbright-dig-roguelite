@@ -25,6 +25,12 @@ export const LAGER = [
   { m: 'glo', vakt: ['The Core Heart', 'Kärnhjärtat'], h: 6.5, n: 2.1 },
 ];
 export const ANTAL_LAGER = 12;
+// Djupet (s4): efter lager 12 fortsätter grottan i den glödande kärnan, 12 % starkare kryp per lager
+export function lagerInfo(l) {
+  if (l <= ANTAL_LAGER) return LAGER[l];
+  const n = l - ANTAL_LAGER, B = LAGER[ANTAL_LAGER];
+  return { m: 'glo', vakt: ['Deep Guardian', 'Djupets vakt'], h: B.h * Math.pow(1.12, n), n: Math.min(2.8, B.n + n * 0.05), djupet: true };
+}
 export const STARTLAGER = [1, 4, 7, 10];   // man kan börja här när vakten ovanför är besegrad
 
 // ---------- fienderna (storlek i bildpunkter, fart i bildpunkter/s, liv, skada per beröring och sekund) ----------
@@ -72,6 +78,32 @@ export const EGEN = {
   lykta: { namn: ['Bright Wick', 'Klar veke'], text: ['+12% light radius.', '+12 % ljuscirkel.'], las: 'start' },
   laka: { namn: ['Herb Tea', 'Örtte'], text: ['Slowly heals Pim.', 'Läker Pim lite i taget.'], las: 'svampbod2' },
   tur: { namn: ['Lucky Clover', 'Klöverlycka'], text: ['+12% glimmer.', '+12 % glimmer.'], las: 'stall' },
+};
+// vapnen utvecklas (s2): vapnet på nivå 5 + egenskapen → ett nytt vapen när nästa kista öppnas
+export const EVO = {
+  rotter: { egen: 'pansar', namn: ['Thorn Mantle', 'Törnemantel'], text: ['Six thorny roots and a thicker bark.', 'Sex taggiga rötter och tjockare bark.'] },
+  sten: { egen: 'takt', namn: ['Pebble Storm', 'Kiselstorm'], text: ['A storm of pebbles that pierce.', 'En storm av kiselstenar som går igenom.'] },
+  lampa: { egen: 'lykta', namn: ['Sunbeam', 'Solsken'], text: ['A huge, hot glow around Pim.', 'Ett stort, hett sken runt Pim.'] },
+  skalv: { egen: 'kraft', namn: ['Mountain Quake', 'Bergskalv'], text: ['Bigger, faster quakes.', 'Större skalv, oftare.'] },
+  sporer: { egen: 'laka', namn: ['Healing Cloud', 'Läkemoln'], text: ['Big spore clouds that heal Pim.', 'Stora sporer som läker Pim.'] },
+  malar: { egen: 'tur', namn: ['Spark Swarm', 'Gnistsvärm'], text: ['Six moths that hit harder.', 'Sex malar som slår hårdare.'] },
+  kristall: { egen: 'magnet', namn: ['Prism Burst', 'Prismasprak'], text: ['Shards in every direction.', 'Skärvor åt alla håll.'] },
+  borr: { egen: 'tassar', namn: ['Whirl Drill', 'Virvelborr'], text: ['The drill spins all the way round.', 'Borren snurrar hela varvet runt.'] },
+};
+// reliker (s6): var tionde elitkista, en bestående liten förmåga, tolv på hyllan i Mormors kök
+export const RELIKER = {
+  vaktkort: { namn: ['Guardian Tooth', 'Vakttand'], text: ['+1 card when a guardian falls.', '+1 kort när en vakt faller.'] },
+  lysglim: { namn: ['Glow Jar', 'Lysburk'], text: ['Glimmer shines in the dark.', 'Glimret lyser i mörkret.'] },
+  hjarta: { namn: ['Acorn Heart', 'Ekollonhjärta'], text: ['+10% health.', '+10 % hälsa.'] },
+  nos: { namn: ['Truffle Nose', 'Tryffelnos'], text: ['+20% pickup range.', '+20 % plockavstånd.'] },
+  start: { namn: ['Lucky Pebble', 'Turkisel'], text: ['Start every dive with a card.', 'Börja varje dykning med ett kort.'] },
+  kista: { namn: ['Golden Key', 'Guldnyckel'], text: ['Chests give 40 more glimmer.', 'Kistor ger 40 glimmer mer.'] },
+  skydd: { namn: ['Snail Shell', 'Snäckskal'], text: ['Blocks the first hit on each layer.', 'Stoppar första träffen på varje lager.'] },
+  fart: { namn: ['Feather Boots', 'Fjäderstövlar'], text: ['+6% speed.', '+6 % fart.'] },
+  mat: { namn: ['Picnic Basket', 'Picknickkorg'], text: ['Twice as many snacks.', 'Dubbelt så många mellanmål.'] },
+  magnet: { namn: ['Horseshoe', 'Hästsko'], text: ['Magnets show up twice as often.', 'Magneter kommer dubbelt så ofta.'] },
+  tid: { namn: ['Hourglass', 'Timglas'], text: ['Guardians come 10 seconds later.', 'Vakterna kommer 10 sekunder senare.'] },
+  hem: { namn: ['Mole Map', 'Mullvadskarta'], text: ['Keep 70% when Pim falls.', 'Behåll 70 % när Pim faller.'] },
 };
 export const MAXNIVA = 5;
 export const PLATSER = { vapen: 4, egen: 4 };
@@ -146,6 +178,7 @@ export const GAVOR = [
 // ---------- dykningens tider (sekunder) ----------
 export const TID = { lager: 180, forsta: 95, dagens: 90 };
 // XP som behövs till nästa nivå
-export const xpTill = (niva) => Math.round(5 + niva * 4 + niva * niva * 0.35);
+// de tre första nivåerna går fort (m3): nivå 2 efter ungefär 9 s, nivå 3 efter 20 s, nivå 4 efter 35 s
+export const xpTill = (niva) => (niva <= 3 ? [0, 2, 5, 9][niva] : Math.round(5 + niva * 4 + niva * niva * 0.35));
 // glimmer man tar hem: ju djupare, desto mer per korn
 export const glimmerFaktor = (lager) => 1 + (lager - 1) * 0.22;

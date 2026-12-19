@@ -1,11 +1,35 @@
 [
  {
-  "en": "Offer",
-  "sv": "Erbjudande"
+  "en": "1 day in a row",
+  "sv": "1 dag i rad"
+ },
+ {
+  "en": "{0} days in a row",
+  "sv": "{0} dagar i rad"
+ },
+ {
+  "en": "Start a streak",
+  "sv": "Börja en svit"
+ },
+ {
+  "en": "Gift",
+  "sv": "Gåva"
+ },
+ {
+  "en": "Menu",
+  "sv": "Meny"
  },
  {
   "en": "DIG!",
   "sv": "GRÄV!"
+ },
+ {
+  "en": "Best: layer {0}",
+  "sv": "Bäst: lager {0}"
+ },
+ {
+  "en": "Daily",
+  "sv": "Dagens"
  },
  {
   "en": "Map",
@@ -86,6 +110,10 @@
  {
   "en": "The Core Heart",
   "sv": "Kärnhjärtat"
+ },
+ {
+  "en": "Deep Guardian",
+  "sv": "Djupets vakt"
  },
  {
   "en": "Earthworm",
@@ -270,6 +298,166 @@
  {
   "en": "+12% glimmer.",
   "sv": "+12 % glimmer."
+ },
+ {
+  "en": "Thorn Mantle",
+  "sv": "Törnemantel"
+ },
+ {
+  "en": "Six thorny roots and a thicker bark.",
+  "sv": "Sex taggiga rötter och tjockare bark."
+ },
+ {
+  "en": "Pebble Storm",
+  "sv": "Kiselstorm"
+ },
+ {
+  "en": "A storm of pebbles that pierce.",
+  "sv": "En storm av kiselstenar som går igenom."
+ },
+ {
+  "en": "Sunbeam",
+  "sv": "Solsken"
+ },
+ {
+  "en": "A huge, hot glow around Pim.",
+  "sv": "Ett stort, hett sken runt Pim."
+ },
+ {
+  "en": "Mountain Quake",
+  "sv": "Bergskalv"
+ },
+ {
+  "en": "Bigger, faster quakes.",
+  "sv": "Större skalv, oftare."
+ },
+ {
+  "en": "Healing Cloud",
+  "sv": "Läkemoln"
+ },
+ {
+  "en": "Big spore clouds that heal Pim.",
+  "sv": "Stora sporer som läker Pim."
+ },
+ {
+  "en": "Spark Swarm",
+  "sv": "Gnistsvärm"
+ },
+ {
+  "en": "Six moths that hit harder.",
+  "sv": "Sex malar som slår hårdare."
+ },
+ {
+  "en": "Prism Burst",
+  "sv": "Prismasprak"
+ },
+ {
+  "en": "Shards in every direction.",
+  "sv": "Skärvor åt alla håll."
+ },
+ {
+  "en": "Whirl Drill",
+  "sv": "Virvelborr"
+ },
+ {
+  "en": "The drill spins all the way round.",
+  "sv": "Borren snurrar hela varvet runt."
+ },
+ {
+  "en": "Guardian Tooth",
+  "sv": "Vakttand"
+ },
+ {
+  "en": "+1 card when a guardian falls.",
+  "sv": "+1 kort när en vakt faller."
+ },
+ {
+  "en": "Glow Jar",
+  "sv": "Lysburk"
+ },
+ {
+  "en": "Glimmer shines in the dark.",
+  "sv": "Glimret lyser i mörkret."
+ },
+ {
+  "en": "Acorn Heart",
+  "sv": "Ekollonhjärta"
+ },
+ {
+  "en": "+10% health.",
+  "sv": "+10 % hälsa."
+ },
+ {
+  "en": "Truffle Nose",
+  "sv": "Tryffelnos"
+ },
+ {
+  "en": "+20% pickup range.",
+  "sv": "+20 % plockavstånd."
+ },
+ {
+  "en": "Lucky Pebble",
+  "sv": "Turkisel"
+ },
+ {
+  "en": "Start every dive with a card.",
+  "sv": "Börja varje dykning med ett kort."
+ },
+ {
+  "en": "Golden Key",
+  "sv": "Guldnyckel"
+ },
+ {
+  "en": "Chests give 40 more glimmer.",
+  "sv": "Kistor ger 40 glimmer mer."
+ },
+ {
+  "en": "Snail Shell",
+  "sv": "Snäckskal"
+ },
+ {
+  "en": "Blocks the first hit on each layer.",
+  "sv": "Stoppar första träffen på varje lager."
+ },
+ {
+  "en": "Feather Boots",
+  "sv": "Fjäderstövlar"
+ },
+ {
+  "en": "+6% speed.",
+  "sv": "+6 % fart."
+ },
+ {
+  "en": "Picnic Basket",
+  "sv": "Picknickkorg"
+ },
+ {
+  "en": "Twice as many snacks.",
+  "sv": "Dubbelt så många mellanmål."
+ },
+ {
+  "en": "Horseshoe",
+  "sv": "Hästsko"
+ },
+ {
+  "en": "Magnets show up twice as often.",
+  "sv": "Magneter kommer dubbelt så ofta."
+ },
+ {
+  "en": "Hourglass",
+  "sv": "Timglas"
+ },
+ {
+  "en": "Guardians come 10 seconds later.",
+  "sv": "Vakterna kommer 10 sekunder senare."
+ },
+ {
+  "en": "Mole Map",
+  "sv": "Mullvadskarta"
+ },
+ {
+  "en": "Keep 70% when Pim falls.",
+  "sv": "Behåll 70 % när Pim faller."
  },
  {
   "en": "Steel Drill",
@@ -536,12 +724,36 @@
   "sv": "NIV {0}"
  },
  {
-  "en": "Pim lives in a cosy burrow above a deep, dark cave. Tap DIG! to start your first dive.",
-  "sv": "Pim bor i ett mysigt gryt ovanför en djup, mörk grotta. Tryck på GRÄV! för att börja din första dykning."
+  "en": "LEVEL UP!",
+  "sv": "NIVÅ!"
  },
  {
-  "en": "Here you choose drill, lamp and beetle friend before each dive. Tap DIG!",
-  "sv": "Här väljer du borr, lampa och skalbaggsvän före varje dykning. Tryck på GRÄV!"
+  "en": "Chest!",
+  "sv": "Kista!"
+ },
+ {
+  "en": "+{0} glimmer",
+  "sv": "+{0} glimmer"
+ },
+ {
+  "en": "+1 card, +{0} glimmer",
+  "sv": "+1 kort, +{0} glimmer"
+ },
+ {
+  "en": "{0} became {1}!",
+  "sv": "{0} blev {1}!"
+ },
+ {
+  "en": "Relic: {0}!",
+  "sv": "Relik: {0}!"
+ },
+ {
+  "en": "Glimmer!",
+  "sv": "Glimmer!"
+ },
+ {
+  "en": "Pim lives in a cosy burrow above a deep, dark cave. Tap DIG! to start your first dive.",
+  "sv": "Pim bor i ett mysigt gryt ovanför en djup, mörk grotta. Tryck på GRÄV! för att börja din första dykning."
  },
  {
   "en": "Drag anywhere on the screen to move Pim. The drill attacks critters by itself. Critters drop glimmer. Walk over it to collect it and fill the blue bar at the bottom.",
@@ -564,12 +776,52 @@
   "sv": "Hoppa över"
  },
  {
+  "en": "Defeat {0} critters",
+  "sv": "Besegra {0} kryp"
+ },
+ {
+  "en": "Reach layer {0}",
+  "sv": "Nå lager {0}"
+ },
+ {
+  "en": "Harvest the Mushroom Shed",
+  "sv": "Skörda svampboden"
+ },
+ {
+  "en": "Bring home {0} glimmer",
+  "sv": "Ta hem {0} glimmer"
+ },
+ {
+  "en": "Defeat a guardian",
+  "sv": "Besegra en vakt"
+ },
+ {
+  "en": "Dig {0} times",
+  "sv": "Gräv {0} gånger"
+ },
+ {
+  "en": "Buy something in the kitchen",
+  "sv": "Köp något i köket"
+ },
+ {
+  "en": "{0} grew to stage {1}!",
+  "sv": "{0} växte till steg {1}!"
+ },
+ {
   "en": "New beetle friend!",
   "sv": "Ny skalbaggsvän!"
  },
  {
   "en": "{0} days in a row! A new beetle has moved into the stable.",
   "sv": "{0} dagar i rad! En ny skalbagge har flyttat in i stallet."
+ },
+ {
+  "en": "Try the Crystal Drill!",
+  "sv": "Prova Kristallborren!"
+ },
+ {
+  "en": "Your next dive is with the Crystal Drill, for free. Every hit splinters into shards!",
+  "sv": "Nästa dykning gör du med Kristallborren, gratis. Varje träff splittras i skärvor!"
  },
  {
   "en": "In the app",
@@ -606,6 +858,10 @@
  {
   "en": "glimmer",
   "sv": "glimmer"
+ },
+ {
+  "en": "All three tasks done! You get +1 card at the start of your next dive.",
+  "sv": "Alla tre uppdragen klara! Du får +1 kort i början av nästa dykning."
  },
  {
   "en": "Daily gift",
@@ -712,8 +968,20 @@
   "sv": "Gör dig redo"
  },
  {
+  "en": "New! Pick drill, lamp and beetle here.",
+  "sv": "Nytt! Välj borr, lampa och skalbagge här."
+ },
+ {
   "en": "Start at layer",
   "sv": "Börja på lager"
+ },
+ {
+  "en": "guard {0}",
+  "sv": "vakt {0}"
+ },
+ {
+  "en": "You start with {0} free cards.",
+  "sv": "Du börjar med {0} gratiskort."
  },
  {
   "en": "Lamp",
@@ -724,8 +992,16 @@
   "sv": "Skalbagge"
  },
  {
+  "en": "Chest cards",
+  "sv": "Kistans kort"
+ },
+ {
   "en": "Level up! Pick one",
   "sv": "Ny nivå! Välj en"
+ },
+ {
+  "en": "Card {0} of {1}",
+  "sv": "Kort {0} av {1}"
  },
  {
   "en": "Mushroom snack",
@@ -752,6 +1028,10 @@
   "sv": "+30 glimmer."
  },
  {
+  "en": "Pick for me",
+  "sv": "Välj åt mig"
+ },
+ {
   "en": "Guardian defeated!",
   "sv": "Vakten besegrad!"
  },
@@ -762,6 +1042,34 @@
  {
   "en": "Layer {0} is safe. Dig deeper for more glimmer, or head home with what you found.",
   "sv": "Lager {0} är tryggt. Gräv djupare efter mer glimmer, eller vänd hem med fynden."
+ },
+ {
+  "en": "The Deep: layer {0}",
+  "sv": "Djupet: lager {0}"
+ },
+ {
+  "en": "Layer {0}",
+  "sv": "Lager {0}"
+ },
+ {
+  "en": "+{0}% glimmer per grain",
+  "sv": "+{0} % glimmer per korn"
+ },
+ {
+  "en": "If Pim falls you keep {0}%",
+  "sv": "Faller Pim behåller du {0} %"
+ },
+ {
+  "en": "Critters 12% stronger",
+  "sv": "Krypen 12 % starkare"
+ },
+ {
+  "en": "Next guardian: {0}",
+  "sv": "Nästa vakt: {0}"
+ },
+ {
+  "en": "Into the Deep: layer {0}",
+  "sv": "In i Djupet: lager {0}"
  },
  {
   "en": "Dig deeper: layer {0}",
@@ -800,19 +1108,27 @@
   "sv": "Kryp"
  },
  {
-  "en": "Level",
-  "sv": "Nivå"
- },
- {
-  "en": "dropped {0}",
-  "sv": "tappade {0}"
+  "en": "Dropped {0} glimmer",
+  "sv": "Tappade {0} glimmer"
  },
  {
   "en": "New record!",
   "sv": "Nytt rekord!"
  },
  {
-  "en": "Back to the village",
+  "en": "Now you can afford",
+  "sv": "Nu har du råd med"
+ },
+ {
+  "en": "Next: {0} for {1} glimmer",
+  "sv": "Nästa: {0} för {1} glimmer"
+ },
+ {
+  "en": "Dig again",
+  "sv": "Gräv igen"
+ },
+ {
+  "en": "Village",
   "sv": "Till byn"
  },
  {
@@ -860,6 +1176,10 @@
   "sv": "Återställ köp"
  },
  {
+  "en": "More below",
+  "sv": "Fler köp nedanför"
+ },
+ {
   "en": "Day {0}",
   "sv": "Dag {0}"
  },
@@ -884,8 +1204,16 @@
   "sv": "Lagerkartan"
  },
  {
+  "en": "The Deep: your best is layer {0}.",
+  "sv": "Djupet: ditt bästa är lager {0}."
+ },
+ {
   "en": "Beat a guardian to light up its layer. Beating layers 3, 6 and 9 lets you start deeper.",
   "sv": "Besegra en vakt så tänds lagret. Klarar du lager 3, 6 och 9 kan du börja djupare."
+ },
+ {
+  "en": "Critter Book",
+  "sv": "Krypboken"
  },
  {
   "en": "Your friend code",
@@ -952,6 +1280,10 @@
   "sv": "(utan nät)"
  },
  {
+  "en": "Your deepest: layer {0} in the Deep",
+  "sv": "Ditt djupaste: lager {0} i Djupet"
+ },
+ {
   "en": "Done today: layer {0}",
   "sv": "Klar i dag: lager {0}"
  },
@@ -1016,16 +1348,72 @@
   "sv": "Språk"
  },
  {
+  "en": "Your gear",
+  "sv": "Din utrustning"
+ },
+ {
+  "en": "Lv {0}",
+  "sv": "Niv {0}"
+ },
+ {
+  "en": "Ready! Open a chest to evolve it.",
+  "sv": "Klart! Öppna en kista så utvecklas det."
+ },
+ {
+  "en": "Lv 5 + {0} = {1}",
+  "sv": "Niv 5 + {0} = {1}"
+ },
+ {
+  "en": "Defeat critters to fill the book.",
+  "sv": "Besegra kryp så fylls boken i."
+ },
+ {
+  "en": "Guardians",
+  "sv": "Vakterna"
+ },
+ {
+  "en": "Relic shelf",
+  "sv": "Relikhyllan"
+ },
+ {
+  "en": "Found in every tenth elite chest.",
+  "sv": "Finns i var tionde elitkista."
+ },
+ {
+  "en": "Keep it?",
+  "sv": "Behålla den?"
+ },
+ {
   "en": "Special offer",
   "sv": "Erbjudande"
+ },
+ {
+  "en": "You dug with it for free. Keep it?",
+  "sv": "Du grävde gratis med den. Behålla den?"
  },
  {
   "en": "Offer ends in {0}",
   "sv": "Erbjudandet slutar om {0}"
  },
  {
+  "en": "Buy for {0}",
+  "sv": "Köp för {0}"
+ },
+ {
   "en": "Not now",
   "sv": "Inte nu"
+ },
+ {
+  "en": "Almost there!",
+  "sv": "Nästan!"
+ },
+ {
+  "en": "You need {0} more glimmer.",
+  "sv": "Du behöver {0} glimmer till."
+ },
+ {
+  "en": "Glimmer Pouch: {0} glimmer",
+  "sv": "Glimmerpung: {0} glimmer"
  },
  {
   "en": "Notifications?",
@@ -1048,8 +1436,32 @@
   "sv": "Toppen!"
  },
  {
-  "en": "{0} per hour, holds {1}",
-  "sv": "{0} i timmen, rymmer {1}"
+  "en": "Collect",
+  "sv": "Hämta"
+ },
+ {
+  "en": "Chest earned: +1 card in your next dive!",
+  "sv": "Kistan är din: +1 kort i nästa dykning!"
+ },
+ {
+  "en": "All three: a chest with +1 card next dive",
+  "sv": "Alla tre: en kista med +1 kort nästa dykning"
+ },
+ {
+  "en": "Relic shelf {0}/12",
+  "sv": "Relikhyllan {0}/12"
+ },
+ {
+  "en": "{0} per hour · holds {1}",
+  "sv": "{0} i timmen · rymmer {1}"
+ },
+ {
+  "en": "Full! Harvest so it keeps growing.",
+  "sv": "Full! Skörda så att den växer igen."
+ },
+ {
+  "en": "Full in {0} h",
+  "sv": "Full om {0} h"
  },
  {
   "en": "Harvest {0} glimmer",
@@ -1104,12 +1516,88 @@
   "sv": "I Grävarlådan"
  },
  {
-  "en": "{0} days in a row",
-  "sv": "{0} dagar i rad"
- },
- {
   "en": "Bring",
   "sv": "Ta med"
+ },
+ {
+  "en": "Stage {0} · {1} / {2} critters",
+  "sv": "Steg {0} · {1} / {2} kryp"
+ },
+ {
+  "en": "Fully grown!",
+  "sv": "Fullvuxen!"
+ },
+ {
+  "en": "{0}: next level",
+  "sv": "{0}: nästa nivå"
+ },
+ {
+  "en": "Drill: {0}",
+  "sv": "Borr: {0}"
+ },
+ {
+  "en": "Tip: Hearty Soup in the kitchen gives more health.",
+  "sv": "Tips: Mustig soppa i köket ger mer hälsa."
+ },
+ {
+  "en": "Tip: Spicy Stew in the kitchen makes Pim hit harder.",
+  "sv": "Tips: Stark gryta i köket gör att Pim slår hårdare."
+ },
+ {
+  "en": "Tip: head home after a guardian to keep all the glimmer.",
+  "sv": "Tips: vänd hem efter en vakt så behåller du allt glimmer."
+ },
+ {
+  "en": "The beetle Glowy",
+  "sv": "Skalbaggen Glödis"
+ },
+ {
+  "en": "1,500 glimmer",
+  "sv": "1 500 glimmer"
+ },
+ {
+  "en": "+1 card choice in every dive",
+  "sv": "+1 kortval i varje dykning"
+ },
+ {
+  "en": "Grows twice as fast",
+  "sv": "Odlar dubbelt så fort"
+ },
+ {
+  "en": "Holds twice as much",
+  "sv": "Rymmer dubbelt så mycket"
+ },
+ {
+  "en": "Forever",
+  "sv": "För alltid"
+ },
+ {
+  "en": "A new drill tree, 5 steps",
+  "sv": "Ett nytt borrträd, 5 steg"
+ },
+ {
+  "en": "Every hit splinters",
+  "sv": "Varje träff splittras"
+ },
+ {
+  "en": "Its own crystal look",
+  "sv": "Eget kristallutseende"
+ },
+ {
+  "en": "Glowy and 1,500 glimmer",
+  "sv": "Glödis och 1 500 glimmer"
+ },
+ {
+  "en": "+1 card choice",
+  "sv": "+1 kortval"
+ },
+ {
+  "en": "40,000 glimmer",
+  "sv": "40 000 glimmer"
+ },
+ {
+  "en": "2,000 glimmer",
+  "sv": "2 000 glimmer"
  },
  {
   "en": "Dig with me in Burrowbright! Add my friend code {0} and see who gets deepest in the daily dive.",
