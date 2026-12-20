@@ -35,3 +35,9 @@
 
 - 2026-12-19: 1.0 READY_FOR_SALE → 1.1.0 som självuppdatering direkt (enligt överlämningen). p6 som PPO «Rubriker» i en-US+sv, 50 %, alla tre bildstorlekar (rekommenderat val).
 - 2026-12-19 Carl: «bygg ett testflight». 1.1 bygge 3 byggt hemma (bygg:259), VALID 22:02 och IN_BETA_TESTING; Carl INSTALLED. Inte inskickat till App Review: PPO-testet «Rubriker» väntar, och en ny version skulle avbryta det.
+
+## 20 dec
+- 2026-12-20 p6 klar: PPO-testet «Rubriker» godkändes och körde redan (start 19 dec 16:39 PT, 50 %, en-US och sv). `starta` svarade «already running».
+- 2026-12-20 p7: händelsen heter «The Core Heart Awakens» / «Kärnhjärtat vaknar» och inte «Glödkungen vaknar», eftersom ingen vakt heter Glödkungen i spelet och händelsen bara får beskriva sådant som finns. Kärnhjärtat är vakten på lager 12. Badge COMPETITION: dagens dykning och veckans topplista. Visas från 22 dec, pågår 26 dec–25 jan (30 dagar), 174 länder utan Kina, 15 språk med spelets egna ord.
+- 2026-12-20 p7: länken burrowbright://topp öppnar veckans topplista (://dagens öppnar dagens dykning). Den gick ut som självuppdatering 1.1.1, eftersom URL-schemat och SceneDelegate redan finns i 1.0-bygget. Inget nytt bygge och ingen ny version, så PPO-testet påverkas inte.
+- 2026-12-20 p7: bilderna kommer ur riktigt spel (tools/eventbilder.mjs): kortet visar Pim mot vakten i den glödande kärnan, sidan visar veckans topplista med påhittade smeknamn. Inskickad som reviewSubmission 6581d21c-0cf0-4202-82ea-c675bed0f73d, ett tomt utkast utan appversion.
