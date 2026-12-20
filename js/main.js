@@ -266,6 +266,16 @@ document.addEventListener('visibilitychange', () => {
 });
 startShop((k) => { if (k) kopt(k); });
 startNotify((djup) => { if (G.var !== 'byn') return; if (djup === 'bod') visa('stuga', { k: 'bod' }); else if (djup === 'vanner') visa('vanner'); else visa('dagens'); });
+// djuplänkar (App Store-händelsen p7): burrowbright://topp öppnar veckans topplista, burrowbright://dagens dagens dykning
+{
+  const AppP = window.Capacitor?.Plugins?.App;
+  const lank = (url) => {
+    const m = /^burrowbright:\/\/(topp|dagens)\b/.exec(url || '');
+    if (!m || G.var !== 'byn' || S.dyk < 1) return;   // inte mitt i en dykning och inte före guiden
+    st8('lank_' + m[1]); if (oppen()) stang(); visa(m[1]);
+  };
+  if (AppP) { AppP.addListener('appUrlOpen', (e) => lank(e.url)); AppP.getLaunchUrl?.().then((r) => setTimeout(() => lank(r?.url), 600)).catch(() => {}); }
+}
 const visaInfo = () => appinfo().then((i) => { G.info = `Burrowbright ${i.spel}` + (i.app ? ` · app ${i.app}` : '') + (i.vantar ? ` · ${T(['update ready', 'uppdatering klar'])}` : ''); }).catch(() => {});
 vidAppinfo(visaInfo); visaInfo();
 if (nySpelare) st8('ny_spelare');
