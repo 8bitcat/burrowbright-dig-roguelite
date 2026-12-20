@@ -1,4 +1,16 @@
-# Burrowbright: Dig Roguelite – överlämning (2026-12-19 22:15, session «Burrowbright: Dig Roguelite»)
+# Burrowbright: Dig Roguelite – överlämning (2026-12-20, tornets väckning «Rapportval»)
+
+## Nytt 20 dec (överst gäller)
+- **Rapporten är klar, 35/35.** p6: PPO-testet «Rubriker» är APPROVED och körs (50 %, start 19 dec 16:39 PT).
+  p7: In-App Event `6849710475` «The Core Heart Awakens» / «Kärnhjärtat vaknar» är WAITING_FOR_REVIEW
+  (reviewSubmission `6581d21c-0cf0-4202-82ea-c675bed0f73d`). Det visas från 22 dec och pågår 26 dec–25 jan, i 174 länder (inte Kina) och på 15 språk.
+  Verktyg: `node app/tools/asc-event.mjs lage|skapa|bilder|skicka` och bilderna med `node tools/eventbilder.mjs alla`.
+- **Självuppdatering 1.1.1** (1f5a806, tagg v1.1.1): djuplänkarna burrowbright://topp och ://dagens. version.json visar 1.1.1.
+- **Avslag på händelsen:** läs Apples svar, rätta texten eller bilden, kör `skapa`/`bilder` och sedan `skicka`.
+- Skicka fortfarande ingen ny appversion medan PPO-testet pågår.
+
+---
+# Tidigare överlämning (2026-12-19 22:15)
 
 ## Läget nu
 - **App Store:** 1.0 är READY_FOR_SALE sedan 19 dec.
