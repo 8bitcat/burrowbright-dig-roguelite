@@ -11,13 +11,15 @@ let flugor = null;
 // var stugorna står (räknas om efter skärmens storlek)
 export function stugPlatser() {
   const top = V.top + 26, w = V.W, mitt = Math.round(w / 2);
-  const rad1 = top + 58, rad2 = rad1 + 92;
+  // låga skärmar (iPad): raderna dras ihop så att grävhålet inte hamnar bakom GRÄV!-knappen
+  const over = Math.max(0, top + 58 + 92 + 78 + 54 - (V.H - V.bot - 66)), o1 = Math.min(13, over), o2 = Math.min(16, over - o1);
+  const rad1 = top + 58 - o2, rad2 = rad1 + 92;
   return {
     kok: { x: Math.round(w * 0.27) - 32, y: rad1 },
     bod: { x: Math.round(w * 0.73) - 32, y: rad1 },
     smedja: { x: Math.round(w * 0.27) - 32, y: rad2 },
     stall: { x: Math.round(w * 0.73) - 32, y: rad2 },
-    hal: { x: mitt - 32, y: rad2 + 78 },
+    hal: { x: mitt - 32, y: rad2 + 78 - o1 },
   };
 }
 // har stugan något som väntar (röd prick)?

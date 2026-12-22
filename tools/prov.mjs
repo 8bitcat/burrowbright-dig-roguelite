@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
 const arg = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const lang = arg[0] || 'sv', W = +(arg[1] || 393), H = +(arg[2] || 852), DPR = +(arg[3] || 3);
-const PORT = 8981 + Math.floor(Math.random() * 500);
+const PORT = 10000 + (process.pid % 20000);
 const srv = await startServer(PORT);
 const br = await chromium.launch({ args: ['--use-angle=d3d11', '--autoplay-policy=no-user-gesture-required'] });
 const ctx = await br.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR });
@@ -33,10 +33,14 @@ const tapZon = async (id) => {
   await pg.mouse.click(p[0], p[1]); await pg.waitForTimeout(150); return true;
 };
 const ny = process.argv.includes('--ny');
+// --del=ny|rutor|dyk kör bara en del, så att delarna kan köras samtidigt (utan flaggan körs allt)
+const del = (process.argv.find((a) => a.startsWith('--del=')) || '').slice(6);
+n.i = { rutor: 14, dyk: 33 }[del] || 0;
 await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}&notch=1`);
 await pg.waitForFunction(() => !!window.__G, null, { timeout: 20000 });
 
 // ---------- ny spelare: guiden ----------
+if (!del || del === 'ny') {
 await shot('byn-ny');
 await tapZon('grav'); await shot('hopp-ner', 250);   // m1: första dykningen går direkt ner (a4: hoppet ner i hålet)
 await shot('dyk-start', 1200);
@@ -64,13 +68,18 @@ await tapZon('tillbyn'); await shot('byn-efter', 800);
 for (let i = 0; i < 4; i++) { const z = await ev(() => window.__R.namn); if (!z) break; await shot('efter-ruta-' + z); await ev(() => window.__stang()); }
 await shot('byn-guide-kok');
 
+}
 // ---------- en spelare som kommit en bit ----------
+if (del !== 'ny') {
 await ev(() => { window.__D.aktiv = false; window.__G.var = 'byn'; const S = window.__S; Object.assign(S, { glimmer: 2840, djupast: 5, besegrad: 4, dyk: 9, klaraDyk: 7 }); S.stugor.smedja = 2; S.stugor.stall = 1; S.stugor.bod = 2; S.svit = { n: 4, sista: new Date().toISOString().slice(0, 10), bast: 4, forlat: '' }; S.guide.klar = true; S.kok.liv = 2; S.kok.skada = 1; S.erbj.ladaSedd = true; S.erbj.borr = true; while (window.__R.namn) window.__stang(); });
+if (del !== 'dyk') {
 await shot('byn-vana', 600);
 for (const [r, d] of [['forbered', {}], ['stuga', { k: 'kok' }], ['stuga', { k: 'bod' }], ['stuga', { k: 'smedja' }], ['stuga', { k: 'stall' }], ['butik', {}], ['gava', {}], ['karta', {}], ['vanner', {}], ['kod', { s: '12' }], ['topp', {}], ['dagens', {}], ['install', {}], ['sprak', {}], ['fler', {}], ['erbjudande', { k: 'gravarlada' }], ['notis', {}], ['paus', {}]]) {
   await ev(([r, d]) => { while (window.__R.namn) window.__stang(); window.__visa(r, d); }, [r, d]);
   await shot('ruta-' + r + (d.k ? '-' + d.k : ''), r === 'vanner' || r === 'topp' || r === 'fler' ? 900 : 250);
 }
+}
+if (del !== 'rutor') {
 await ev(() => { while (window.__R.namn) window.__stang(); window.__dyk({ lager: 4 }); });
 await shot('dyk-kristall', 5000);
 await ev(() => { window.__D.t = window.__D.lagerTid - 1; });
@@ -79,6 +88,8 @@ await ev(() => { while (window.__R.namn) window.__stang(); window.__dyk({ lager:
 await shot('dyk-svamp', 5000);
 await ev(() => { while (window.__R.namn) window.__stang(); window.__dyk({ lager: 10 }); });
 await shot('dyk-glod', 5000);
+}
+}
 
 console.log(errs.length ? 'FEL:\n' + [...new Set(errs)].join('\n') : 'inga fel');
 await br.close(); srv.close();
