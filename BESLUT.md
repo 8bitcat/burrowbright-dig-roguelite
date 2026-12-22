@@ -41,3 +41,8 @@
 - 2026-12-20 p7: händelsen heter «The Core Heart Awakens» / «Kärnhjärtat vaknar» och inte «Glödkungen vaknar», eftersom ingen vakt heter Glödkungen i spelet och händelsen bara får beskriva sådant som finns. Kärnhjärtat är vakten på lager 12. Badge COMPETITION: dagens dykning och veckans topplista. Visas från 22 dec, pågår 26 dec–25 jan (30 dagar), 174 länder utan Kina, 15 språk med spelets egna ord.
 - 2026-12-20 p7: länken burrowbright://topp öppnar veckans topplista (://dagens öppnar dagens dykning). Den gick ut som självuppdatering 1.1.1, eftersom URL-schemat och SceneDelegate redan finns i 1.0-bygget. Inget nytt bygge och ingen ny version, så PPO-testet påverkas inte.
 - 2026-12-20 p7: bilderna kommer ur riktigt spel (tools/eventbilder.mjs): kortet visar Pim mot vakten i den glödande kärnan, sidan visar veckans topplista med påhittade smeknamn. Inskickad som reviewSubmission 6581d21c-0cf0-4202-82ea-c675bed0f73d, ett tomt utkast utan appversion.
+
+## 22 dec
+- 2026-12-22 All grafik omritad av Opus 5.6 enligt OMRITNING.md, släppt som självuppdatering 1.2.0 (4b2a376). Före och efter: https://kingensdator.taildec823.ts.net/rapport/burrowbright-dig-roguelite-omritning/
+- 2026-12-22 Appikonen och App Store-bilderna byts inte nu: det kräver en ny appversion, och den skulle avbryta PPO-testet «Rubriker». Nya ikonen finns ritad i koden (`ikonBild` i js/ritning.js).
+- 2026-12-22 Ingen balans, inga priser och inga texter i spelet är ändrade.

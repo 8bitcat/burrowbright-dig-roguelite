@@ -1,9 +1,17 @@
-# Burrowbright: Dig Roguelite – överlämning (2026-12-20, tornets väckning «Rapportval», avslutande)
+# Burrowbright: Dig Roguelite – överlämning (2026-12-22, omritningen klar)
+
+## Omritningen 22 dec (nyast, gäller före det som står längre ner)
+- All grafik är omritad av Opus 5.6. Ute som **självuppdatering 1.2.0** (4b2a376, tagg v1.2.0). Zip-filen på Pages har rätt sha256.
+- Tornsidan med före och efter: https://kingensdator.taildec823.ts.net/rapport/burrowbright-dig-roguelite-omritning/ (görs om med `python tools/tornsida.py <version>`).
+- Händelsen 6849710475 är PUBLISHED. App Store-versionen är 1.0 READY_FOR_SALE, ingen version granskas.
+- **Väntar tills PPO-testet är klart:** ny appikon (`ikonBild` i js/ritning.js) och nya App Store-bilder, i nästa appversion.
+- **Prov:** `prov.mjs <språk> --del=ny|rutor|dyk` (kör delarna samtidigt), `prov-nytt.mjs`, `www-prov.mjs` (paketet), `fps.mjs`, `omritning.mjs`, `ark.mjs`.
+- **Trasiga sedan tidigare:** `status0prov.mjs`, `utan-nat.mjs` och `kop-prov.mjs` är skrivna för ett annat spel. Köp och nätlöst läge är därför inte provade automatiskt här.
+- `slapp.mjs` pushar nu själv med rätt konto (tools/push.sh).
 
 ## Läget nu
 - **App Store:** 1.0 är READY_FOR_SALE sedan 19 dec. Ingen ny version är inskickad.
-- **Självuppdateringen:** 1.1.1 är ute sedan 20 dec (commit 1f5a806, tagg v1.1.1). version.json på Pages visar 1.1.1.
-  1.1.1 = 1.1.0 plus djuplänkarna burrowbright://topp (veckans topplista) och ://dagens (dagens dykning).
+- **Föregående självuppdatering:** 1.1.1, ute sedan 20 dec (commit 1f5a806, tagg v1.1.1).   1.1.1 = 1.1.0 plus djuplänkarna burrowbright://topp (veckans topplista) och ://dagens (dagens dykning).
 - **TestFlight:** 1.1 bygge 3 är IN_BETA_TESTING och Carl står som INSTALLED.
 - **PPO-testet «Rubriker» (p6):** APPROVED och körs sedan 19 dec 16:39 PT. 50 % av trafiken, en-US och sv, rubrikbilderna mot originalen.
   Test-id 8e507059-0cc5-4103-b0bf-5b42f6864c18.
@@ -35,7 +43,7 @@
      Kör sedan `skapa`, sedan `bilder` och sist `skicka`. Kontrollera först att utkastet inte innehåller en appversion.
 2. **PPO-testet:** när det har ett tydligt resultat (`node app/tools/asc-ppo.mjs lista`, eller i App Store Connect) och rubrikbilderna vinner, gör dem till standard för alla språk med `tools/storerubrik.mjs`.
 3. **Skicka ingen ny appversion till App Review medan PPO-testet pågår**, eftersom den avbryter testet. Kodändringar går som självuppdatering med `node tools/slapp.mjs <ver> "<titel>"`.
-4. **Pusha med `bash tools/push.sh origin main`.** slapp.mjs pushar med fel gh-konto, så tagga och pusha sedan `v<ver>` med push.sh.
+4. **Pusha med `bash tools/push.sh origin main`.** slapp.mjs gör det själv sedan 22 dec.
 
 ## Öppna frågor
 - **Svårigheten i 1.1:** Carl provar i TestFlight. Justera efter hans svar i `js/data.js` (LAGER h/n/vh) och `js/dyk.js`, och följ statistiken (vakt_N, foll_l<lager>_t<min>).
