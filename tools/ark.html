@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#6b4128"><script src="../js/kit.js"></script><canvas id="c"></canvas>
+<script type="module">
+// Kontaktkarta över alla figurer (4× förstorade) för granskning: tools/ark.mjs
+import * as RT from '../js/ritning.js';
+const c = document.getElementById('c'), S = 4; c.width = 1560; c.height = +(new URLSearchParams(location.search).get('h') || 1500); const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = '#6b4128'; g.fillRect(0, 0, c.width, c.height);
+let x = 6, y = 6, rad = 0;
+const ny = () => { x = 6; y += rad + 8; rad = 0; };
+const l = (b) => { if (x + b.width * S > c.width) ny(); g.drawImage(b, x, y, b.width * S, b.height * S); x += b.width * S + 6; rad = Math.max(rad, b.height * S); };
+const del = new URLSearchParams(location.search).get('del');
+const K = ['mask', 'sugga', 'loppa', 'kvalster', 'spindling', 'mal', 'sporboll', 'svampis', 'snigel', 'glodlarv', 'magmasnigel', 'gnista'];
+if (del === 'figur') { for (let f = 0; f < 4; f++) l(RT.pim(f)); for (const b of ['stal', 'rot', 'glod', 'kristall']) l(RT.pim(0, { slag: 1, borr: b })); l(RT.pim(0, { ont: 1 })); for (const b of ['bumle', 'skrapa', 'pansar', 'stjarnis', 'glodis']) l(RT.bagge(b)); ny(); for (const k of K) { l(RT.fiende(k, 0)); l(RT.fiende(k, 1)); l(RT.fiende(k, 2)); } ny(); for (const k of K) l(RT.fiende(k, 0, true)); }
+if (del === 'vakt') { for (const k of ['jattemask', 'kristallspindel', 'svampjatte', 'glodkung']) for (let v = 0; v < 3; v++) l(RT.vakt(k, v, v)); for (let v = 0; v < 3; v++) l(RT.maskled(0, v)); l(RT.jordhog()); l(RT.rasSten()); }
+if (del === 'sak') { for (const d of ['rot', 'sten', 'kristall', 'svamp', 'vent', 'ben', 'grus']) for (let v = 0; v < 3; v++) l(RT.dekor(d, v)); ny(); for (let s = 0; s < 3; s++) l(RT.glimmer(s, 1)); for (const b of [RT.hjartmat(), RT.kista(0), RT.kista(1), RT.magnet(), RT.kisel(), RT.skarva(0), RT.skarva(.8), RT.malSkott(), RT.stjarna(0), RT.stjarna(1), RT.vaktSkott(), RT.glodSkott(), RT.rotTagg(), RT.spakKnopp()]) l(b); ny(); for (const i of 'borr borr_rot borr_glod borr_kristall lampa sten rotter skalv sporer malar kristall hjarta tassar magnet kraft takt pansar lykta laka tur glimmer svit gava butik karta vanner bok install paus topp dagens las bock ljud hem fler dela bagge mi_rot mi_svp'.split(' ')) l(RT.ikon(i)); ny(); for (const k of ['gravarlada', 'dubbelbod', 'kristallborr', 'allt', 'skattkista', 'glimmerpung']) l(RT.kopBild(k)); }
+if (del === 'hus') { for (const [k, n] of [['kok', 1], ['bod', 2], ['smedja', 3], ['stall', 1], ['hal', 1], ['tomt', 1]]) l(RT.stuga(k, n)); l(RT.ikonBild()); ny(); for (const m of ['rot', 'kri', 'svp', 'glo']) { if (x + 384 > c.width) ny(); g.drawImage(RT.golv(m), x, y, 384, 384); x += 390; rad = 384; } }
+window.__klar = true;
+</script>

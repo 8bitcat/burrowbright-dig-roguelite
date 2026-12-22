@@ -1,7 +1,7 @@
 // Burrowbright – alla rutor och menyer, ritade i spelets eget formspråk (pergament i träram, jordpaneler i grottan).
 // En ruta i taget; nästa i kön visas när den förra stängs. main.js ger handlingarna (H) så att modulerna inte
 // importerar varandra i cirkel.
-import { g, V, PAL, rect, px, panel, band, knapp, knappRita, zon, skriv, stycke, textW, wrap, LINE, stapel, prick, pek, zonAntal, klippZoner } from './skarm.js';
+import { g, V, PAL, rect, px, panel, band, knapp, knappRita, zon, skriv, stycke, textW, wrap, LINE, stapel, prick, pek, zonAntal, klippZoner, kort, fack } from './skarm.js';
 import * as RT from './ritning.js';
 import { S, spara, ager, kostStuga, kostKok, kostBorr, byggStuga, kopKok, kopBorr, uppdragIdag, uppdragTa, UPPDRAG, UPPDRAG_GLIMMER, bokTa, BOK_STEG, BOK_GLIMMER, baggSteg, BAGG_STEG, harRelik, bodInne, bodTak, bodTakt, bodSkorda, bodFullTid, harBorr, harLampa, harBagge, startlager, gavaKlar, taGava, svitNu, svitBonus, idag, upplast } from './lager.js';
 import { STUGOR, KOK, BORRAR, BORRSTEG, LAMPOR, BAGGAR, VAPEN, EGEN, KOP, KOPORDNING, GAVOR, LAGER, MILJO, ANTAL_LAGER, STARTLAGER, FIENDE, VAKT, EVO, RELIKER, lagerInfo, glimmerFaktor } from './data.js';
@@ -49,7 +49,7 @@ function krysset() {
   xKryss(k.x + 10, k.y + 8 + nere); rect(k.x + 4, k.y + 3 + nere, 1, 1, PAL.vit);
 }
 const ink = PAL.ink, ink2 = PAL.ink2;
-function pips(x, y, n, max = 5, f = PAL.gul1) { for (let i = 0; i < max; i++) { rect(x + i * 6, y, 5, 5, PAL.kontur); rect(x + i * 6 + 1, y + 1, 3, 3, i < n ? f : PAL.sten1); } }
+function pips(x, y, n, max = 5, f = PAL.gul1) { for (let i = 0; i < max; i++) { const X = x + i * 6, pa = i < n; rect(X + 1, y, 3, 5, PAL.kontur); rect(X, y + 1, 5, 3, PAL.kontur); rect(X + 1, y + 1, 3, 3, pa ? f : PAL.pap4); if (pa) px(X + 1, y + 1, PAL.vit); } }
 // en rullande yta: dra med fingret. rulla() före innehållet (→ förskjutning), rullaSlut() efter.
 function rulla(x, y, w, h, total) {
   const d = R.data, max = Math.max(0, total - h);
@@ -70,7 +70,7 @@ function rullaSlut(r) {
     if (d.sy < r.max) { g.globalAlpha = 0.5; rect(r.x - 2, r.y + r.h - 3, r.w + 4, 3, PAL.pap3); g.globalAlpha = 1; }
   }
 }
-function rad(x, y, w, h, nere = false) { rect(x, y, w, h, nere ? PAL.pap2 : PAL.pap1); rect(x, y, w, 1, PAL.pap3); rect(x, y + h - 1, w, 1, PAL.pap3); }
+function rad(x, y, w, h, nere = false) { kort(x, y, w, h, nere ? PAL.pap2 : PAL.pap1, nere ? PAL.pap1 : PAL.vit, PAL.pap3, nere ? PAL.pap3 : PAL.pap2); }
 
 // ---------- ritningen ----------
 export function ritaRuta(t) {
@@ -110,8 +110,8 @@ const RUTA = {
       rad(r.ix - 2, y, r.iw + 4, 44);
       skriv(rub, r.ix + 2, y + 3, { color: ink2 });
       const val = S.val[k], i = lista.indexOf(val);
-      if (k === 'bagge') { if (val !== 'ingen') g.drawImage(RT.bagge(val, Math.floor(performance.now() / 300) % 2), r.ix + 4, y + 18); }
-      else g.drawImage(ik, r.ix + 2, y + 16);
+      if (k === 'bagge') { fack(r.ix + 2, y + 16); if (val !== 'ingen') g.drawImage(RT.bagge(val, Math.floor(performance.now() / 300) % 2), r.ix + 2, y + 18); }
+      else { fack(r.ix + 2, y + 16, 'tra'); g.drawImage(k === 'borr' ? RT.ikon('borr_' + val) : ik, r.ix + 3, y + 17); }
       skriv(T(def[val].namn), r.ix + 22, y + 15, { color: ink });
       skriv(T(def[val].text), r.ix + 22, y + 27, { color: ink2 });
       skriv(`${i + 1}/${lista.length}`, r.ix + r.iw - 4, y + 3, { align: 'r', color: PAL.pap4 });
@@ -135,11 +135,10 @@ const RUTA = {
     alt.forEach((a, i) => {
       const y = y0 + i * (kh + 4), id = 'kort' + i, nere = pek.ner && pek.zon?.id === id;
       const def = a.slag === 'vapen' ? VAPEN[a.k] : a.slag === 'egen' ? EGEN[a.k] : null;
-      rect(r.ix - 2, y + (nere ? 1 : 0), r.iw + 4, kh, PAL.kontur);
-      rect(r.ix - 1, y + 1 + (nere ? 1 : 0), r.iw + 2, kh - 2, a.n === 1 ? PAL.pap0 : PAL.pap1);
-      rect(r.ix - 1, y + 1 + (nere ? 1 : 0), r.iw + 2, 1, PAL.vit);
+      kort(r.ix - 2, y + (nere ? 1 : 0), r.iw + 4, kh, a.n === 1 ? PAL.pap0 : PAL.pap1, PAL.vit, PAL.kontur, PAL.pap3);
+      fack(r.ix + 2, y + 5 + (nere ? 1 : 0), a.slag === 'vapen' ? 'tra' : 'pap');
       const yy = y + (nere ? 1 : 0);
-      g.drawImage(RT.ikon(def ? a.k : a.k === 'mat' ? 'hjarta' : 'glimmer'), r.ix + 4, yy + 6);
+      g.drawImage(RT.ikon(def ? a.k : a.k === 'mat' ? 'hjarta' : 'glimmer'), r.ix + 3, yy + 6);
       const namn = def ? T(def.namn) : a.k === 'mat' ? T(['Mushroom snack', 'Svampmellanmål']) : T(['Glimmer pouch', 'Glimmerpung']);
       skriv(namn, r.ix + 22, yy + 5, { color: ink });
       const tagg = !def ? '' : a.n === 1 ? T(['New!', 'Ny!']) : T(['Level {0}', 'Nivå {0}'], a.n);
@@ -162,7 +161,7 @@ const RUTA = {
     let y = r.iy + 2;
     y += stycke(L === ANTAL_LAGER ? T(['You reached the glowing core! Pim is the bravest digger in Burrowbright.', 'Du nådde den glödande kärnan! Pim är den modigaste grävaren i Burrowbright.']) : T(['Layer {0} is safe. Dig deeper for more glimmer, or head home with what you found.', 'Lager {0} är tryggt. Gräv djupare efter mer glimmer, eller vänd hem med fynden.'], L), r.ix, y, r.iw, { color: PAL.vit1 }) + 4;
     if (!slutDagens) {
-      const sil = silhuett(MILJO[miljoFor(nasta)].vakt);
+      const sil = silhuett(MILJO[miljoFor(nasta)].vakt, RT.vaktSort(nasta));
       g.drawImage(sil, r.ix + r.iw - sil.width, y - 2);
       skriv(nasta > ANTAL_LAGER ? T(['The Deep: layer {0}', 'Djupet: lager {0}'], nasta) : T(['Layer {0}', 'Lager {0}'], nasta), r.ix, y, { color: PAL.gul0 });
       skriv(T(['+{0}% glimmer per grain', '+{0} % glimmer per korn'], Math.round((glimmerFaktor(nasta) - 1) * 100)), r.ix, y + 11, { color: PAL.vit1 });
@@ -259,10 +258,10 @@ const RUTA = {
     let y = r.iy + 8 + R2.dy;
     for (const k of KOPORDNING) {
       const p = KOP[k], ag = ager(k), stor = k === 'allt', h = hojd(k);
-      rect(r.ix - 2, y, r.iw + 4, h, PAL.kontur); rect(r.ix - 1, y + 1, r.iw + 2, h - 2, stor ? PAL.gul0 : PAL.pap1); rect(r.ix - 1, y + 1, r.iw + 2, 1, PAL.vit);
+      kort(r.ix - 2, y, r.iw + 4, h, stor ? PAL.gul0 : PAL.pap1, PAL.vit, PAL.kontur, stor ? PAL.gul1 : PAL.pap3); kort(r.ix, y + 15, 43, 33, stor ? PAL.vit : PAL.pap0, PAL.vit, stor ? PAL.gul2 : PAL.pap3);
       skriv(T(p.namn), r.ix + 2, y + 4, { color: ink });
-      if (p.basta && !ag) { const s2 = T(['Best value', 'Bäst värde']), w = textW(s2) + 6; rect(r.ix + r.iw - w, y + 3, w, 10, PAL.rod1); skriv(s2, r.ix + r.iw - w / 2, y + 4, { align: 'c', color: PAL.vit }); }
-      g.drawImage(RT.kopBild(k), r.ix + 1, y + 16);
+      if (p.basta && !ag) { const s2 = T(['Best value', 'Bäst värde']), w = textW(s2) + 6; kort(r.ix + r.iw - w - 1, y + 2, w + 1, 12, PAL.rod1, PAL.rod0, PAL.rod3); skriv(s2, r.ix + r.iw - w / 2, y + 4, { align: 'c', color: PAL.vit }); }
+      g.drawImage(RT.kopBild(k), r.ix + 2, y + 16);
       stycke(T(p.text), r.ix + 46, y + 16, textB, { color: ink2 });
       const pris = ag ? T(['Owned', 'Köpt']) : H.pris?.(k) || p.usd;
       knapp('kop_' + k, r.ix + r.iw - 70, y + h - 30, 70, 26, pris, () => H.kop?.(k), { farg: ag ? 'gra' : 'gron', av: ag, ljud: null });
@@ -274,7 +273,7 @@ const RUTA = {
     // fler köp nedanför: en tydlig markering, inte bara en skugga
     if (R2.max > 0 && (R.data.sy || 0) < R2.max - 6) {
       const s3 = T(['More below', 'Fler köp nedanför']), w = textW(s3) + 18, bx = Math.round(V.W / 2 - w / 2), by = R2.y + R2.h - 13;
-      rect(bx, by, w, 12, PAL.kontur); rect(bx + 1, by + 1, w - 2, 10, PAL.tra2);
+      kort(bx, by, w, 12, PAL.tra2, PAL.tra0, PAL.kontur, PAL.tra4);
       for (let i = 0; i < 3; i++) rect(bx + 4 + i, by + 4 + i, 5 - i * 2, 1, PAL.vit);
       skriv(s3, bx + 12, by + 3, { color: PAL.vit });
       zon('mer_kop', bx, by, w, 12, () => { R.data.sy = Math.min(R2.max, (R.data.sy || 0) + 80); }, { nyp: 2 });
@@ -289,7 +288,7 @@ const RUTA = {
     GAVOR.forEach((gv, i) => {
       const x = r.ix + (i % 4) * (cw + 2) + (i >= 4 ? Math.floor(cw / 2) : 0), y = r.iy + Math.floor(i / 4) * (ch + 4);
       const idagKort = i === dagIdx;
-      rect(x, y, cw, ch, PAL.kontur); rect(x + 1, y + 1, cw - 2, ch - 2, idagKort && klar ? PAL.gul0 : i < dagIdx ? PAL.pap2 : PAL.pap0);
+      kort(x, y, cw, ch, idagKort && klar ? PAL.gul0 : i < dagIdx ? PAL.pap2 : PAL.pap1, PAL.vit, idagKort && klar ? PAL.gul3 : PAL.pap4, idagKort && klar ? PAL.gul1 : PAL.pap3);
       skriv(T(['Day {0}', 'Dag {0}'], i + 1), x + cw / 2, y + 3, { align: 'c', color: ink2 });
       g.drawImage(gv.lada ? RT.kista(0) : gv.stor ? RT.ikon('gava') : RT.ikon('glimmer'), Math.round(x + cw / 2 - 7), y + 14);
       skriv(tal(gv.glimmer), x + cw / 2, y + 33, { align: 'c', color: ink });
@@ -314,10 +313,12 @@ const RUTA = {
       const y = r.iy + (l - 1) * rh, L = LAGER[l], klar = S.besegrad >= l, nadd = S.djupast >= l, nasta = l === S.besegrad + 1;
       const rw = Math.round(r.iw * (1 - (l - 1) * 0.035)), cx = V.W / 2, f = MILJO[L.m];
       const farg = { rot: PAL.jord2, kri: PAL.kri2, svp: PAL.svamp2, glo: PAL.glod2 }[L.m];
-      rect(Math.round(cx - rw / 2), y + 2, rw, rh - 4, PAL.kontur);
-      rect(Math.round(cx - rw / 2) + 1, y + 3, rw - 2, rh - 6, klar ? farg : nadd ? PAL.pap3 : PAL.pap2);
-      if (klar) rect(Math.round(cx - rw / 2) + 1, y + 3, rw - 2, 1, PAL.gul0);
-      skriv(`${l}`, Math.round(cx - rw / 2) + 5, y + Math.round(rh / 2) - 4, { color: klar ? PAL.vit : ink });
+      const kx0 = Math.round(cx - rw / 2), my = y + Math.round(rh / 2), mork = { rot: PAL.jord4, kri: PAL.kri4, svp: PAL.svamp3, glo: PAL.glod3 }[L.m], ljusK = { rot: PAL.jord0, kri: PAL.kri0, svp: PAL.svamp0, glo: PAL.glod0 }[L.m];
+      kort(kx0, y + 1, rw, rh - 2, klar ? farg : nadd || nasta ? PAL.pap2 : PAL.pap1, klar ? ljusK : PAL.vit, klar ? PAL.kontur : PAL.pap4, klar ? mork : PAL.pap3);
+      // siffran i en rund medaljong och miljöns märke bredvid
+      rect(kx0 + 3, my - 6, 13, 12, klar ? mork : PAL.pap3); rect(kx0 + 4, my - 7, 11, 14, klar ? mork : PAL.pap3);
+      skriv(`${l}`, kx0 + 10, my - 4, { align: 'c', color: klar ? PAL.vit : ink });
+      if (nadd || nasta) g.drawImage(RT.ikon('mi_' + L.m), kx0 + 19, my - 7);
       const namn = nadd || nasta ? T(L.vakt) : '???';
       skriv(namn, cx, y + Math.round(rh / 2) - 4, { align: 'c', color: klar ? PAL.vit : nasta ? PAL.rod2 : ink2 });
       if (klar) g.drawImage(RT.ikon('bock'), Math.round(cx + rw / 2) - 16, y + Math.round(rh / 2) - 7);
@@ -326,7 +327,7 @@ const RUTA = {
     }
     const y = r.iy + ANTAL_LAGER * rh + 2;
     const yy = y + stycke(S.djupast > ANTAL_LAGER ? T(['The Deep: your best is layer {0}.', 'Djupet: ditt bästa är lager {0}.'], S.djupast) : T(['Beat a guardian to light up its layer. Beating layers 3, 6 and 9 lets you start deeper.', 'Besegra en vakt så tänds lagret. Klarar du lager 3, 6 och 9 kan du börja djupare.']), r.ix, y, r.iw, { color: ink2, align: 'c' });
-    knapp('bok', r.ix, Math.max(yy + 2, r.y + r.h - 34), r.iw, 24, T(['Critter Book', 'Krypboken']), () => ovanpa('bok'), { farg: 'tra', ikon: RT.ikon('vanner') });
+    knapp('bok', r.ix, Math.max(yy + 2, r.y + r.h - 34), r.iw, 24, T(['Critter Book', 'Krypboken']), () => ovanpa('bok'), { farg: 'tra', ikon: RT.ikon('bok') });
   },
 
   // ===== kompisar =====
@@ -403,10 +404,10 @@ const RUTA = {
     const ord = dagensOrdning(dagNr());
     ord.forEach((m, i) => {
       const x = r.ix + i * Math.floor(r.iw / 4), farg = { rot: PAL.jord2, kri: PAL.kri2, svp: PAL.svamp2, glo: PAL.glod2 }[m];
-      rect(x + 2, y, Math.floor(r.iw / 4) - 4, 31, PAL.kontur); rect(x + 3, y + 1, Math.floor(r.iw / 4) - 6, 29, farg);
+      kort(x + 2, y, Math.floor(r.iw / 4) - 4, 31, farg, 'rgba(255,248,236,0.5)', PAL.kontur, 'rgba(42,28,30,0.35)');
       skriv(`${i * 3 + 1}–${i * 3 + 3}`, x + Math.floor(r.iw / 8), y + 3, { align: 'c', color: PAL.vit });
-      const ik = RT.dekor({ rot: 'rot', kri: 'kristall', svp: 'svamp', glo: 'vent' }[m]);
-      g.drawImage(ik, Math.round(x + Math.floor(r.iw / 8) - ik.width / 2), y + 29 - ik.height);
+      const ik = RT.ikon('mi_' + m);
+      g.drawImage(ik, Math.round(x + Math.floor(r.iw / 8) - ik.width / 2), y + 28 - ik.height);
     });
     y += 36;
     stycke(T(['One try per day. Top list resets on Monday.', 'Ett försök per dag. Topplistan börjar om på måndag.']), r.ix, y, r.iw, { align: 'c', color: PAL.pap4 });
@@ -488,9 +489,9 @@ const RUTA = {
     for (const k of typer) {
       const n = S.bok.kryp[k] || 0, tg = S.bok.tagna[k] || 0, sett = n > 0;
       rad(r.ix - 2, y, r.iw + 4, 24);
-      if (sett) { const b = RT.fiende(k, 0); g.drawImage(b, r.ix + 8 - (b.width >> 1), y + 12 - (b.height >> 1)); } else skriv('?', r.ix + 8, y + 8, { align: 'c', color: PAL.pap4 });
-      skriv(sett ? T(FIENDE[k].namn) : '???', r.ix + 20, y + 3, { color: ink });
-      skriv(tal(n) + (tg < 3 ? ' / ' + tal(BOK_STEG[tg]) : ''), r.ix + 20, y + 13, { color: ink2 });
+      if (sett) { const b = RT.fiende(k, 0); g.drawImage(b, r.ix + 10 - (b.width >> 1), y + 12 - (b.height >> 1)); } else skriv('?', r.ix + 10, y + 8, { align: 'c', color: PAL.pap4 });
+      skriv(sett ? T(FIENDE[k].namn) : '???', r.ix + 24, y + 3, { color: ink });
+      skriv(tal(n) + (tg < 3 ? ' / ' + tal(BOK_STEG[tg]) : ''), r.ix + 24, y + 13, { color: ink2 });
       if (tg < 3 && n >= BOK_STEG[tg]) knapp('bok_' + k, r.ix + r.iw - 62, y + 3, 62, 18, '+' + BOK_GLIMMER[tg], () => { const gl = bokTa(k); if (gl) H.bokTaget?.(gl); }, { farg: 'gul', ikon: RT.ikon('glimmer'), ljud: null });
       else pips(r.ix + r.iw - 20, y + 9, tg, 3);
       y += 26;
@@ -640,18 +641,18 @@ function smedja() {
   for (const b of Object.keys(BORRAR)) {
     const def = BORRAR[b], har = harBorr(b), st = S.borrsteg[b], kost = BORRSTEG[st]?.kost, vald = S.val.borr === b;
     rad(r.ix - 2, y, r.iw + 4, 48, vald);
-    g.drawImage(RT.ikon(har ? 'borr' : 'las'), r.ix + 1, y + 3);
-    skriv(T(def.namn), r.ix + 18, y + 4, { color: ink });
+    fack(r.ix + 1, y + 5, har ? 'tra' : 'pap'); g.drawImage(RT.ikon(har ? 'borr_' + b : 'las'), r.ix + 2, y + 6);
+    skriv(T(def.namn), r.ix + 21, y + 4, { color: ink });
     if (har) {
-      pips(r.ix + 18, y + 15, st);
-      skriv(st < 5 ? T(BORRSTEG[st].namn) : T(['All steps done', 'Alla steg klara']), r.ix + 52, y + 15, { color: ink2 });
+      pips(r.ix + 21, y + 15, st);
+      skriv(st < 5 ? T(BORRSTEG[st].namn) : T(['All steps done', 'Alla steg klara']), r.ix + 55, y + 15, { color: ink2 });
       if (kost != null) knapp('borr_' + b, r.ix + r.iw - 64, y + 26, 64, 18, tal(kost), () => { if (kopBorr(b)) H.kopt?.('smedja_' + b); else saknas(kost, 'smedja_' + b); }, { farg: S.glimmer >= kost ? 'gron' : 'gra', ikon: RT.ikon('glimmer'), ljud: null });
       if (!vald) knapp('valj_' + b, r.ix + r.iw - 132, y + 26, 64, 18, T(['Use', 'Använd']), () => { S.val.borr = b; spara(); }, { farg: 'tra' });
       else skriv(T(['In use', 'Används']), r.ix + r.iw - 100, y + 31, { align: 'c', color: PAL.gras3 });
     } else if (b === 'kristall') {
-      stycke(T(def.text), r.ix + 18, y + 15, r.iw - 88, { color: ink2 });
+      stycke(T(def.text), r.ix + 21, y + 15, r.iw - 88, { color: ink2 });
       knapp('borr_kop', r.ix + r.iw - 64, y + 26, 64, 18, H.pris?.('kristallborr') || KOP.kristallborr.usd, () => ovanpa('erbjudande', { k: 'kristallborr' }), { farg: 'rod' });
-    } else skriv(T(['Smithy level {0} needed', 'Kräver smedja nivå {0}'], def.las === 'smedja2' ? 2 : 3), r.ix + 18, y + 16, { color: PAL.pap4 });
+    } else skriv(T(['Smithy level {0} needed', 'Kräver smedja nivå {0}'], def.las === 'smedja2' ? 2 : 3), r.ix + 21, y + 16, { color: PAL.pap4 });
     y += 52;
   }
 }
@@ -663,14 +664,14 @@ function stall() {
   for (const k of lista) {
     const def = BAGGAR[k], har = harBagge(k), vald = S.val.bagge === k;
     rad(r.ix - 2, y, r.iw + 4, 40, vald);
-    if (har) g.drawImage(RT.bagge(k, Math.floor(performance.now() / 300) % 2), r.ix + 2, y + 10); else g.drawImage(RT.ikon('las'), r.ix + 1, y + 8);
-    skriv(T(def.namn), r.ix + 18, y + 4, { color: ink });
-    skriv(har ? T(def.text) : k === 'glodis' ? T(['In the Digger\'s Crate', 'I Grävarlådan']) : T(['{0} days in a row', '{0} dagar i rad'], krav[def.las] || 0), r.ix + 18, y + 17, { color: ink2 });
+    fack(r.ix + 1, y + 6); if (har) g.drawImage(RT.bagge(k, Math.floor(performance.now() / 300) % 2), r.ix + 1, y + 8); else g.drawImage(RT.ikon('las'), r.ix + 2, y + 7);
+    skriv(T(def.namn), r.ix + 21, y + 4, { color: ink });
+    skriv(har ? T(def.text) : k === 'glodis' ? T(['In the Digger\'s Crate', 'I Grävarlådan']) : T(['{0} days in a row', '{0} dagar i rad'], krav[def.las] || 0), r.ix + 21, y + 17, { color: ink2 });
     if (har && !vald) knapp('bagge_' + k, r.ix + r.iw - 52, y + 7, 52, 18, T(['Bring', 'Ta med']), () => { S.val.bagge = k; spara(); }, { farg: 'tra' });
     else if (vald) skriv('✓', r.ix + r.iw - 10, y + 11, { color: PAL.gras3 });
     else if (k === 'glodis') knapp('bagge_kop', r.ix + r.iw - 52, y + 7, 52, 18, T(['Shop', 'Butik']), () => ovanpa('erbjudande', { k: 'gravarlada' }), { farg: 'rod' });
     // s5: baggen växer i tre steg med kryp som besegras när den är med
-    if (har) { const st = baggSteg(k), xp = S.baggXp[k] || 0; pips(r.ix + 18, y + 28, st, 3, PAL.gras2); skriv(st < 3 ? T(['Stage {0} · {1} / {2} critters', 'Steg {0} · {1} / {2} kryp'], st, tal(xp), tal(BAGG_STEG[st])) : T(['Fully grown!', 'Fullvuxen!']), r.ix + 40, y + 28, { color: ink2 }); }
+    if (har) { const st = baggSteg(k), xp = S.baggXp[k] || 0; pips(r.ix + 21, y + 28, st, 3, PAL.gras2); skriv(st < 3 ? T(['Stage {0} · {1} / {2} critters', 'Steg {0} · {1} / {2} kryp'], st, tal(xp), tal(BAGG_STEG[st])) : T(['Fully grown!', 'Fullvuxen!']), r.ix + 43, y + 28, { color: ink2 }); }
     y += 44;
   }
 }
@@ -691,13 +692,13 @@ function fallTips() {
 }
 // m7: nästa vakts siluett
 const silCache = new Map();
-function silhuett(typ) {
-  let c = silCache.get(typ);
+function silhuett(typ, sort = 0) {
+  let c = silCache.get(typ + sort);
   if (c) return c;
-  const b = RT.vakt(typ, 0);
+  const b = RT.vakt(typ, 0, sort);
   c = document.createElement('canvas'); c.width = b.width; c.height = b.height;
   const cg = c.getContext('2d'); cg.drawImage(b, 0, 0); cg.globalCompositeOperation = 'source-in'; cg.fillStyle = PAL.tra3; cg.fillRect(0, 0, c.width, c.height);
-  silCache.set(typ, c);
+  silCache.set(typ + sort, c);
   return c;
 }
 // p2: glimret räcker inte → main.js visar Glimmerpungen (högst en gång om dagen) eller en rad

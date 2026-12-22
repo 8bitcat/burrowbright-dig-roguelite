@@ -312,7 +312,7 @@ function overgang(dt, t) {
   if (o.fas === 'ner') {
     ritaByn(t, () => {}, { dold: true });
     const p = stugPlatser().hal, k = Math.min(1, o.t / 0.3), hx = p.x + 32, hy = p.y + 34;
-    if (k < 1) { const x = (p.x + 8) + (hx - p.x - 8) * k, y = (p.y + 35) + (hy - p.y - 35) * k - Math.sin(k * Math.PI) * 16; bild(RT.pim(1), Math.round(x - 10), Math.round(y - 10)); }
+    if (k < 1) { const x = (p.x - 2) + (hx - p.x + 2) * k, y = (p.y + 40) + (hy - p.y - 40) * k - Math.sin(k * Math.PI) * 18; bild(RT.pim(1), Math.round(x) - RT.PIM.ox, Math.round(y) - RT.PIM.oy); }
     iris(hx, hy, Math.max(0, maxR * (1 - o.t / 0.5)));
     if (o.t >= 0.5) { dykNu(o.o); o.fas = 'upp'; o.t = 0; }
   } else {

@@ -1,6 +1,6 @@
 // Burrowbright – dykningen på skärmen: marken, dekoren, krypen, vakten, Pim, skotten, mörkret med pannlampans
 // ljuscirkel och kägla, och HUD:en (hälsa, lager, tid, XP, platserna, paus).
-import { g, V, PAL, rect, px, bild, skugga, stapel, skriv, textW, zon, knappRita, pek } from './skarm.js';
+import { g, V, PAL, rect, px, bild, skugga, stapel, skriv, textW, zon, knappRita, pek, skylt, fack } from './skarm.js';
 import * as RT from './ritning.js';
 import { D, ljusRadie, lampAura, miljoFor, platserVapen, platserEgen, FALL_TID } from './dyk.js';
 import { lagerInfo, xpTill, MILJO, EVO, RELIKER, VAPEN } from './data.js';
@@ -45,6 +45,8 @@ function ljusKagla(r, rikt) {
   c = P.canvas(); maskCache.set(k, c);
   return c;
 }
+// mörkret får en ton av grottan: brunt i jorden, blått vid kristallerna, grönt bland svamparna, rött i kärnan
+const MORKFARG = { rot: '#1b1420', kri: '#141430', svp: '#101e1c', glo: '#200f16' };
 let morker = null, mg = null;
 function morkerYta() {
   if (!morker || morker.width !== V.W || morker.height !== V.H) {
@@ -63,7 +65,7 @@ function dekorI(cx, cy, miljo) {
     const n = h < 0.2 ? 2 : 1;
     for (let i = 0; i < n; i++) {
       const hx = A().hash(cx, cy, 11 + i), hy = A().hash(cx, cy, 23 + i), ht = A().hash(cx, cy, 37 + i);
-      ut.push({ x: cx * CH + Math.floor(hx * (CH - 16)), y: cy * CH + Math.floor(hy * (CH - 16)), typ: typer[Math.floor(ht * typer.length)] });
+      ut.push({ x: cx * CH + Math.floor(hx * (CH - 22)), y: cy * CH + Math.floor(hy * (CH - 20)), typ: typer[Math.floor(ht * typer.length)], v: Math.floor(A().hash(cx, cy, 51 + i) * 3) });
     }
   }
   return ut;
@@ -79,17 +81,14 @@ export function ritaDyk(t) {
   if (D.kamT > 0 && D.vakt) { const k = Math.sin(Math.min(1, (1.1 - D.kamT) / 1.1) * Math.PI) * 0.55; ox = (D.vakt.x - p.x) * k; oy = (D.vakt.y - p.y) * k; }
   kx = Math.round(p.x + ox - V.W / 2) + skak; ky = Math.round(p.y + oy - V.H / 2 - 10) + (skak ? Math.round((Math.random() - 0.5) * D.skak * 3) : 0);
   // marken
-  const tx0 = Math.floor(kx / 16), ty0 = Math.floor(ky / 16);
-  for (let ty = ty0; ty <= ty0 + Math.ceil(V.H / 16) + 1; ty++) for (let tx = tx0; tx <= tx0 + Math.ceil(V.W / 16) + 1; tx++) {
-    const v = Math.floor(A().hash(tx, ty, 5) * 4);
-    g.drawImage(RT.golv(miljo, v), tx * 16 - kx, ty * 16 - ky);
-  }
+  const GR = RT.GOLV_RUTA, mark = RT.golv(miljo);
+  for (let ty = Math.floor(ky / GR); ty * GR < ky + V.H; ty++) for (let tx = Math.floor(kx / GR); tx * GR < kx + V.W; tx++) g.drawImage(mark, tx * GR - kx, ty * GR - ky);
   // dekor
   const lysande = [];
-  const cx0 = Math.floor((kx - 16) / CH), cy0 = Math.floor((ky - 16) / CH);
+  const cx0 = Math.floor((kx - 30) / CH), cy0 = Math.floor((ky - 30) / CH);
   for (let cy = cy0; cy <= cy0 + Math.ceil(V.H / CH) + 1; cy++) for (let cx = cx0; cx <= cx0 + Math.ceil(V.W / CH) + 1; cx++) {
     for (const d of dekorI(cx, cy, miljo)) {
-      const b = RT.dekor(d.typ);
+      const b = RT.dekor(d.typ, d.v);
       if (d.typ !== 'grus' && d.typ !== 'rot') skugga(sx(d.x + b.width / 2), sy(d.y + b.height - 1), Math.round(b.width / 2.4), 2);
       g.drawImage(b, sx(d.x), sy(d.y));
       if (RT.LYSER[d.typ]) lysande.push({ x: d.x + b.width / 2, y: d.y + b.height / 2, f: RT.LYSER[d.typ] });
@@ -106,7 +105,7 @@ export function ritaDyk(t) {
   // glimret och plock
   const fl = Math.floor(t * 6);
   for (const pl of D.plock) {
-    if (pl.typ === 'gl') { const b = RT.glimmer(pl.st, fl + (pl.x | 0)); g.drawImage(b, sx(pl.x) - 4, sy(pl.y) - 4); }
+    if (pl.typ === 'gl') { const b = RT.glimmer(pl.st, fl + (pl.x | 0)); g.drawImage(b, sx(pl.x) - 5, sy(pl.y) - 5); }
     else { const b = pl.typ === 'mat' ? RT.hjartmat() : pl.typ === 'kista' ? RT.kista(fl) : RT.magnet(); skugga(sx(pl.x), sy(pl.y) + 5, 4, 1); g.drawImage(b, sx(pl.x) - (b.width >> 1), sy(pl.y) - (b.height >> 1) - (fl % 2)); }
   }
   // raset: blinkande ring och en skugga som växer där stenen landar
@@ -126,33 +125,33 @@ export function ritaDyk(t) {
   for (const f of D.fiender) lista.push({ y: f.y, rita: () => ritaFiende(f) });
   if (v) lista.push({ y: v.y, rita: () => ritaVakt(v, t) });
   lista.push({ y: p.y, rita: () => ritaPim(p, t) });
-  if (D.bagge.typ && D.bagge.typ !== 'ingen') lista.push({ y: D.bagge.y, rita: () => { const b = RT.bagge(D.bagge.typ, Math.floor(D.bagge.f) % 2); skugga(sx(D.bagge.x), sy(D.bagge.y) + 4, 4, 1); bild(b, sx(D.bagge.x) - 6, sy(D.bagge.y) - 6, D.pim.fx < 0); } });
+  if (D.bagge.typ && D.bagge.typ !== 'ingen') lista.push({ y: D.bagge.y, rita: () => { const b = RT.bagge(D.bagge.typ, Math.floor(D.bagge.f) % 2); skugga(sx(D.bagge.x), sy(D.bagge.y) + 5, 6, 2); bild(b, sx(D.bagge.x) - 8, sy(D.bagge.y) - 7, D.pim.fx < 0); } });
   lista.sort((a, b) => a.y - b.y).forEach((o) => o.rita());
   // taggrötterna och malarna
   const rot = D.vapen.rotter;
-  if (rot) { const antal = [2, 2, 3, 3, 4][rot.n - 1], r = 22 + rot.n; for (let i = 0; i < antal; i++) { const a = D.rotVinkel + (i / antal) * Math.PI * 2; g.drawImage(RT.rotTagg(fl), sx(p.x + Math.cos(a) * r) - 4, sy(p.y + Math.sin(a) * r) - 4); } }
-  for (const m of D.malar) g.drawImage(RT.malSkott(Math.floor(m.f)), sx(m.x) - 3, sy(m.y) - 3);
+  if (rot) { const antal = [2, 2, 3, 3, 4][rot.n - 1], r = 22 + rot.n; for (let i = 0; i < antal; i++) { const a = D.rotVinkel + (i / antal) * Math.PI * 2; g.drawImage(RT.rotTagg(fl), sx(p.x + Math.cos(a) * r) - 7, sy(p.y + Math.sin(a) * r) - 7); } }
+  for (const m of D.malar) g.drawImage(RT.malSkott(Math.floor(m.f)), sx(m.x) - 5, sy(m.y) - 5);
   // skotten
   for (const s of D.skott) {
     const b = s.typ === 'sten' ? RT.kisel() : s.typ === 'stjarna' ? RT.stjarna(fl) : RT.skarva(Math.atan2(s.vy, s.vx));
     g.drawImage(b, sx(s.x) - (b.width >> 1), sy(s.y) - (b.height >> 1));
   }
-  for (const s of D.fskott) { const b = s.typ === 'glod' ? RT.glodSkott() : RT.vaktSkott(); g.drawImage(b, sx(s.x) - 3, sy(s.y) - 3); }
+  for (const s of D.fskott) { const b = s.typ === 'glod' ? RT.glodSkott() : RT.vaktSkott(); g.drawImage(b, sx(s.x) - 5, sy(s.y) - 5); }
   // effekter
   for (const f of D.fx) {
     if (f.bage) bageRita(f);
     else if (f.ring) ringRita(sx(f.x), sy(f.y), Math.round(f.r + f.t * (f.vr || 80)), f.farg, 1 - f.t / f.max);
     else if (f.blixt) blixtRita(sx(f.x), sy(f.y), sx(f.x2), sy(f.y2));
-    else { const a = 1 - f.t / f.max; g.globalAlpha = Math.max(0, a); rect(sx(f.x), sy(f.y), f.st || 1, f.st || 1, f.farg); g.globalAlpha = 1; }
+    else { const a = 1 - f.t / f.max, n = f.st || (a > 0.55 ? 2 : 1); g.globalAlpha = Math.max(0, Math.min(1, a * 1.4)); rect(sx(f.x), sy(f.y), n, n, f.farg); g.globalAlpha = 1; }
   }
-  for (const r of D.ras) { const k = 1 + r.t / 0.9, x = sx(r.x), y = sy(r.y) - Math.round((1 - k) * 110); stenRita(x, y); }
+  for (const r of D.ras) { const k = 1 + r.t / 0.9, x = sx(r.x), y = sy(r.y) - Math.round((1 - k) * 110); g.drawImage(RT.rasSten(), x - 7, y - 7); }
   for (const r of D.ringar) ringRita(sx(r.x), sy(r.y), Math.round(r.r * (0.4 + (r.t / r.max) * 0.6)), r.fiende ? PAL.rod1 : PAL.jord1, 1 - r.t / r.max);
 
   // ---------- mörkret ----------
   const mo = morkerYta(), djup = Math.min(1, (D.lager - 1) / 11);
   mo.globalCompositeOperation = 'source-over';
   mo.clearRect(0, 0, V.W, V.H);
-  mo.fillStyle = PAL.natt; mo.globalAlpha = 0.8 + djup * 0.12; mo.fillRect(0, 0, V.W, V.H); mo.globalAlpha = 1;
+  mo.fillStyle = MORKFARG[miljo] || PAL.natt; mo.globalAlpha = 0.74 + djup * 0.12; mo.fillRect(0, 0, V.W, V.H); mo.globalAlpha = 1;
   mo.globalCompositeOperation = 'destination-out';
   // a5: lampan flimrar och slocknar när Pim faller
   const fall = D.laget === 'faller' ? Math.min(1, D.fallT / FALL_TID) : 0;
@@ -162,7 +161,7 @@ export function ritaDyk(t) {
   if (!fall) { const kag = ljusKagla(R * 1.55, p.fx > 0 && !(p.vx || p.vy) ? 0 : p.fx < 0 && !(p.vx || p.vy) ? Math.PI : p.dir);
   mo.drawImage(kag, sx(p.x) - (kag.width >> 1), sy(p.y) - 6 - (kag.height >> 1)); }
   for (const l of lysande) { const lc = ljusCirkel(20); mo.globalAlpha = 0.75; mo.drawImage(lc, sx(l.x) - 20, sy(l.y) - 20); mo.globalAlpha = 1; }
-  if (v) { const lc = ljusCirkel(v.r + 12); mo.globalAlpha = 0.6; mo.drawImage(lc, sx(v.x) - (lc.width >> 1), sy(v.y) - (lc.height >> 1)); mo.globalAlpha = 1; }
+  if (v) { const lc = ljusCirkel(v.r + 20); mo.globalAlpha = 0.8; mo.drawImage(lc, sx(v.x) - (lc.width >> 1), sy(v.y) - (lc.height >> 1)); mo.globalAlpha = 1; }
   for (const s of D.skott) { const lc = ljusCirkel(6); mo.drawImage(lc, sx(s.x) - 6, sy(s.y) - 6); }
   for (const s of D.fskott) { const lc = ljusCirkel(8); mo.drawImage(lc, sx(s.x) - 8, sy(s.y) - 8); }
   for (const m of D.moln) if (m.eld) { const lc = ljusCirkel(m.r); mo.globalAlpha = 0.5; mo.drawImage(lc, sx(m.x) - (lc.width >> 1), sy(m.y) - (lc.height >> 1)); mo.globalAlpha = 1; }
@@ -176,20 +175,22 @@ export function ritaDyk(t) {
   for (const f of D.fiender) {
     const F = f.typ; const ogon = { sugga: '#ffe06a', kvalster: '#b8ecf8', spindling: '#ff9a84', snigel: '#c8f0a0', mal: '#fff0a0', gnista: '#fff0a0', glodlarv: '#ffb070', magmasnigel: '#ffb070' }[F];
     if (!ogon || (f.x - p.x) ** 2 + (f.y - p.y) ** 2 < r2) continue;
-    const dx = Math.sign(p.x - f.x), x = sx(f.x) + dx * 2, y = sy(f.y) - 2;
-    px(x - 1, y, ogon); px(x + 1, y, ogon);
+    const [ox2, oy2, avst] = OGONLAGE[F], e = f.elit ? 2 : 1, s = p.x < f.x ? -1 : 1, x = sx(f.x + s * ox2 * e), y = sy(f.y + oy2 * e);
+    rect(x, y, e, e, ogon); if (avst) rect(x - s * avst * e, y, e, e, ogon);
   }
   const lys = harRelik('lysglim');
   for (const pl of D.plock) if (pl.typ === 'gl' && (pl.x - p.x) ** 2 + (pl.y - p.y) ** 2 > r2 && (lys || (fl + (pl.x | 0)) % 3 === 0)) { px(sx(pl.x), sy(pl.y), PAL.gul0); if (lys) { px(sx(pl.x) + 1, sy(pl.y), PAL.gul1); px(sx(pl.x), sy(pl.y) + 1, PAL.gul1); } }
   for (const l of lysande) if ((l.x - p.x) ** 2 + (l.y - p.y) ** 2 > r2) { px(sx(l.x), sy(l.y) - 2, l.f); px(sx(l.x) - 2, sy(l.y) + 1, l.f); }
   ritaHud(t);
 }
+// var ögonen sitter på varje kryp (från mitten, vänt åt höger) och avståndet till det andra ögat
+const OGONLAGE = { sugga: [5, 1, 0], kvalster: [4, 3, 2], spindling: [1, 2, 2], snigel: [8, -4, 3], mal: [1, -3, 2], gnista: [1, 2, 2], glodlarv: [6, 0, 0], magmasnigel: [8, -4, 3] };
 const fargCirkel = new Map();
 function ljusCirkelFarg(r) {
   let c = fargCirkel.get(r);
   if (c) return c;
   const P = A().Pix(r * 2 + 1, r * 2 + 1);
-  for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = Math.hypot(x, y) / r; if (d <= 1 && (d < 0.85 || A().bayer(x, y) < 0.5)) P.px(r + x, r + y, d > 0.92 ? 0xf6d050 : 0xf2d58a); }
+  for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = Math.hypot(x, y) / r; if (d <= 1) P.px(r + x, r + y, d > 0.95 ? 0xf6d050 : 0xffd890, d > 0.95 ? 1 : d > 0.7 ? 0.45 : d > 0.4 ? 0.7 : 1); }
   c = P.canvas(); fargCirkel.set(r, c);
   return c;
 }
@@ -225,7 +226,7 @@ function bageRita(f) {
   g.globalAlpha = 1;
 }
 function ritaFiende(f) {
-  const b = RT.fiende(f.typ, Math.floor(f.f) % 2, f.elit);
+  const b = RT.fiende(f.typ, Math.floor(f.f * 2) % 4, f.elit);
   skugga(sx(f.x), sy(f.y) + Math.round(b.height / 2) - 1, Math.round(b.width / 3), Math.max(1, Math.round(b.height / 8)));
   const vand = D.pim.x < f.x;
   if (f.ont > 0) { g.globalAlpha = 0.55; }
@@ -236,20 +237,19 @@ function ritaFiende(f) {
   if (f.bran > 0 && Math.random() < 0.3) px(sx(f.x) + Math.round((Math.random() - 0.5) * 6), sy(f.y) - 4, PAL.glod1);
 }
 function ritaVakt(v, t) {
-  const f = Math.floor(v.f) % 2;
+  const f = Math.floor(v.f * 2) % 4, sort = RT.vaktSort(D.lager);
   if (v.typ === 'jattemask') {
     if (v.under) { // jordhög
       const x = sx(v.x), y = sy(v.y);
-      skugga(x, y + 3, 9, 2); rect(x - 7, y - 2, 14, 4, PAL.jord2); rect(x - 5, y - 4, 10, 2, PAL.jord1); rect(x - 3, y - 5, 6, 1, PAL.jord0);
-      if (Math.floor(t * 12) % 2) { px(x - 6, y - 5, PAL.jord1); px(x + 6, y - 6, PAL.jord1); }
+      skugga(x, y + 4, 13, 3); g.drawImage(RT.jordhog(Math.floor(t * 12) % 2), x - 14, y - 8);
       return;
     }
     // kroppens leder följer huvudets spår
-    const led = RT.maskled(f);
-    for (let i = 6; i >= 1; i--) { const q = v.led[Math.min(v.led.length - 1, i * 7)]; if (!q) continue; skugga(sx(q.x), sy(q.y) + 7, 8, 2); g.drawImage(led, sx(q.x) - 9, sy(q.y) - 8); }
+    const led = RT.maskled(f, sort);
+    for (let i = 6; i >= 1; i--) { const q = v.led[Math.min(v.led.length - 1, i * 7)]; if (!q) continue; skugga(sx(q.x), sy(q.y) + 10, 10, 3); g.drawImage(led, sx(q.x) - 12, sy(q.y) - 11); }
   }
-  const b = RT.vakt(v.typ, f);
-  skugga(sx(v.x), sy(v.y) + (b.height >> 1) - 2, Math.round(b.width / 2.6), 3);
+  const b = RT.vakt(v.typ, f, sort);
+  skugga(sx(v.x), sy(v.y) + (b.height >> 1) - 3, 18, 4);
   const vand = D.pim.x < v.x, sk = v.doende != null ? Math.round((Math.random() - 0.5) * 3) : 0;
   bild(b, sx(v.x) - (b.width >> 1) + sk, sy(v.y) - (b.height >> 1), vand);
   // a1: tre vita blinkar innan vakten spricker
@@ -259,18 +259,18 @@ function ritaVakt(v, t) {
 function ritaPim(p, t) {
   if (D.laget === 'faller') {   // a5: Pim snurrar (vänder sig fort), sedan gräver den ner sig i en jordhög
     const ft = D.fallT, b = RT.pim(ft < 0.7 ? Math.floor(ft * 12) % 4 : 0, { ont: ft < 0.25 });
-    const ner = ft < 0.7 ? 0 : Math.min(18, Math.round((ft - 0.7) / 0.5 * 18)), x = sx(p.x), y = sy(p.y);
-    skugga(x, y + 7, 7, 2);
-    if (ft < 0.7) bild(b, x - 10, y - 10, Math.floor(ft * 14) % 2 === 1);
-    else if (ner < 18) g.drawImage(b, 0, 0, b.width, b.height - ner, x - 10, y - 10 + ner, b.width, b.height - ner);
-    if (ft >= 0.6) { rect(x - 8, y + 4, 16, 4, PAL.jord2); rect(x - 6, y + 2, 12, 2, PAL.jord1); rect(x - 3, y + 1, 6, 1, PAL.jord0); }
+    const ner = ft < 0.7 ? 0 : Math.min(24, Math.round((ft - 0.7) / 0.5 * 24)), x = sx(p.x), y = sy(p.y);
+    skugga(x, y + 7, 9, 2);
+    if (ft < 0.7) bild(b, x - RT.PIM.ox, y - RT.PIM.oy, Math.floor(ft * 14) % 2 === 1);
+    else if (ner < 24) g.drawImage(b, 0, 0, b.width, b.height - ner, x - RT.PIM.ox, y - RT.PIM.oy + ner, b.width, b.height - ner);
+    if (ft >= 0.6) g.drawImage(RT.jordhog(Math.floor(ft * 12) % 2), x - 14, y - 2);
     return;
   }
   const blink = p.skydd > 0 && Math.floor(t * 20) % 2 === 0 && p.ont <= 0;
   if (blink) return;
   const b = RT.pim(p.f, { slag: p.slag > 0, ont: p.ont > 0, borr: D.borr });
-  skugga(sx(p.x), sy(p.y) + 7, 6, 2);
-  bild(b, sx(p.x) - 10, sy(p.y) - 10, p.fx < 0);
+  skugga(sx(p.x), sy(p.y) + 7, 9, 2);
+  bild(b, sx(p.x) - RT.PIM.ox, sy(p.y) - RT.PIM.oy, p.fx < 0);
 }
 
 // ---------- HUD ----------
@@ -278,14 +278,14 @@ export function ritaHud(t) {
   const p = D.pim, top = V.top + 3, L = lagerInfo(D.lager);
   // hälsa
   const hw = Math.min(90, Math.round(V.W * 0.36));
-  rect(3, top, hw + 16, 13, 'rgba(27,20,32,0.72)');
-  g.drawImage(RT.ikon('hjarta'), 4, top);
-  stapel(18, top + 3, hw - 2, 7, p.hp / p.max, p.hp / p.max < 0.3 ? PAL.rod1 : PAL.rod2);
-  skriv(`${Math.max(0, Math.ceil(p.hp))}`, 18 + hw / 2, top + 3, { align: 'c', color: PAL.vit, scale: 1, shadow: PAL.natt });
+  skylt(3, top - 1, hw + 18, 15);
+  g.drawImage(RT.ikon('hjarta'), 5, top);
+  stapel(20, top + 2, hw - 3, 9, p.hp / p.max, p.hp / p.max < 0.3 ? PAL.rod1 : PAL.rod2);
+  skriv(`${Math.max(0, Math.ceil(p.hp))}`, 19 + hw / 2, top + 3, { align: 'c', color: PAL.vit, scale: 1, outline: PAL.kontur });
   // lager och tid
   const lagTxt = T(['LAYER {0}', 'LAGER {0}'], D.lager), tTxt = D.vakt ? T(['GUARDIAN', 'VAKTEN']) : tid(Math.max(0, D.lagerTid - D.t));
   const mw = Math.max(textW(lagTxt), textW(tTxt)) + 10, mx = Math.round(V.W / 2 + 18);
-  rect(mx - mw / 2, top, mw, 22, 'rgba(27,20,32,0.72)');
+  skylt(mx - mw / 2 - 1, top - 1, mw + 2, 24);
   skriv(lagTxt, mx, top + 2, { align: 'c', color: PAL.lampa });
   skriv(tTxt, mx, top + 12, { align: 'c', color: D.vakt ? PAL.rod0 : PAL.vit });
   // paus
@@ -295,9 +295,9 @@ export function ritaHud(t) {
   // vaktens liv
   if (D.vakt) {
     const w = Math.min(V.W - 40, 200), x = Math.round((V.W - w) / 2), y = top + 27;
-    rect(x - 2, y - 1, w + 4, 15, 'rgba(27,20,32,0.72)');
+    skylt(x - 4, y - 2, w + 8, 18);
     skriv(T(D.vakt.namn || L.vakt), V.W / 2, y + 1, { align: 'c', color: PAL.rod0 });
-    stapel(x, y + 9, w, 4, D.vakt.hp / D.vakt.max, PAL.rod1);
+    stapel(x, y + 9, w, 5, D.vakt.hp / D.vakt.max, PAL.rod1);
     vaktPil(t);
   } else if (D.varning > 0 && Math.floor(t * 4) % 2) {
     skriv(T(['The guardian is coming!', 'Vakten kommer!']), V.W / 2, top + 30, { align: 'c', color: PAL.rod0, outline: PAL.natt });
@@ -305,7 +305,7 @@ export function ritaHud(t) {
   texterMitt(t);
   // XP och nivå (u4: hur långt det är kvar, «62 / 100»)
   const by = V.H - V.bot - 30;
-  rect(0, by - 2, V.W, 32 + V.bot, 'rgba(27,20,32,0.72)');
+  rect(0, by - 5, V.W, 35 + V.bot, PAL.kontur); rect(0, by - 4, V.W, 34 + V.bot, PAL.tra3); rect(0, by - 4, V.W, 1, PAL.tra1); rect(0, by - 2, V.W, 32 + V.bot, PAL.jord5); rect(0, by - 2, V.W, 1, PAL.kontur);
   const nivTxt = T(['LV {0}', 'NIV {0}'], D.niva), xpTxt = `${Math.floor(D.xp)}/${xpTill(D.niva)}`;
   stapel(4, by, V.W - 16 - textW(nivTxt) - textW(xpTxt), 6, D.xp / xpTill(D.niva), PAL.kri1);
   skriv(xpTxt, V.W - 8 - textW(nivTxt), by - 1, { align: 'r', color: PAL.vit2 });
@@ -323,15 +323,14 @@ export function ritaHud(t) {
   // tummens styrspak
   if (window.__spak?.aktiv) {
     const s = window.__spak;
-    ringRita(Math.round(s.x0), Math.round(s.y0), 18, PAL.vit, 0.5);
-    rect(Math.round(s.x) - 4, Math.round(s.y) - 4, 8, 8, 'rgba(255,248,236,0.55)'); rect(Math.round(s.x) - 3, Math.round(s.y) - 5, 6, 10, 'rgba(255,248,236,0.55)');
+    ringRita(Math.round(s.x0), Math.round(s.y0), 20, PAL.vit, 0.55); ringRita(Math.round(s.x0), Math.round(s.y0), 19, PAL.kontur, 0.4);
+    g.globalAlpha = 0.75; g.drawImage(RT.spakKnopp(), Math.round(s.x) - 8, Math.round(s.y) - 8); g.globalAlpha = 1;
   }
 }
 function platsRita(x, y, k, n, egen = false, evo = false) {
-  rect(x, y, 16, 16, evo ? PAL.gul2 : egen ? PAL.natt2 : PAL.jord5); rect(x, y, 16, 1, evo ? PAL.gul0 : PAL.natt3);
-  if (evo) rect(x + 1, y + 1, 14, 14, PAL.jord5);
+  fack(x, y, evo ? 'gul' : egen ? 'pap' : 'tra');
   g.drawImage(RT.ikon(k), x + 1, y + 1);
-  for (let i = 0; i < n; i++) px(x + 2 + i * 3, y + 14, PAL.gul1);
+  for (let i = 0; i < n; i++) { px(x + 1 + i * 3, y + 15, PAL.gul1); px(x + 2 + i * 3, y + 15, PAL.gul2); }
   skriv(evo ? '+' : `${n}`, x + 15, y - 1, { align: 'r', color: n >= 5 || evo ? PAL.gul0 : PAL.vit, outline: PAL.natt });
 }
 // u4/m5: en pil vid skärmkanten pekar mot vakten när den är utanför bild
@@ -384,11 +383,4 @@ function texterMitt(t) {
       }
     }
   }
-}
-
-// en fallande sten (raset), 8×7 bildpunkter, ljus uppifrån vänster
-function stenRita(x, y) {
-  rect(x - 4, y - 3, 8, 6, PAL.kontur); rect(x - 3, y - 4, 6, 8, PAL.kontur);
-  rect(x - 3, y - 3, 6, 6, PAL.sten2); rect(x - 3, y - 3, 4, 2, PAL.sten1); px(x - 3, y - 3, PAL.sten0);
-  rect(x + 1, y + 1, 2, 2, PAL.sten3); rect(x - 3, y + 2, 6, 1, PAL.sten4);
 }

@@ -1,6 +1,6 @@
 // Burrowbright – mullvadsbyn (startskärmen). Ängen överst, jordväggen med stugorna, grävhålet och knapparna.
 // Det viktiga nås direkt: GRÄV, dagens gåva, butiken, kartan, kompisarna (grundregel 2).
-import { g, V, PAL, rect, px, bild, skugga, skriv, textW, zon, knapp, knappRita, prick, stapel, pek, band } from './skarm.js';
+import { g, V, PAL, rect, px, bild, skugga, skriv, textW, zon, knapp, knappRita, prick, stapel, pek, kort, namnskylt } from './skarm.js';
 import * as RT from './ritning.js';
 import { S, bodInne, bodTak, bodFull, gavaKlar, svitNu, kostStuga, kostKok, ladaErbjudande, ager, idag, uppdragKlara, bokKlara } from './lager.js';
 import { STUGOR, KOK, KOP } from './data.js';
@@ -30,27 +30,14 @@ export function stugPrick(k) {
 
 export function ritaByn(t, oppna, o = {}) {
   const W = V.W, H = V.H, top = V.top;
-  // himmel och äng
-  rect(0, 0, W, top + 40, '#8fd0f0');
-  rect(0, top + 8, W, 6, '#a8e0f8');
-  for (let i = 0; i < 3; i++) { const cx = ((i * 97 + t * 4) % (W + 60)) - 30, cy = top + 10 + i * 7; rect(cx, cy, 22, 5, PAL.vit); rect(cx + 4, cy - 3, 12, 3, PAL.vit); rect(cx, cy + 4, 22, 1, PAL.vit2); }
-  rect(0, top + 32, W, 10, PAL.gras1); rect(0, top + 32, W, 2, PAL.gras0); rect(0, top + 40, W, 2, PAL.gras3);
-  for (let x = 3; x < W; x += 9) { px(x, top + 31, PAL.gras2); px(x + 4, top + 30, PAL.gras0); if (A().hash(x, 3) < 0.25) { px(x + 2, top + 30, PAL.vit); px(x + 2, top + 31, PAL.gul1); } }
-  // jordväggen i lager
-  const jordTop = top + 42;
-  const band2 = [PAL.jord2, PAL.jord3, PAL.jord4, PAL.jord5];
-  const hoj = H - jordTop;
-  for (let i = 0; i < 4; i++) rect(0, jordTop + Math.round((hoj * i) / 4), W, Math.ceil(hoj / 4) + 1, band2[i]);
-  for (let y = jordTop + 4; y < H; y += 7) for (let x = (y * 13) % 11; x < W; x += 17) { const h = A().hash(x, y, 9); if (h < 0.35) { rect(x, y, 3, 2, PAL.jord1); px(x, y + 2, PAL.jord4); } else if (h < 0.42) { rect(x, y, 4, 3, PAL.sten2); rect(x, y, 4, 1, PAL.sten1); } }
-  // rötter från ängen
-  for (let i = 0; i < 6; i++) { const x = Math.round(((i + 0.5) / 6) * W + Math.sin(i * 3) * 10); for (let y = 0; y < 14 + (i % 3) * 6; y++) px(x + Math.round(Math.sin(y * 0.4 + i) * 1.5), jordTop + y, PAL.tra3); }
-  // gångarna mellan stugorna
-  const P = stugPlatser();
-  rect(12, P.kok.y + 46, W - 24, 8, PAL.jord5); rect(12, P.kok.y + 46, W - 24, 1, PAL.natt3);
-  rect(12, P.smedja.y + 46, W - 24, 8, PAL.jord5); rect(12, P.smedja.y + 46, W - 24, 1, PAL.natt3);
-  rect(Math.round(W / 2) - 5, P.kok.y + 46, 10, P.hal.y - P.kok.y, PAL.jord5);
-  // lyktor längs gången
-  for (const [x, y] of [[Math.round(W / 2) - 14, P.kok.y + 36], [Math.round(W / 2) + 10, P.smedja.y + 36]]) { rect(x, y, 2, 10, PAL.tra3); rect(x - 2, y - 5, 6, 6, PAL.sten3); rect(x - 1, y - 4, 4, 4, Math.floor(t * 3) % 5 ? PAL.gul1 : PAL.gul0); }
+  const P = stugPlatser(), jordTop = top + 42;
+  g.drawImage(RT.bynBild(W, H, top, P), 0, 0);
+  // molnen glider över himlen (och bakom överraden)
+  g.save(); g.beginPath(); g.rect(0, 0, W, top + 22); g.clip();
+  for (let i = 0; i < 4; i++) g.drawImage(RT.moln(i % 2), Math.round((i * 83 + t * (3 + i % 2)) % (W + 50)) - 45, Math.round(top * [0.12, 0.62, 0.4, 0.95][i]) - 4);
+  g.restore();
+  // lyktorna på gångens stöttor
+  for (const [x, y, n] of [[Math.round(W / 2) - 23, P.kok.y + 27, 0], [Math.round(W / 2) + 11, P.smedja.y + 27, 3]]) g.drawImage(RT.lykta(Math.floor(t * 3 + n) % 5 ? 0 : 1), x, y);
   // stugorna
   for (const k of ['kok', 'bod', 'smedja', 'stall']) {
     const p = P[k], byggd = S.stugor[k] > 0, b = RT.stuga(byggd ? k : 'tomt', S.stugor[k]);
@@ -58,7 +45,7 @@ export function ritaByn(t, oppna, o = {}) {
     g.drawImage(b, p.x, p.y + (nere ? 1 : 0));
     // skylt
     const namn = T(STUGOR[k].namn), sw = textW(namn) + 8, sx = Math.round(p.x + 32 - sw / 2), sy = p.y + 52;
-    rect(sx, sy, sw, 11, PAL.kontur); rect(sx + 1, sy + 1, sw - 2, 9, byggd ? PAL.tra1 : PAL.sten2); rect(sx + 1, sy + 1, sw - 2, 1, byggd ? PAL.tra0 : PAL.sten1);
+    namnskylt(sx - 1, sy, sw + 2, 12, byggd);
     skriv(namn, p.x + 32, sy + 2, { align: 'c', color: PAL.vit, shadow: PAL.tra4 });
     if (!byggd) { const c = kostStuga(k); skriv(`${tal(c)}`, p.x + 32, p.y + 22, { align: 'c', color: S.glimmer >= c ? PAL.gul0 : PAL.vit2, outline: PAL.tra4 }); }
     if (stugPrick(k)) prick(p.x + 58, p.y + 6);
@@ -66,16 +53,16 @@ export function ritaByn(t, oppna, o = {}) {
   }
   // svampbodens fyllnad
   { const p = P.bod, inne = bodInne(), tak = bodTak(), full = bodFull();
-    stapel(p.x + 10, p.y - 6, 44, 5, inne / tak, full && Math.floor(t * 3) % 2 ? PAL.gul0 : PAL.gul1);
-    if (inne > 0) { g.drawImage(RT.ikon('glimmer'), p.x + 2, p.y - 11); skriv(tal(inne), p.x + 32, p.y - 15, { align: 'c', color: PAL.gul0, outline: PAL.tra4 }); } }
+    stapel(p.x + 9, p.y - 7, 46, 7, inne / tak, full && Math.floor(t * 3) % 2 ? PAL.gul0 : PAL.gul1);
+    if (inne > 0) { g.drawImage(RT.ikon('glimmer'), p.x, p.y - 11); skriv(tal(inne), p.x + 32, p.y - 15, { align: 'c', color: PAL.gul0, outline: PAL.tra4 }); } }
   // rök från smedjan
-  if (S.stugor.smedja) for (let i = 0; i < 3; i++) { const a = (t * 0.6 + i / 3) % 1, x = P.smedja.x + 47 + Math.round(Math.sin(a * 6 + i) * 2), y = P.smedja.y - Math.round(a * 18); g.globalAlpha = 1 - a; rect(x, y, 3, 3, PAL.sten1); g.globalAlpha = 1; }
+  if (S.stugor.smedja) for (let i = 0; i < 3; i++) { const a = (t * 0.6 + i / 3) % 1, x = P.smedja.x + 47 + Math.round(Math.sin(a * 6 + i) * 2), y = P.smedja.y - Math.round(a * 18); g.globalAlpha = 1 - a; const r = a < 0.4 ? 3 : 4; rect(x, y + 1, r, r - 2, PAL.sten0); rect(x + 1, y, r - 2, r, PAL.sten0); g.globalAlpha = 1; }
   // erbjudandet i smedjan
   // u5: erbjudandeskylten är större (44 pt) och säger vad som erbjuds
   const kvar = ladaErbjudande();
   if (kvar && S.stugor.smedja) {
     const s1 = T(KOP.gravarlada.namn), s2 = tid(kvar / 1000 / 60), w = Math.max(textW(s1), textW(s2)) + 12, x = Math.round(P.smedja.x + 32 - w / 2), y = P.smedja.y - 22;
-    rect(x, y, w, 20, PAL.kontur); rect(x + 1, y + 1, w - 2, 18, Math.floor(t * 2) % 2 ? PAL.rod1 : PAL.rod2); rect(x + 1, y + 1, w - 2, 1, PAL.rod0);
+    kort(x, y, w, 20, Math.floor(t * 2) % 2 ? PAL.rod1 : PAL.rod2, PAL.rod0, PAL.kontur, PAL.rod3);
     skriv(s1, x + w / 2, y + 2, { align: 'c', color: PAL.vit });
     skriv(s2, x + w / 2, y + 11, { align: 'c', color: PAL.gul0 });
     zon('erbj_lada', x, y, w, 20, () => oppna('erbjudande', { k: 'gravarlada' }), { ljud: 'open', nyp: 4 });
@@ -83,7 +70,7 @@ export function ritaByn(t, oppna, o = {}) {
   // grävhålet och Pim
   { const p = P.hal; g.drawImage(RT.stuga('hal'), p.x, p.y);
     const pf = Math.floor(t * 2) % 4 === 0 ? 1 : 0, pb = RT.pim(pf);
-    if (!o.dold) { skugga(p.x + 8, p.y + 44, 6, 2); bild(pb, p.x - 2, p.y + 26); }
+    if (!o.dold) { skugga(p.x - 2, p.y + 47, 9, 2); bild(pb, p.x - 2 - RT.PIM.ox, p.y + 47 - RT.PIM.fot); }
     zon('hal', p.x + 8, p.y + 14, 48, 40, () => oppna('forbered'), { ljud: 'open' }); }
   // lysmaskar
   if (!flugor) flugor = Array.from({ length: 7 }, (_, i) => ({ x: A().hash(i, 1) * W, y: jordTop + 20 + A().hash(i, 2) * (H - jordTop - 120), f: A().hash(i, 3) * 6 }));
@@ -91,13 +78,13 @@ export function ritaByn(t, oppna, o = {}) {
 
   // ---------- överraden: glimmer, svit, gåva, inställningar ----------
   const ty = top + 3;
-  rect(0, top, W, 22, 'rgba(27,20,32,0.55)');
+  rect(0, top - 1, W, 23, PAL.kontur); rect(0, top, W, 21, PAL.tra3); rect(0, top, W, 1, PAL.tra1); rect(0, top + 2, W, 17, PAL.tra4); rect(0, top + 20, W, 1, PAL.jord5);
   g.drawImage(RT.ikon('glimmer'), 4, ty + 1);
   skriv(tal(S.glimmer), 20, ty + 4, { color: PAL.gul0, shadow: PAL.natt });
   // u5: sviten som ett chip med text, «4 dagar i rad», som går att trycka på
   const sv = svitNu(), svx = 30 + textW(tal(S.glimmer)) + 6, svs = sv === 1 ? T(['1 day in a row', '1 dag i rad']) : sv ? T(['{0} days in a row', '{0} dagar i rad'], sv) : T(['Start a streak', 'Börja en svit']);
   const svw = Math.min(textW(svs) + 22, W - svx - 66);
-  rect(svx, ty, svw, 16, PAL.kontur); rect(svx + 1, ty + 1, svw - 2, 14, sv ? PAL.glod3 : PAL.tra3); rect(svx + 1, ty + 1, svw - 2, 1, sv ? PAL.glod1 : PAL.tra2);
+  kort(svx, ty, svw, 16, sv ? PAL.glod3 : PAL.tra3, sv ? PAL.glod1 : PAL.tra2, PAL.kontur);
   g.drawImage(RT.ikon('svit'), svx + 1, ty + 1); skriv(svs, svx + 16, ty + 5, { color: PAL.vit, shadow: PAL.natt });
   zon('svit', svx, ty, svw, 16, () => oppna('gava'), { ljud: 'open' });
   const gb = 26;

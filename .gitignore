@@ -19,3 +19,4 @@ __pycache__/
 app/store/skarmbilder/
 app/store/rubrik/
 app/store/event/
+tools/out/
