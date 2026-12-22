@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "title": "Händelsens länk öppnar veckans topplista",
-  "zip": "app-paket/burrowbright-1.1.1.zip",
-  "sha256": "ba808c496e8cdd9079a5d7823817e65c5e86c6792dc8c57beb4236b706f89833"
+  "version": "1.2.0",
+  "title": "All grafik omritad: figurer, tolv vakter, grottor, by och menyer",
+  "zip": "app-paket/burrowbright-1.2.0.zip",
+  "sha256": "d87146f7acdd7a8b26e40b76d25646c3c11339e2145d4b68e09e88939a505d77"
 }
