@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Kazı Roguelite",
-  "subtitle": "Madenci Hayatta Kalma RPG",
-  "promo": "Çayırın altında karanlık uyandı. Köstebek Pim'i on iki parlak katmanda yönlendir, her seviyede yeni bir güç seç ve her katmanın bekçisini yen.",
-  "description": "Burrowbright çayırının altında karanlık uyandı ve köstebek köyüne doğru sürünüyor. Sen Pim'sin: köyün en küçük kazıcısı, benekli bir kafa lambası ve yeniden yapılabilen bir matkabın var. Her dalış biraz daha derine iner.\n\nSÜRÜKLE VE KAZ, GERİSİNİ MATKAP YAPAR\nPim'i hareket ettirmek için ekranda herhangi bir yere tek parmakla sürükle. Matkap en yakın yaratığa kendiliğinden vurur, lamba ışığın da karanlığı uzak tutar. Çubuğu doldurmak için parıltı topla, her yeni seviyede üç geliştirmeden birini seç: Dikenli Kökler, Çakıl Sapanı, Yer Darbesi, Kıvılcım Güveleri, Kristal Kıymıklar ve daha fazlası.\n\nON İKİ KATMAN, DÖRT BEKÇİ\nKök Tünelleri, Kristal Mağaralar, Parlak Mantar Mağarası ve en sonda Parlayan Çekirdek. Süre dolunca katmanın bekçisi gelir: altından geçip kazan dev bir solucan, kıymık atan pırıltılı bir örümcek, bir mantar devi ve Köz Kral. Onu yen, sonra daha derine kaz ya da buluntularınla eve dön.\n\nKÖYÜ KUR\nEve dönünce çıkardığın parıltı, Nine'nin Mutfağı'nda kalıcı geliştirmelere, Demirhane'de yeni matkaplara ve Böcek Ahırı'nda böcek dostlara dönüşür. Mantar Kulübesi sen yokken parıltı yetiştirir. Katman haritası aydınlattığın her katmanı ve aşağıda bekleyen sıradaki bekçiyi gösterir.\n\nHER GÜN YENİ BİR MAĞARA\nGünün dalışı herkes için aynı mağaradır ve haftalık bir liste vardır. Yedi kartlı günlük hediyeler ve hoşgörülü bir seri: bir günü kaçırsan da seri bozulmaz. Yeni böcek dostları üst üste 3, 7 ve 14 günde katılır.\n\nDOSTLARINLA KAZ\nAltı haneli bir dost kodu değiş tokuş et ve dostlarının günün dalışında ne kadar derine indiğini gör. Hesap yok, sohbet yok.\n\nSıcacık, elle çizilmiş piksel sanat, oyun için yapılmış müzik ve sesler, bir kahve molasına sığan kısa dalışlar.\n\nOynaması ücretsiz; reklam yok, enerji sayacı yok, takip yok. Tüm mağara hiçbir şey ödemeden bitirilebilir. İsteğe bağlı satın almalar: Kazıcı Sandığı, Çifte Mantar Kulübesi, Kristal Matkap, Tüm Yuva Paketi ve parıltı paketleri.\n\n15 dil: İngilizce, İsveççe, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Felemenkçe, Danca, Norveççe, Fince, Lehçe, Türkçe, Endonezce ve Malayca.",
-  "keywords": "köstebek,mağara,kazı,piksel,macera,zindan,aksiyon,arcade,kahraman,maden,çevrimdışı,survivors",
-  "whatsNew": "Burrowbright'a ilk dalış. Hoş geldin, Pim!"
- },
- "iap": {
-  "allt": [
-   "Tüm Yuva Paketi",
-   "Her paket: Parlak, kulübe, matkap"
-  ],
-  "gravarlada": [
-   "Kazıcı Sandığı",
-   "Parlak, 1.500 parıltı, ekstra seçim"
-  ],
-  "dubbelbod": [
-   "Çifte Mantar Kulübesi",
-   "Kulübe iki kat hızlı yetiştirir"
-  ],
-  "kristallborr": [
-   "Kristal Matkap",
-   "Beş geliştirmeli yeni matkap"
-  ],
-  "skattkista": [
-   "Hazine Sandığı",
-   "40.000 parıltı"
-  ],
-  "glimmerpung": [
-   "Parıltı Kesesi",
-   "2.000 parıltı"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Kazı Roguelite",
+    "subtitle": "Madenci Hayatta Kalma RPG",
+    "promo": "Çayırın altında karanlık uyandı. Köstebek Pim'i on iki parlak katmanda yönlendir, her seviyede yeni bir güç seç ve her katmanın bekçisini yen.",
+    "description": "Burrowbright çayırının altında karanlık uyandı ve köstebek köyüne doğru sürünüyor. Sen Pim'sin: köyün en küçük kazıcısı, benekli bir kafa lambası ve yeniden yapılabilen bir matkabın var. Her dalış biraz daha derine iner.\n\nSÜRÜKLE VE KAZ, GERİSİNİ MATKAP YAPAR\nPim'i hareket ettirmek için ekranda herhangi bir yere tek parmakla sürükle. Matkap en yakın yaratığa kendiliğinden vurur, lamba ışığın da karanlığı uzak tutar. Çubuğu doldurmak için parıltı topla, her yeni seviyede üç geliştirmeden birini seç: Dikenli Kökler, Çakıl Sapanı, Yer Darbesi, Kıvılcım Güveleri, Kristal Kıymıklar ve daha fazlası.\n\nON İKİ KATMAN, ON İKİ BEKÇİ\nKök Tünelleri, Kristal Mağaralar, Parlak Mantar Mağarası ve en sonda Parlayan Çekirdek. Süre dolunca katmanın bekçisi gelir: altından geçip kazan dev bir solucan, kıymık atan pırıltılı bir örümcek, bir mantar devi ve en dipte Çekirdek Kalbi. Onu yen, sonra daha derine kaz ya da buluntularınla eve dön.\n\nKÖYÜ KUR\nEve dönünce çıkardığın parıltı, Nine'nin Mutfağı'nda kalıcı geliştirmelere, Demirhane'de yeni matkaplara ve Böcek Ahırı'nda böcek dostlara dönüşür. Mantar Kulübesi sen yokken parıltı yetiştirir. Katman haritası aydınlattığın her katmanı ve aşağıda bekleyen sıradaki bekçiyi gösterir.\n\nHER GÜN YENİ BİR MAĞARA\nGünün dalışı herkes için aynı mağaradır ve haftalık bir liste vardır. Yedi kartlı günlük hediyeler ve hoşgörülü bir seri: bir günü kaçırsan da seri bozulmaz. Yeni böcek dostları üst üste 3, 7 ve 14 günde katılır.\n\nDOSTLARINLA KAZ\nAltı haneli bir dost kodu değiş tokuş et ve dostlarının günün dalışında ne kadar derine indiğini gör. Hesap yok, sohbet yok.\n\nSıcacık, elle çizilmiş piksel sanat, oyun için yapılmış müzik ve sesler, bir kahve molasına sığan kısa dalışlar.\n\nOynaması ücretsiz; reklam yok, enerji sayacı yok, takip yok. Tüm mağara hiçbir şey ödemeden bitirilebilir. İsteğe bağlı satın almalar: Kazıcı Sandığı, Çifte Mantar Kulübesi, Kristal Matkap, Tüm Yuva Paketi ve parıltı paketleri.\n\n15 dil: İngilizce, İsveççe, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Felemenkçe, Danca, Norveççe, Fince, Lehçe, Türkçe, Endonezce ve Malayca.",
+    "keywords": "köstebek,mağara,kazı,piksel,macera,zindan,aksiyon,arcade,kahraman,maden,çevrimdışı,survivors",
+    "whatsNew": "Tüm grafikler yeniden çizildi: Pim, yaratıklar, mağaralar, köy ve bütün menüler. Artık on iki bekçinin her birinin kendi görünümü var.\n\nİlk sürümden bu yana diğer yenilikler:\n- Nine'nin her gün senin için üç küçük görevi var.\n- 12. katmanın altında sonu gelmeyen Derinlik bekliyor.\n- 2. katmandan itibaren daha zor: daha büyük sürüler ve göçükler var.\n- Bulup toplayabileceğin tılsımlar."
+  },
+  "iap": {
+    "allt": [
+      "Tüm Yuva Paketi",
+      "Her paket: Parlak, kulübe, matkap"
+    ],
+    "gravarlada": [
+      "Kazıcı Sandığı",
+      "Parlak, 1.500 parıltı, ekstra seçim"
+    ],
+    "dubbelbod": [
+      "Çifte Mantar Kulübesi",
+      "Kulübe iki kat hızlı yetiştirir"
+    ],
+    "kristallborr": [
+      "Kristal Matkap",
+      "Beş geliştirmeli yeni matkap"
+    ],
+    "skattkista": [
+      "Hazine Sandığı",
+      "40.000 parıltı"
+    ],
+    "glimmerpung": [
+      "Parıltı Kesesi",
+      "2.000 parıltı"
+    ]
+  }
 }

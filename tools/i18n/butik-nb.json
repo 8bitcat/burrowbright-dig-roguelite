@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Grave-roguelike",
-  "subtitle": "Gruve-survivor-rollespill",
-  "promo": "Mørket har våknet under engen. Led muldvarpen Pim gjennom tolv lysende lag, velg en ny kraft på hvert nivå og slå hvert lags vokter.",
-  "description": "Under engen i Burrowbright har mørket våknet, og det kryper opp mot muldvarplandsbyen. Du er Pim, landsbyens minste graver, med en flekkete hodelykt og et bor som kan bygges om. Hvert dykk går litt dypere.\n\nDRA FOR Å GRAVE, BORET GJØR RESTEN\nDra hvor som helst med én tommel for å flytte Pim. Boret stikker mot nærmeste kryp helt av seg selv, og lyssirkelen din holder mørket unna. Samle glimt for å fylle stolpen, og velg ett av tre oppgraderinger på hvert nye nivå: Tornerøtter, Steinslynge, Jordskjelv, Gnistmøll, Krystallskjær og mer til.\n\nTOLV LAG, FIRE VOKTERE\nRotgangene, Krystallgrottene, Lyssoppgrotten og til slutt Den glødende kjernen. Når tiden går ut, kommer lagets vokter: en kjempemeitemark som graver seg under deg, en glitteredderkopp som kaster skjær, en soppkjempe og Glødekongen. Slå den, og grav så dypere eller dra hjem med funnene dine.\n\nBYGG LANDSBYEN\nHjemme igjen kjøper glimtene du har tatt med varige oppgraderinger i Bestemors kjøkken, nye bor i Smia og billevenner i Billestallen. Soppskuret dyrker glimt mens du er borte. Lagkartet viser hvert lag du har tent, og den neste voktere som venter under.\n\nEN NY GROTTE HVER DAG\nDagens dykk er den samme grotten for alle, med en ukentlig toppliste. Daglige gaver med sju kort og en tilgivende rekke: glemmer du én dag, teller den likevel. Nye billevenner kommer til ved 3, 7 og 14 dager på rad.\n\nGRAV MED VENNER\nBytt en sekssifret vennekode og se hvor dypt vennene dine kom i dagens dykk. Ingen kontoer, ingen chat.\n\nVarm, håndlaget pikselkunst, musikk og lyd laget til spillet, og korte dykk som passer til en kaffepause.\n\nGratis å spille, uten reklame, uten energitidtakere og uten sporing. Hele grotten kan klares uten å betale. Valgfrie kjøp: Gravekassa, Dobbelt soppskur, Krystallboret, Hele hulen og glimtpakker.\n\n15 språk: engelsk, svensk, tysk, fransk, spansk, italiensk, portugisisk, nederlandsk, dansk, norsk, finsk, polsk, tyrkisk, indonesisk og malayisk.",
-  "keywords": "survivors,bullet heaven,muldvarp,grotte,piksel,dungeon,action,arkade,helt,gravemaskin,offline",
-  "whatsNew": "Det første dykket ned i Burrowbright. Velkommen, Pim!"
- },
- "iap": {
-  "allt": [
-   "Hele hulen",
-   "Alle pakker: Glødis, skur, bor"
-  ],
-  "gravarlada": [
-   "Gravekassa",
-   "Glødis, 1 500 glimt, ekstra valg"
-  ],
-  "dubbelbod": [
-   "Dobbelt soppskur",
-   "Skuret dyrker dobbelt så fort"
-  ],
-  "kristallborr": [
-   "Krystallboret",
-   "Et nytt bor med fem trinn"
-  ],
-  "skattkista": [
-   "Skattekista",
-   "40 000 glimt"
-  ],
-  "glimmerpung": [
-   "Glimtpung",
-   "2 000 glimt"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Grave-roguelike",
+    "subtitle": "Gruve-survivor-rollespill",
+    "promo": "Mørket har våknet under engen. Led muldvarpen Pim gjennom tolv lysende lag, velg en ny kraft på hvert nivå og slå hvert lags vokter.",
+    "description": "Under engen i Burrowbright har mørket våknet, og det kryper opp mot muldvarplandsbyen. Du er Pim, landsbyens minste graver, med en flekkete hodelykt og et bor som kan bygges om. Hvert dykk går litt dypere.\n\nDRA FOR Å GRAVE, BORET GJØR RESTEN\nDra hvor som helst med én tommel for å flytte Pim. Boret stikker mot nærmeste kryp helt av seg selv, og lyssirkelen din holder mørket unna. Samle glimt for å fylle stolpen, og velg ett av tre oppgraderinger på hvert nye nivå: Tornerøtter, Steinslynge, Jordskjelv, Gnistmøll, Krystallskjær og mer til.\n\nTOLV LAG, TOLV VOKTERE\nRotgangene, Krystallgrottene, Lyssoppgrotten og til slutt Den glødende kjernen. Når tiden går ut, kommer lagets vokter: en kjempemeitemark som graver seg under deg, en glitteredderkopp som kaster skjær, en soppkjempe og helt nederst Kjernehjertet. Slå den, og grav så dypere eller dra hjem med funnene dine.\n\nBYGG LANDSBYEN\nHjemme igjen kjøper glimtene du har tatt med varige oppgraderinger i Bestemors kjøkken, nye bor i Smia og billevenner i Billestallen. Soppskuret dyrker glimt mens du er borte. Lagkartet viser hvert lag du har tent, og den neste voktere som venter under.\n\nEN NY GROTTE HVER DAG\nDagens dykk er den samme grotten for alle, med en ukentlig toppliste. Daglige gaver med sju kort og en tilgivende rekke: glemmer du én dag, teller den likevel. Nye billevenner kommer til ved 3, 7 og 14 dager på rad.\n\nGRAV MED VENNER\nBytt en sekssifret vennekode og se hvor dypt vennene dine kom i dagens dykk. Ingen kontoer, ingen chat.\n\nVarm, håndlaget pikselkunst, musikk og lyd laget til spillet, og korte dykk som passer til en kaffepause.\n\nGratis å spille, uten reklame, uten energitidtakere og uten sporing. Hele grotten kan klares uten å betale. Valgfrie kjøp: Gravekassa, Dobbelt soppskur, Krystallboret, Hele hulen og glimtpakker.\n\n15 språk: engelsk, svensk, tysk, fransk, spansk, italiensk, portugisisk, nederlandsk, dansk, norsk, finsk, polsk, tyrkisk, indonesisk og malayisk.",
+    "keywords": "survivors,bullet heaven,muldvarp,grotte,piksel,dungeon,action,arkade,helt,gravemaskin,offline",
+    "whatsNew": "All grafikk er tegnet på nytt: Pim, krypene, grottene, landsbyen og alle menyer. De tolv vokterne har nå hvert sitt utseende.\n\nOgså nytt siden første versjon:\n- Bestemor har tre små oppdrag til deg hver dag.\n- Under lag 12 venter Dypet, som fortsetter så lenge du klarer å grave.\n- Fra lag 2 er det vanskeligere, med større svermer og ras.\n- Relikvier å finne og samle på."
+  },
+  "iap": {
+    "allt": [
+      "Hele hulen",
+      "Alle pakker: Glødis, skur, bor"
+    ],
+    "gravarlada": [
+      "Gravekassa",
+      "Glødis, 1 500 glimt, ekstra valg"
+    ],
+    "dubbelbod": [
+      "Dobbelt soppskur",
+      "Skuret dyrker dobbelt så fort"
+    ],
+    "kristallborr": [
+      "Krystallboret",
+      "Et nytt bor med fem trinn"
+    ],
+    "skattkista": [
+      "Skattekista",
+      "40 000 glimt"
+    ],
+    "glimmerpung": [
+      "Glimtpung",
+      "2 000 glimt"
+    ]
+  }
 }

@@ -25,8 +25,8 @@ Beneath the meadow of Burrowbright the dark has woken, and it is creeping up tow
 DRAG TO DIG, THE DRILL DOES THE REST
 Drag anywhere with one thumb to move Pim. The drill strikes the nearest critter by itself, and your circle of lamplight keeps the dark away. Collect glimmer to fill the bar, and at every new level choose one of three upgrades: Thorn Roots, Pebble Sling, Ground Pound, Spark Moths, Crystal Shards and more.
 
-TWELVE LAYERS, FOUR GUARDIANS
-Root Tunnels, Crystal Caves, the Glowshroom Grotto and finally the Glowing Core. When the timer runs out, the layer's guardian comes: a giant worm that burrows under you, a glitter spider that throws shards, a mushroom giant and the Ember King. Beat it, then dig deeper or head home with your finds.
+TWELVE LAYERS, TWELVE GUARDIANS
+Root Tunnels, Crystal Caves, the Glowshroom Grotto and finally the Glowing Core. When the timer runs out, the layer's guardian comes: a giant worm that burrows under you, a glitter spider that throws shards, a mushroom giant and, at the very bottom, the Core Heart. Beat it, then dig deeper or head home with your finds.
 
 BUILD THE VILLAGE
 Back home, the glimmer you bring up buys lasting upgrades in Granny's Kitchen, new drills in the Smithy and beetle friends in the Beetle Stable. The Mushroom Shed grows glimmer while you are away. The layer map shows every layer you have lit up and the next guardian waiting below.
@@ -51,7 +51,13 @@ survivors,bullet heaven,mole,cave,digging,pixel,dungeon,action,arcade,hero,crawl
 
 **What's New**
 ```
-The first dive into Burrowbright. Welcome, Pim!
+All artwork has been redrawn: Pim, the critters, the caves, the village and every menu. The twelve guardians now each have their own look.
+
+Also new since the first version:
+- Granny has three small tasks for you every day.
+- Below layer 12 waits the Deep, which goes on for as long as you can dig.
+- Layer 2 and down are tougher, with bigger swarms and cave-ins.
+- Relics to find and keep on the relic shelf.
 ```
 
 **Support URL**
@@ -71,13 +77,15 @@ https://8bitcat.github.io/burrowbright-dig-roguelite/
 
 **Notes**
 ```
+New in 1.2: all artwork is redrawn (figures, twelve guardians, caves, village, menus, app icon and screenshots). No new purchases, permissions or data collection. Purchase prices are unchanged.
+
 1) No account or login. The game opens in the mole village. A short guide points at the real buttons (the player taps the highlighted button to continue) and can be skipped; it can be opened again in Settings (gear, top right) → "How to play".
 
 2) How to play (portrait, one hand): tap DIG! at the bottom, choose drill, lamp and beetle, and tap DIG! again. Drag anywhere on the screen to move Pim; the drill attacks by itself. Critters drop glimmer; a full blue bar gives a choice of three upgrade cards. After the timer (95 seconds on the very first dive, 3 minutes later) the layer's guardian appears. When it is beaten, choose "Dig deeper" or "Head home". Back in the village, glimmer buys upgrades in Granny's Kitchen, the Smithy and the Beetle Stable. The pause button is top right during a dive.
 
 3) Purpose and audience: a cute action roguelite for all ages (9+ suggested because of cartoon fighting with critters). No blood, no chat, no user generated content, no gambling, no loot boxes, no ads and no energy timers.
 
-4) In-app purchases: the "Shop" tab (red) at the bottom of the village screen. Digger's Crate (non-consumable starter pack: the beetle Glowy, 1,500 glimmer and an extra upgrade choice in every dive; always in the shop, and offered once after the third return home, valid 72 hours). Double Mushroom Shed (non-consumable: the shed grows glimmer twice as fast and holds twice as much). Crystal Drill (non-consumable: a new drill with five upgrades). Whole Burrow Bundle (non-consumable: all three). Glimmer Pouch and Treasure Chest (consumables: 2,000 and 40,000 glimmer). Purchases are never offered during a dive, and every layer can be beaten without paying. "Restore purchases" is in the Shop and in Settings.
+4) In-app purchases: the "Shop" tab (red) at the bottom of the village screen. Digger's Crate (non-consumable starter pack: the beetle Glowy, 1,500 glimmer and an extra upgrade choice in every dive; always in the shop, and offered once after the second or third return home, valid 72 hours). Double Mushroom Shed (non-consumable: the shed grows glimmer twice as fast and holds twice as much). Crystal Drill (non-consumable: a new drill with five upgrades). Whole Burrow Bundle (non-consumable: all three). Glimmer Pouch and Treasure Chest (consumables: 2,000 and 40,000 glimmer). Purchases are never offered during a dive, and every layer can be beaten without paying. "Restore purchases" is in the Shop and in Settings.
 
 5) Friends (optional, "Friends" tab): no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code shows how deep the friend got in today's daily dive. The weekly top list ("Top" tab) shows the built-in nicknames only. Data is stored on our own server burrowbright.8bitcat.io.
 

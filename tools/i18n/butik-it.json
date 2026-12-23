@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Scava Roguelite",
-  "subtitle": "Roguelike survivor di scavo",
-  "promo": "Il buio si è risvegliato sotto il prato. Guida Pim la talpa in dodici strati luminosi, scegli un potere a ogni livello e sconfiggi i guardiani.",
-  "description": "Sotto il prato di Burrowbright il buio si è risvegliato e sta strisciando verso il villaggio delle talpe. Tu sei Pim, lo scavatore più piccolo del villaggio, con una lampada frontale maculata e una trivella che si può ricostruire. Ogni discesa va un po' più a fondo.\n\nTRASCINA PER SCAVARE, ALLA TRIVELLA PENSA LEI\nTrascina ovunque con un solo pollice per muovere Pim. La trivella colpisce da sola la bestiolina più vicina e il tuo cerchio di luce tiene lontano il buio. Raccogli lustrini per riempire la barra e a ogni nuovo livello scegli uno fra tre potenziamenti: Radici Spinose, Fionda di Sassi, Pestone, Falene Scintilla, Schegge di Cristallo e molti altri.\n\nDODICI STRATI, QUATTRO GUARDIANI\nTunnel di Radici, Grotte di Cristallo, Grotta Lucifunghi e infine il Nucleo Ardente. Quando il tempo finisce arriva il guardiano dello strato: un verme gigante che scava sotto i tuoi piedi, un ragno glitter che lancia schegge, un gigante dei funghi e il Re Brace. Sconfiggilo, poi scava più a fondo o torna a casa con il tuo bottino.\n\nCOSTRUISCI IL VILLAGGIO\nTornato a casa, i lustrini che hai portato su comprano potenziamenti permanenti nella Cucina della Nonna, nuove trivelle nella Fucina e amici scarabei nella Stalla degli Scarabei. Il Capanno dei Funghi coltiva lustrini mentre sei via. La mappa degli strati mostra ogni strato che hai illuminato e il prossimo guardiano in attesa più sotto.\n\nUNA NUOVA GROTTA OGNI GIORNO\nLa discesa del giorno è la stessa grotta per tutti, con una classifica settimanale. Regali giornalieri con sette carte e una serie che perdona: salta un giorno e conta lo stesso. Nuovi amici scarabei arrivano dopo 3, 7 e 14 giorni di fila.\n\nSCAVA CON GLI AMICI\nScambia un codice amico di sei cifre e scopri quanto a fondo sono arrivati i tuoi amici nella discesa di oggi. Niente account, niente chat.\n\nPixel art fatta a mano, musica e suoni creati per il gioco e discese brevi che stanno in una pausa caffè.\n\nGratis, senza pubblicità, senza timer dell'energia e senza tracciamento. Tutta la grotta si può finire senza pagare. Acquisti facoltativi: la Cassa dello Scavatore, il Doppio Capanno dei Funghi, la Trivella di Cristallo, il Pacchetto Tana Completo e i sacchetti di lustrini.\n\n15 lingue: inglese, svedese, tedesco, francese, spagnolo, italiano, portoghese, olandese, danese, norvegese, finlandese, polacco, turco, indonesiano e malese.",
-  "keywords": "talpa,grotta,pixel,azione,arcade,eroe,minatore,dungeon,offline,tana,trivella,cunicoli,gratis,caverna",
-  "whatsNew": "La prima discesa in Burrowbright. Benvenuto, Pim!"
- },
- "iap": {
-  "allt": [
-   "Pacchetto Tana Completo",
-   "Ogni pacchetto: Lucciolo, capanno, trivella"
-  ],
-  "gravarlada": [
-   "Cassa dello Scavatore",
-   "Lucciolo, 1.500 lustrini, scelta extra"
-  ],
-  "dubbelbod": [
-   "Doppio Capanno dei Funghi",
-   "Il capanno coltiva il doppio più in fretta"
-  ],
-  "kristallborr": [
-   "Trivella di Cristallo",
-   "Nuova trivella con cinque potenziamenti"
-  ],
-  "skattkista": [
-   "Scrigno del Tesoro",
-   "40.000 lustrini"
-  ],
-  "glimmerpung": [
-   "Sacchetto di Lustrini",
-   "2.000 lustrini"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Scava Roguelite",
+    "subtitle": "Roguelike survivor di scavo",
+    "promo": "Il buio si è risvegliato sotto il prato. Guida Pim la talpa in dodici strati luminosi, scegli un potere a ogni livello e sconfiggi i guardiani.",
+    "description": "Sotto il prato di Burrowbright il buio si è risvegliato e sta strisciando verso il villaggio delle talpe. Tu sei Pim, lo scavatore più piccolo del villaggio, con una lampada frontale maculata e una trivella che si può ricostruire. Ogni discesa va un po' più a fondo.\n\nTRASCINA PER SCAVARE, ALLA TRIVELLA PENSA LEI\nTrascina ovunque con un solo pollice per muovere Pim. La trivella colpisce da sola la bestiolina più vicina e il tuo cerchio di luce tiene lontano il buio. Raccogli lustrini per riempire la barra e a ogni nuovo livello scegli uno fra tre potenziamenti: Radici Spinose, Fionda di Sassi, Pestone, Falene Scintilla, Schegge di Cristallo e molti altri.\n\nDODICI STRATI, DODICI GUARDIANI\nTunnel di Radici, Grotte di Cristallo, Grotta Lucifunghi e infine il Nucleo Ardente. Quando il tempo finisce arriva il guardiano dello strato: un verme gigante che scava sotto i tuoi piedi, un ragno glitter che lancia schegge, un gigante dei funghi e, in fondo a tutto, il Cuore del Nucleo. Sconfiggilo, poi scava più a fondo o torna a casa con il tuo bottino.\n\nCOSTRUISCI IL VILLAGGIO\nTornato a casa, i lustrini che hai portato su comprano potenziamenti permanenti nella Cucina della Nonna, nuove trivelle nella Fucina e amici scarabei nella Stalla degli Scarabei. Il Capanno dei Funghi coltiva lustrini mentre sei via. La mappa degli strati mostra ogni strato che hai illuminato e il prossimo guardiano in attesa più sotto.\n\nUNA NUOVA GROTTA OGNI GIORNO\nLa discesa del giorno è la stessa grotta per tutti, con una classifica settimanale. Regali giornalieri con sette carte e una serie che perdona: salta un giorno e conta lo stesso. Nuovi amici scarabei arrivano dopo 3, 7 e 14 giorni di fila.\n\nSCAVA CON GLI AMICI\nScambia un codice amico di sei cifre e scopri quanto a fondo sono arrivati i tuoi amici nella discesa di oggi. Niente account, niente chat.\n\nPixel art fatta a mano, musica e suoni creati per il gioco e discese brevi che stanno in una pausa caffè.\n\nGratis, senza pubblicità, senza timer dell'energia e senza tracciamento. Tutta la grotta si può finire senza pagare. Acquisti facoltativi: la Cassa dello Scavatore, il Doppio Capanno dei Funghi, la Trivella di Cristallo, il Pacchetto Tana Completo e i sacchetti di lustrini.\n\n15 lingue: inglese, svedese, tedesco, francese, spagnolo, italiano, portoghese, olandese, danese, norvegese, finlandese, polacco, turco, indonesiano e malese.",
+    "keywords": "talpa,grotta,pixel,azione,arcade,eroe,minatore,dungeon,offline,tana,trivella,cunicoli,gratis,caverna",
+    "whatsNew": "Tutta la grafica è stata ridisegnata: Pim, le bestiole, le grotte, il villaggio e tutti i menu. Ora ognuno dei dodici guardiani ha il proprio aspetto.\n\nAltre novità dalla prima versione:\n- La Nonna ha tre piccoli compiti per te ogni giorno.\n- Sotto lo strato 12 ti aspetta l’Abisso, che non finisce mai.\n- Dallo strato 2 è più difficile, con sciami più grandi e crolli.\n- Reliquie da trovare e collezionare."
+  },
+  "iap": {
+    "allt": [
+      "Pacchetto Tana Completo",
+      "Ogni pacchetto: Lucciolo, capanno, trivella"
+    ],
+    "gravarlada": [
+      "Cassa dello Scavatore",
+      "Lucciolo, 1.500 lustrini, scelta extra"
+    ],
+    "dubbelbod": [
+      "Doppio Capanno dei Funghi",
+      "Il capanno coltiva il doppio più in fretta"
+    ],
+    "kristallborr": [
+      "Trivella di Cristallo",
+      "Nuova trivella con cinque potenziamenti"
+    ],
+    "skattkista": [
+      "Scrigno del Tesoro",
+      "40.000 lustrini"
+    ],
+    "glimmerpung": [
+      "Sacchetto di Lustrini",
+      "2.000 lustrini"
+    ]
+  }
 }

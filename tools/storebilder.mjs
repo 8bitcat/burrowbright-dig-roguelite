@@ -77,7 +77,9 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
       }
       r += 25;
     }
-    p.hp = Math.round(p.max * 0.8);
+    p.hp = Math.round(p.max * 0.8); p.ont = 0; p.skydd = 0;
+    // bilden tas utan blinkningen efter ett bett: då är Pim osynlig varannan ruta
+    clearInterval(window.__bl); window.__bl = setInterval(() => { p.skydd = 0; p.hp = Math.round(p.max * 0.8); }, 16); setTimeout(() => clearInterval(window.__bl), 1500);
   }, [antal, inner]);
 
   // 1. svärmen i kristallgrottan: borr, lampsken, kiselslunga och kristallskärvor

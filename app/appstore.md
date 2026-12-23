@@ -24,8 +24,8 @@ Under ängen Burrowbright har mörkret vaknat, och det kryper uppåt mot mullvad
 DRA FÖR ATT GRÄVA, BORREN GÖR RESTEN
 Dra var som helst med en tumme för att flytta Pim. Borren slår mot närmaste kryp av sig själv, och lampans ljuscirkel håller mörkret borta. Samla glimmer som fyller stapeln, och välj en av tre uppgraderingar på varje ny nivå: Taggrötter, Kiselslunga, Jordskalv, Gnistmalar, Kristallskärvor och mer.
 
-TOLV LAGER, FYRA VAKTER
-Rotgångarna, Kristallgrottorna, Lyssvampsgrottan och till sist Den glödande kärnan. När tiden tar slut kommer lagrets vakt: en jättemask som gräver sig under dig, en glitterspindel som kastar skärvor, en svampjätte och Glödkungen. Besegra den och gräv djupare, eller vänd hem med fynden.
+TOLV LAGER, TOLV VAKTER
+Rotgångarna, Kristallgrottorna, Lyssvampsgrottan och till sist Den glödande kärnan. När tiden tar slut kommer lagrets vakt: en jättemask som gräver sig under dig, en glitterspindel som kastar skärvor, en svampjätte och längst ner Kärnhjärtat. Besegra den och gräv djupare, eller vänd hem med fynden.
 
 BYGG UT BYN
 Hemma köper glimret bestående förbättringar i Mormors kök, nya borrar i Smedjan och skalbaggsvänner i Skalbaggsstallet. Svampboden odlar glimmer medan du är borta. Lagerkartan visar varje lager du har tänt och nästa vakt som väntar längre ner.
@@ -50,7 +50,13 @@ survivors,roguelike,mullvad,grotta,gräva,pixel,äventyr,action,arkad,hjälte,du
 
 **What's New**
 ```
-Den första dykningen i Burrowbright. Välkommen, Pim!
+All grafik är omritad: Pim, krypen, grottorna, byn och alla menyer. De tolv vakterna har nu var sitt utseende.
+
+Också nytt sedan första versionen:
+- Mormor har tre små uppdrag åt dig varje dag.
+- Under lager 12 väntar Djupet, som fortsätter så länge du orkar gräva.
+- Från lager 2 är det svårare, med större svärmar och ras.
+- Reliker att hitta och samla på relikhyllan.
 ```
 
 **Support URL**

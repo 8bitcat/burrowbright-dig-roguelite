@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Kop i przetrwaj",
-  "subtitle": "Kopalniany survival roguelike",
-  "promo": "Pod łąką obudziła się ciemność. Poprowadź małego kreta Pima przez dwanaście świecących warstw, wybieraj nową moc na każdym poziomie i pokonuj strażników.",
-  "description": "Pod łąką Burrowbright obudziła się ciemność i skrada się w stronę kreciej wioski. Jesteś Pimem, najmniejszym kopaczem w wiosce, z nakrapianą czołówką i wiertłem, które można przebudować. Każde zejście sięga trochę głębiej.\n\nPRZECIĄGAJ I KOP, WIERTŁO ROBI RESZTĘ\nPrzeciągnij palcem w dowolnym miejscu, by poruszać Pimem. Wiertło samo uderza w najbliższego stworka, a krąg światła lampy odpędza ciemność. Zbieraj blask, by napełnić pasek, a na każdym nowym poziomie wybierz jedno z trzech ulepszeń: Cierniste korzenie, Procę z kamyków, Tąpnięcie, Iskrzące ćmy, Kryształowe odłamki i wiele innych.\n\nDWANAŚCIE WARSTW, CZTERECH STRAŻNIKÓW\nKorzenne tunele, Kryształowe jaskinie, Grota Świecogrzybów i na końcu Żarzące jądro. Gdy czas się kończy, pojawia się strażnik warstwy: wielki robak, który wkopuje się pod ciebie, brokatowy pająk rzucający odłamkami, grzybowy olbrzym i Król Żaru. Pokonaj go, a potem kop głębiej albo wracaj do domu ze zdobyczą.\n\nROZBUDUJ WIOSKĘ\nW domu blask, który przyniesiesz, kupuje trwałe ulepszenia w Kuchni Babci, nowe wiertła w Kuźni i żuki-przyjaciół w Stajni żuków. Grzybowa szopa hoduje blask, gdy cię nie ma. Mapa warstw pokazuje każdą rozświetloną warstwę i następnego strażnika, który czeka niżej.\n\nCO DZIEŃ NOWA JASKINIA\nDzienne zejście to ta sama jaskinia dla wszystkich, z tygodniową listą najlepszych. Dzienne prezenty z siedmioma kartami i wyrozumiała seria: opuszczony dzień nadal się liczy. Nowi żukowie-przyjaciele dołączają po 3, 7 i 14 dniach z rzędu.\n\nKOP ZE ZNAJOMYMI\nWymień się sześciocyfrowym kodem znajomego i zobacz, jak głęboko dotarli znajomi w dzisiejszym zejściu. Bez kont, bez czatu.\n\nCiepła, ręcznie robiona pixel art, muzyka i dźwięki stworzone dla gry oraz krótkie zejścia, które pasują do przerwy na kawę.\n\nDarmowa gra, bez reklam, bez liczników energii, bez śledzenia. Całą jaskinię można przejść bez płacenia. Opcjonalne zakupy: Skrzynia kopacza, Podwójna grzybowa szopa, Kryształowe wiertło, Pakiet Cała Nora i woreczki blasku.\n\n15 języków: angielski, szwedzki, niemiecki, francuski, hiszpański, włoski, portugalski, holenderski, duński, norweski, fiński, polski, turecki, indonezyjski i malajski.",
-  "keywords": "survivors,kret,jaskinia,wiertło,pixel,akcja,arcade,bohater,loch,górnik,offline,głębia,gra",
-  "whatsNew": "Pierwsze zejście do Burrowbright. Witaj, Pimie!"
- },
- "iap": {
-  "allt": [
-   "Pakiet Cała Nora",
-   "Wszystkie pakiety: Żarek, szopa, wiertło"
-  ],
-  "gravarlada": [
-   "Skrzynia kopacza",
-   "Żarek, 1 500 blasku, dodatkowy wybór"
-  ],
-  "dubbelbod": [
-   "Podwójna grzybowa szopa",
-   "Szopa rośnie dwa razy szybciej"
-  ],
-  "kristallborr": [
-   "Kryształowe wiertło",
-   "Nowe wiertło z pięcioma ulepszeniami"
-  ],
-  "skattkista": [
-   "Skrzynia skarbów",
-   "40 000 blasku"
-  ],
-  "glimmerpung": [
-   "Woreczek blasku",
-   "2 000 blasku"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Kop i przetrwaj",
+    "subtitle": "Kopalniany survival roguelike",
+    "promo": "Pod łąką obudziła się ciemność. Poprowadź małego kreta Pima przez dwanaście świecących warstw, wybieraj nową moc na każdym poziomie i pokonuj strażników.",
+    "description": "Pod łąką Burrowbright obudziła się ciemność i skrada się w stronę kreciej wioski. Jesteś Pimem, najmniejszym kopaczem w wiosce, z nakrapianą czołówką i wiertłem, które można przebudować. Każde zejście sięga trochę głębiej.\n\nPRZECIĄGAJ I KOP, WIERTŁO ROBI RESZTĘ\nPrzeciągnij palcem w dowolnym miejscu, by poruszać Pimem. Wiertło samo uderza w najbliższego stworka, a krąg światła lampy odpędza ciemność. Zbieraj blask, by napełnić pasek, a na każdym nowym poziomie wybierz jedno z trzech ulepszeń: Cierniste korzenie, Procę z kamyków, Tąpnięcie, Iskrzące ćmy, Kryształowe odłamki i wiele innych.\n\nDWANAŚCIE WARSTW, DWUNASTU STRAŻNIKÓW\nKorzenne tunele, Kryształowe jaskinie, Grota Świecogrzybów i na końcu Żarzące jądro. Gdy czas się kończy, pojawia się strażnik warstwy: wielki robak, który wkopuje się pod ciebie, brokatowy pająk rzucający odłamkami, grzybowy olbrzym, a na samym dnie Serce Jądra. Pokonaj go, a potem kop głębiej albo wracaj do domu ze zdobyczą.\n\nROZBUDUJ WIOSKĘ\nW domu blask, który przyniesiesz, kupuje trwałe ulepszenia w Kuchni Babci, nowe wiertła w Kuźni i żuki-przyjaciół w Stajni żuków. Grzybowa szopa hoduje blask, gdy cię nie ma. Mapa warstw pokazuje każdą rozświetloną warstwę i następnego strażnika, który czeka niżej.\n\nCO DZIEŃ NOWA JASKINIA\nDzienne zejście to ta sama jaskinia dla wszystkich, z tygodniową listą najlepszych. Dzienne prezenty z siedmioma kartami i wyrozumiała seria: opuszczony dzień nadal się liczy. Nowi żukowie-przyjaciele dołączają po 3, 7 i 14 dniach z rzędu.\n\nKOP ZE ZNAJOMYMI\nWymień się sześciocyfrowym kodem znajomego i zobacz, jak głęboko dotarli znajomi w dzisiejszym zejściu. Bez kont, bez czatu.\n\nCiepła, ręcznie robiona pixel art, muzyka i dźwięki stworzone dla gry oraz krótkie zejścia, które pasują do przerwy na kawę.\n\nDarmowa gra, bez reklam, bez liczników energii, bez śledzenia. Całą jaskinię można przejść bez płacenia. Opcjonalne zakupy: Skrzynia kopacza, Podwójna grzybowa szopa, Kryształowe wiertło, Pakiet Cała Nora i woreczki blasku.\n\n15 języków: angielski, szwedzki, niemiecki, francuski, hiszpański, włoski, portugalski, holenderski, duński, norweski, fiński, polski, turecki, indonezyjski i malajski.",
+    "keywords": "survivors,kret,jaskinia,wiertło,pixel,akcja,arcade,bohater,loch,górnik,offline,głębia,gra",
+    "whatsNew": "Cała grafika została narysowana od nowa: Pim, stworki, jaskinie, wioska i wszystkie menu. Każdy z dwunastu strażników ma teraz własny wygląd.\n\nInne nowości od pierwszej wersji:\n- Babcia ma dla ciebie codziennie trzy małe zadania.\n- Pod warstwą 12 czekają Głębiny, które nie mają końca.\n- Od warstwy 2 jest trudniej: większe roje i zawały.\n- Relikty do znalezienia i kolekcjonowania."
+  },
+  "iap": {
+    "allt": [
+      "Pakiet Cała Nora",
+      "Wszystkie pakiety: Żarek, szopa, wiertło"
+    ],
+    "gravarlada": [
+      "Skrzynia kopacza",
+      "Żarek, 1 500 blasku, dodatkowy wybór"
+    ],
+    "dubbelbod": [
+      "Podwójna grzybowa szopa",
+      "Szopa rośnie dwa razy szybciej"
+    ],
+    "kristallborr": [
+      "Kryształowe wiertło",
+      "Nowe wiertło z pięcioma ulepszeniami"
+    ],
+    "skattkista": [
+      "Skrzynia skarbów",
+      "40 000 blasku"
+    ],
+    "glimmerpung": [
+      "Woreczek blasku",
+      "2 000 blasku"
+    ]
+  }
 }

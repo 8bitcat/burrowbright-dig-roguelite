@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Grave-roguelike",
-  "subtitle": "Mine-survivor-rollespil",
-  "promo": "Mørket er vågnet under engen. Led muldvarpen Pim gennem tolv lysende lag, vælg en ny kraft ved hvert niveau og slå hvert lags vogter.",
-  "description": "Under engen i Burrowbright er mørket vågnet, og det kryber op mod muldvarpenes landsby. Du er Pim, landsbyens mindste graver, med en spættet pandelampe og et bor, der kan bygges om. Hver dykning går lidt dybere.\n\nTRÆK FOR AT GRAVE, BORET GØR RESTEN\nTræk hvor som helst med én tommelfinger for at flytte Pim. Boret stikker til det nærmeste kryb helt selv, og din cirkel af lampelys holder mørket væk. Saml glimt for at fylde bjælken, og vælg ved hvert nyt niveau én af tre opgraderinger: Tornerødder, Stenslynge, Jordskælv, Gnistmøl, Krystalskår og mere til.\n\nTOLV LAG, FIRE VOGTERE\nRodgangene, Krystalgrotterne, Lyssvampegrotten og til sidst Den glødende kerne. Når tiden løber ud, kommer lagets vogter: en kæmpe regnorm, der graver sig under dig, en glitteredderkop, der kaster skår, en svampekæmpe og Gløde-kongen. Slå den, og grav så dybere eller tag hjem med dine fund.\n\nBYG LANDSBYEN\nHjemme igen køber de glimt, du har bragt op, varige opgraderinger i Mormors køkken, nye bor i Smedjen og billevenner i Billestalden. Svampeskuret dyrker glimt, mens du er væk. Lagkortet viser hvert lag, du har tændt, og den næste vogter, der venter nedenunder.\n\nEN NY GROTTE HVER DAG\nDagens dykning er den samme grotte for alle, med en ugentlig topliste. Daglige gaver med syv kort og en tilgivende stribe: misser du én dag, tæller den stadig. Nye billevenner kommer til ved 3, 7 og 14 dage i træk.\n\nGRAV MED VENNER\nByt en sekscifret vennekode, og se, hvor dybt dine venner kom i dagens dykning. Ingen konti, ingen chat.\n\nVarm, håndlavet pixelkunst, musik og lyd lavet til spillet og korte dykninger, der passer til en kaffepause.\n\nGratis at spille, uden reklamer, uden energitimere og uden sporing. Hele grotten kan klares uden at betale. Valgfrie køb: Gravekassen, Dobbelt svampeskur, Krystalboret, Hele hulen og glimtpakker.\n\n15 sprog: engelsk, svensk, tysk, fransk, spansk, italiensk, portugisisk, hollandsk, dansk, norsk, finsk, polsk, tyrkisk, indonesisk og malajisk.",
-  "keywords": "survivors,bullet heaven,muldvarp,grotte,pixel,dungeon,action,arcade,helt,gravemaskine,offline",
-  "whatsNew": "Den første dykning ned i Burrowbright. Velkommen, Pim!"
- },
- "iap": {
-  "allt": [
-   "Hele hulen",
-   "Alle pakker: Glødis, skur, bor"
-  ],
-  "gravarlada": [
-   "Gravekassen",
-   "Glødis, 1.500 glimt, ekstra valg"
-  ],
-  "dubbelbod": [
-   "Dobbelt svampeskur",
-   "Skuret dyrker dobbelt så hurtigt"
-  ],
-  "kristallborr": [
-   "Krystalboret",
-   "Et nyt bor med fem trin"
-  ],
-  "skattkista": [
-   "Skattekisten",
-   "40.000 glimt"
-  ],
-  "glimmerpung": [
-   "Glimtpung",
-   "2.000 glimt"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Grave-roguelike",
+    "subtitle": "Mine-survivor-rollespil",
+    "promo": "Mørket er vågnet under engen. Led muldvarpen Pim gennem tolv lysende lag, vælg en ny kraft ved hvert niveau og slå hvert lags vogter.",
+    "description": "Under engen i Burrowbright er mørket vågnet, og det kryber op mod muldvarpenes landsby. Du er Pim, landsbyens mindste graver, med en spættet pandelampe og et bor, der kan bygges om. Hver dykning går lidt dybere.\n\nTRÆK FOR AT GRAVE, BORET GØR RESTEN\nTræk hvor som helst med én tommelfinger for at flytte Pim. Boret stikker til det nærmeste kryb helt selv, og din cirkel af lampelys holder mørket væk. Saml glimt for at fylde bjælken, og vælg ved hvert nyt niveau én af tre opgraderinger: Tornerødder, Stenslynge, Jordskælv, Gnistmøl, Krystalskår og mere til.\n\nTOLV LAG, TOLV VOGTERE\nRodgangene, Krystalgrotterne, Lyssvampegrotten og til sidst Den glødende kerne. Når tiden løber ud, kommer lagets vogter: en kæmpe regnorm, der graver sig under dig, en glitteredderkop, der kaster skår, en svampekæmpe og helt nede på bunden Kernehjertet. Slå den, og grav så dybere eller tag hjem med dine fund.\n\nBYG LANDSBYEN\nHjemme igen køber de glimt, du har bragt op, varige opgraderinger i Mormors køkken, nye bor i Smedjen og billevenner i Billestalden. Svampeskuret dyrker glimt, mens du er væk. Lagkortet viser hvert lag, du har tændt, og den næste vogter, der venter nedenunder.\n\nEN NY GROTTE HVER DAG\nDagens dykning er den samme grotte for alle, med en ugentlig topliste. Daglige gaver med syv kort og en tilgivende stribe: misser du én dag, tæller den stadig. Nye billevenner kommer til ved 3, 7 og 14 dage i træk.\n\nGRAV MED VENNER\nByt en sekscifret vennekode, og se, hvor dybt dine venner kom i dagens dykning. Ingen konti, ingen chat.\n\nVarm, håndlavet pixelkunst, musik og lyd lavet til spillet og korte dykninger, der passer til en kaffepause.\n\nGratis at spille, uden reklamer, uden energitimere og uden sporing. Hele grotten kan klares uden at betale. Valgfrie køb: Gravekassen, Dobbelt svampeskur, Krystalboret, Hele hulen og glimtpakker.\n\n15 sprog: engelsk, svensk, tysk, fransk, spansk, italiensk, portugisisk, hollandsk, dansk, norsk, finsk, polsk, tyrkisk, indonesisk og malajisk.",
+    "keywords": "survivors,bullet heaven,muldvarp,grotte,pixel,dungeon,action,arcade,helt,gravemaskine,offline",
+    "whatsNew": "Al grafik er tegnet om: Pim, kravlerne, hulerne, byen og alle menuer. De tolv vogtere har nu hver sit udseende.\n\nOgså nyt siden første version:\n- Mormor har tre små opgaver til dig hver dag.\n- Under lag 12 venter Dybet, som fortsætter, så længe du kan grave.\n- Fra lag 2 er det sværere, med større sværme og skred.\n- Relikvier, du kan finde og samle på."
+  },
+  "iap": {
+    "allt": [
+      "Hele hulen",
+      "Alle pakker: Glødis, skur, bor"
+    ],
+    "gravarlada": [
+      "Gravekassen",
+      "Glødis, 1.500 glimt, ekstra valg"
+    ],
+    "dubbelbod": [
+      "Dobbelt svampeskur",
+      "Skuret dyrker dobbelt så hurtigt"
+    ],
+    "kristallborr": [
+      "Krystalboret",
+      "Et nyt bor med fem trin"
+    ],
+    "skattkista": [
+      "Skattekisten",
+      "40.000 glimt"
+    ],
+    "glimmerpung": [
+      "Glimtpung",
+      "2.000 glimt"
+    ]
+  }
 }

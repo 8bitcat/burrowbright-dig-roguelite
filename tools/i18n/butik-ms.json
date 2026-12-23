@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Gali Roguelite",
-  "subtitle": "Survivor Roguelike Gua RPG",
-  "promo": "Kegelapan bangkit di bawah padang rumput. Pandu Pim si tikus mondok melalui dua belas lapisan bercahaya, pilih kuasa baharu setiap level dan kalahkan penjaganya.",
-  "description": "Di bawah padang rumput Burrowbright, kegelapan telah bangkit dan merayap naik ke kampung tikus mondok. Kamu ialah Pim, penggali paling kecil di kampung, dengan lampu kepala berbintik dan gerudi yang boleh dibina semula. Setiap penyelaman masuk sedikit lebih dalam.\n\nSERET UNTUK MENGGALI, GERUDI URUS SELEBIHNYA\nSeret di mana-mana dengan satu ibu jari untuk menggerakkan Pim. Gerudi mencucuk makhluk terdekat dengan sendirinya, dan bulatan cahaya lampu kamu menjauhkan kegelapan. Kumpul kilau untuk mengisi bar, dan pada setiap level baharu pilih satu daripada tiga peningkatan: Akar Berduri, Lastik Batu, Hentakan Tanah, Rama-rama Percikan, Serpihan Kristal dan banyak lagi.\n\nDUA BELAS LAPISAN, EMPAT PENJAGA\nTerowong Akar, Gua Kristal, Gua Cendawan Cahaya dan akhirnya Teras Bernyala. Apabila masa tamat, penjaga lapisan datang: cacing gergasi yang menggali di bawah kamu, labah-labah berkilat yang melontar serpihan, gergasi cendawan dan Raja Bara. Kalahkan dia, kemudian gali lebih dalam atau pulang dengan penemuan kamu.\n\nBINA KAMPUNG\nDi rumah, kilau yang kamu bawa naik membeli peningkatan kekal di Dapur Nenek, gerudi baharu di Bengkel Tempa dan rakan kumbang di Kandang Kumbang. Pondok Cendawan menanam kilau semasa kamu tiada. Peta lapisan menunjukkan setiap lapisan yang telah kamu terangi dan penjaga seterusnya yang menunggu di bawah.\n\nGUA BAHARU SETIAP HARI\nPenyelaman harian ialah gua yang sama untuk semua orang, dengan senarai teratas mingguan. Hadiah harian dengan tujuh kad dan rentetan yang bertolak ansur: terlepas satu hari pun masih dikira. Rakan kumbang baharu menyertai pada hari ke-3, 7 dan 14 berturut-turut.\n\nGALI BERSAMA RAKAN\nTukar kod rakan enam digit dan lihat sedalam mana rakan kamu pergi dalam penyelaman hari ini. Tiada akaun, tiada sembang.\n\nSeni piksel buatan tangan yang hangat, muzik dan bunyi yang dibuat khas untuk permainan ini, dan penyelaman singkat yang muat dalam rehat minum kopi.\n\nPercuma untuk dimain, tanpa iklan, tanpa pemasa tenaga dan tanpa penjejakan. Seluruh gua boleh ditamatkan tanpa membayar. Pembelian pilihan: Peti Penggali, Pondok Cendawan Berganda, Gerudi Kristal, Pakej Seluruh Lubang dan pakej kilau.\n\n15 bahasa: Inggeris, Sweden, Jerman, Perancis, Sepanyol, Itali, Portugis, Belanda, Denmark, Norway, Finland, Poland, Turki, Indonesia dan Melayu.",
-  "keywords": "mol,menggali,piksel,pengembaraan,aksi,arked,wira,pelombong,offline,dungeon,bertahan,permainan",
-  "whatsNew": "Penyelaman pertama ke Burrowbright. Selamat datang, Pim!"
- },
- "iap": {
-  "allt": [
-   "Pakej Seluruh Lubang",
-   "Semua pakej: Pijar, pondok, gerudi"
-  ],
-  "gravarlada": [
-   "Peti Penggali",
-   "Pijar, 1,500 kilau, pilihan tambahan"
-  ],
-  "dubbelbod": [
-   "Pondok Cendawan Berganda",
-   "Pondok tumbuh dua kali lebih pantas"
-  ],
-  "kristallborr": [
-   "Gerudi Kristal",
-   "Gerudi baharu dengan lima peningkatan"
-  ],
-  "skattkista": [
-   "Peti Harta",
-   "40,000 kilau"
-  ],
-  "glimmerpung": [
-   "Pundi Kilau",
-   "2,000 kilau"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Gali Roguelite",
+    "subtitle": "Survivor Roguelike Gua RPG",
+    "promo": "Kegelapan bangkit di bawah padang rumput. Pandu Pim si tikus mondok melalui dua belas lapisan bercahaya, pilih kuasa baharu setiap level dan kalahkan penjaganya.",
+    "description": "Di bawah padang rumput Burrowbright, kegelapan telah bangkit dan merayap naik ke kampung tikus mondok. Kamu ialah Pim, penggali paling kecil di kampung, dengan lampu kepala berbintik dan gerudi yang boleh dibina semula. Setiap penyelaman masuk sedikit lebih dalam.\n\nSERET UNTUK MENGGALI, GERUDI URUS SELEBIHNYA\nSeret di mana-mana dengan satu ibu jari untuk menggerakkan Pim. Gerudi mencucuk makhluk terdekat dengan sendirinya, dan bulatan cahaya lampu kamu menjauhkan kegelapan. Kumpul kilau untuk mengisi bar, dan pada setiap level baharu pilih satu daripada tiga peningkatan: Akar Berduri, Lastik Batu, Hentakan Tanah, Rama-rama Percikan, Serpihan Kristal dan banyak lagi.\n\nDUA BELAS LAPISAN, DUA BELAS PENJAGA\nTerowong Akar, Gua Kristal, Gua Cendawan Cahaya dan akhirnya Teras Bernyala. Apabila masa tamat, penjaga lapisan datang: cacing gergasi yang menggali di bawah kamu, labah-labah berkilat yang melontar serpihan, gergasi cendawan dan di dasar paling dalam Jantung Teras. Kalahkan dia, kemudian gali lebih dalam atau pulang dengan penemuan kamu.\n\nBINA KAMPUNG\nDi rumah, kilau yang kamu bawa naik membeli peningkatan kekal di Dapur Nenek, gerudi baharu di Bengkel Tempa dan rakan kumbang di Kandang Kumbang. Pondok Cendawan menanam kilau semasa kamu tiada. Peta lapisan menunjukkan setiap lapisan yang telah kamu terangi dan penjaga seterusnya yang menunggu di bawah.\n\nGUA BAHARU SETIAP HARI\nPenyelaman harian ialah gua yang sama untuk semua orang, dengan senarai teratas mingguan. Hadiah harian dengan tujuh kad dan rentetan yang bertolak ansur: terlepas satu hari pun masih dikira. Rakan kumbang baharu menyertai pada hari ke-3, 7 dan 14 berturut-turut.\n\nGALI BERSAMA RAKAN\nTukar kod rakan enam digit dan lihat sedalam mana rakan kamu pergi dalam penyelaman hari ini. Tiada akaun, tiada sembang.\n\nSeni piksel buatan tangan yang hangat, muzik dan bunyi yang dibuat khas untuk permainan ini, dan penyelaman singkat yang muat dalam rehat minum kopi.\n\nPercuma untuk dimain, tanpa iklan, tanpa pemasa tenaga dan tanpa penjejakan. Seluruh gua boleh ditamatkan tanpa membayar. Pembelian pilihan: Peti Penggali, Pondok Cendawan Berganda, Gerudi Kristal, Pakej Seluruh Lubang dan pakej kilau.\n\n15 bahasa: Inggeris, Sweden, Jerman, Perancis, Sepanyol, Itali, Portugis, Belanda, Denmark, Norway, Finland, Poland, Turki, Indonesia dan Melayu.",
+    "keywords": "mol,menggali,piksel,pengembaraan,aksi,arked,wira,pelombong,offline,dungeon,bertahan,permainan",
+    "whatsNew": "Semua grafik dilukis semula: Pim, makhluk kecil, gua, kampung dan semua menu. Kini kedua belas penjaga mempunyai rupa masing-masing.\n\nJuga baharu sejak versi pertama:\n- Nenek ada tiga tugas kecil untuk kamu setiap hari.\n- Di bawah lapisan 12 menanti Kedalaman yang tiada penghujung.\n- Dari lapisan 2 ia lebih sukar, dengan kawanan lebih besar dan runtuhan.\n- Relik untuk dicari dan dikumpul."
+  },
+  "iap": {
+    "allt": [
+      "Pakej Seluruh Lubang",
+      "Semua pakej: Pijar, pondok, gerudi"
+    ],
+    "gravarlada": [
+      "Peti Penggali",
+      "Pijar, 1,500 kilau, pilihan tambahan"
+    ],
+    "dubbelbod": [
+      "Pondok Cendawan Berganda",
+      "Pondok tumbuh dua kali lebih pantas"
+    ],
+    "kristallborr": [
+      "Gerudi Kristal",
+      "Gerudi baharu dengan lima peningkatan"
+    ],
+    "skattkista": [
+      "Peti Harta",
+      "40,000 kilau"
+    ],
+    "glimmerpung": [
+      "Pundi Kilau",
+      "2,000 kilau"
+    ]
+  }
 }

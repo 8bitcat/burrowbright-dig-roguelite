@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Roguelite taupe",
-  "subtitle": "Survivor roguelike et mine RPG",
-  "promo": "L’obscurité s’est réveillée sous la prairie. Guide Pim la taupe à travers douze couches lumineuses, choisis un pouvoir à chaque niveau et bats chaque gardien.",
-  "description": "Sous la prairie de Burrowbright, l’obscurité s’est réveillée et monte doucement vers le village des taupes. Tu es Pim, le plus petit creuseur du village, avec une lampe frontale mouchetée et un foret qui peut être transformé. Chaque plongée va un peu plus profond.\n\nGLISSE POUR CREUSER, LE FORET FAIT LE RESTE\nGlisse le pouce n’importe où pour déplacer Pim. Le foret frappe tout seul la bestiole la plus proche, et ton cercle de lumière repousse l’obscurité. Ramasse des lueurs pour remplir la barre, et à chaque nouveau niveau choisis une amélioration parmi trois : Racines épineuses, Lance-cailloux, Séisme, Phalènes vives, Éclats de cristal et bien d’autres.\n\nDOUZE COUCHES, QUATRE GARDIENS\nGaleries racines, Grottes de cristal, Grotte lumichamp et enfin le noyau ardent. Quand le temps est écoulé, le gardien de la couche arrive : un ver géant qui creuse sous tes pieds, une araignée scintillante qui lance des éclats, un géant champignon et le Roi de braise. Bats-le, puis creuse plus profond ou rentre avec tes trouvailles.\n\nCONSTRUIS LE VILLAGE\nDe retour chez toi, les lueurs que tu rapportes achètent des améliorations durables à la cuisine de Mamie, de nouveaux forets à la forge et des amis scarabées à l’écurie. La cabane à champignons fait pousser des lueurs en ton absence. La carte des couches montre chaque couche éclairée et le prochain gardien qui attend plus bas.\n\nUNE NOUVELLE GROTTE CHAQUE JOUR\nLa plongée du jour est la même grotte pour tout le monde, avec un classement hebdomadaire. Des cadeaux quotidiens avec sept cartes et une série indulgente : un jour manqué compte quand même. De nouveaux amis scarabées arrivent à 3, 7 et 14 jours d’affilée.\n\nCREUSE AVEC TES AMIS\nÉchange un code ami à six chiffres et vois jusqu’où tes amis sont allés dans la plongée du jour. Pas de compte, pas de chat.\n\nUn pixel art chaleureux fait main, une musique et des sons créés pour le jeu, et des plongées courtes qui tiennent dans une pause café.\n\nGratuit, sans pub, sans minuteur d’énergie et sans suivi. Toute la grotte se finit sans payer. Achats facultatifs : la Caisse du creuseur, la Cabane double, le Foret cristal, le Terrier au complet et des packs de lueurs.\n\n15 langues : anglais, suédois, allemand, français, espagnol, italien, portugais, néerlandais, danois, norvégien, finnois, polonais, turc, indonésien et malais.",
-  "keywords": "grotte,creuser,pixel,donjon,action,arcade,héros,aventure,souterrain,horde,offline,foreuse,mignon",
-  "whatsNew": "La première plongée dans Burrowbright. Bienvenue, Pim !"
- },
- "iap": {
-  "allt": [
-   "Terrier au complet",
-   "Tous les packs : Lumi, cabane, foret"
-  ],
-  "gravarlada": [
-   "Caisse du creuseur",
-   "Lumi, 1 500 lueurs, choix en plus"
-  ],
-  "dubbelbod": [
-   "Cabane double",
-   "La cabane pousse deux fois plus vite"
-  ],
-  "kristallborr": [
-   "Foret cristal",
-   "Un foret neuf à cinq paliers"
-  ],
-  "skattkista": [
-   "Coffre au trésor",
-   "40 000 lueurs"
-  ],
-  "glimmerpung": [
-   "Bourse de lueurs",
-   "2 000 lueurs"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Roguelite taupe",
+    "subtitle": "Survivor roguelike et mine RPG",
+    "promo": "L’obscurité s’est réveillée sous la prairie. Guide Pim la taupe à travers douze couches lumineuses, choisis un pouvoir à chaque niveau et bats chaque gardien.",
+    "description": "Sous la prairie de Burrowbright, l’obscurité s’est réveillée et monte doucement vers le village des taupes. Tu es Pim, le plus petit creuseur du village, avec une lampe frontale mouchetée et un foret qui peut être transformé. Chaque plongée va un peu plus profond.\n\nGLISSE POUR CREUSER, LE FORET FAIT LE RESTE\nGlisse le pouce n’importe où pour déplacer Pim. Le foret frappe tout seul la bestiole la plus proche, et ton cercle de lumière repousse l’obscurité. Ramasse des lueurs pour remplir la barre, et à chaque nouveau niveau choisis une amélioration parmi trois : Racines épineuses, Lance-cailloux, Séisme, Phalènes vives, Éclats de cristal et bien d’autres.\n\nDOUZE COUCHES, DOUZE GARDIENS\nGaleries racines, Grottes de cristal, Grotte lumichamp et enfin le noyau ardent. Quand le temps est écoulé, le gardien de la couche arrive : un ver géant qui creuse sous tes pieds, une araignée scintillante qui lance des éclats, un géant champignon et, tout au fond, le Cœur du noyau. Bats-le, puis creuse plus profond ou rentre avec tes trouvailles.\n\nCONSTRUIS LE VILLAGE\nDe retour chez toi, les lueurs que tu rapportes achètent des améliorations durables à la cuisine de Mamie, de nouveaux forets à la forge et des amis scarabées à l’écurie. La cabane à champignons fait pousser des lueurs en ton absence. La carte des couches montre chaque couche éclairée et le prochain gardien qui attend plus bas.\n\nUNE NOUVELLE GROTTE CHAQUE JOUR\nLa plongée du jour est la même grotte pour tout le monde, avec un classement hebdomadaire. Des cadeaux quotidiens avec sept cartes et une série indulgente : un jour manqué compte quand même. De nouveaux amis scarabées arrivent à 3, 7 et 14 jours d’affilée.\n\nCREUSE AVEC TES AMIS\nÉchange un code ami à six chiffres et vois jusqu’où tes amis sont allés dans la plongée du jour. Pas de compte, pas de chat.\n\nUn pixel art chaleureux fait main, une musique et des sons créés pour le jeu, et des plongées courtes qui tiennent dans une pause café.\n\nGratuit, sans pub, sans minuteur d’énergie et sans suivi. Toute la grotte se finit sans payer. Achats facultatifs : la Caisse du creuseur, la Cabane double, le Foret cristal, le Terrier au complet et des packs de lueurs.\n\n15 langues : anglais, suédois, allemand, français, espagnol, italien, portugais, néerlandais, danois, norvégien, finnois, polonais, turc, indonésien et malais.",
+    "keywords": "grotte,creuser,pixel,donjon,action,arcade,héros,aventure,souterrain,horde,offline,foreuse,mignon",
+    "whatsNew": "Tous les graphismes ont été redessinés : Pim, les bestioles, les grottes, le village et tous les menus. Les douze gardiens ont désormais chacun leur apparence.\n\nAussi nouveau depuis la première version :\n- Mamie te confie trois petites missions chaque jour.\n- Sous la couche 12 attend l’Abîme, qui n’a pas de fin.\n- Dès la couche 2, c’est plus difficile, avec de plus gros essaims et des éboulements.\n- Des reliques à trouver et à collectionner."
+  },
+  "iap": {
+    "allt": [
+      "Terrier au complet",
+      "Tous les packs : Lumi, cabane, foret"
+    ],
+    "gravarlada": [
+      "Caisse du creuseur",
+      "Lumi, 1 500 lueurs, choix en plus"
+    ],
+    "dubbelbod": [
+      "Cabane double",
+      "La cabane pousse deux fois plus vite"
+    ],
+    "kristallborr": [
+      "Foret cristal",
+      "Un foret neuf à cinq paliers"
+    ],
+    "skattkista": [
+      "Coffre au trésor",
+      "40 000 lueurs"
+    ],
+    "glimmerpung": [
+      "Bourse de lueurs",
+      "2 000 lueurs"
+    ]
+  }
 }

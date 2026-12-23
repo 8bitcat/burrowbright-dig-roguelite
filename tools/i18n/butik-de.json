@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Grab-Roguelite",
-  "subtitle": "Höhlen-Survivor mit Maulwurf",
-  "promo": "Unter der Wiese ist die Dunkelheit erwacht. Führe Maulwurf Pim durch zwölf leuchtende Schichten, wähle bei jeder Stufe eine neue Kraft und besiege jeden Wächter.",
-  "description": "Unter der Wiese von Burrowbright ist die Dunkelheit erwacht und kriecht Richtung Maulwurfsdorf. Du bist Pim, der kleinste Gräber im Dorf, mit einer getupften Stirnlampe und einem Bohrer, den man umbauen kann. Jeder Abstieg führt ein Stück tiefer.\n\nZIEHEN ZUM GRABEN, DER BOHRER MACHT DEN REST\nZieh mit einem Daumen irgendwo auf dem Bildschirm, um Pim zu bewegen. Der Bohrer pikst den nächsten Krabbler von allein, und dein Lampenschein hält die Dunkelheit fern. Sammle Glitzer, um die Leiste zu füllen, und wähle bei jeder neuen Stufe eines von drei Upgrades: Dornwurzeln, Steinschleuder, Erdstampfer, Funkenmotten, Kristallsplitter und mehr.\n\nZWÖLF SCHICHTEN, VIER WÄCHTER\nWurzelgänge, Kristallhöhlen, die Leuchtpilzgrotte und zuletzt der Glühkern. Läuft die Zeit ab, kommt der Wächter der Schicht: ein Riesenwurm, der unter dir gräbt, eine Glitzerspinne, die mit Splittern wirft, ein Pilzriese und der Glutkönig. Besiege ihn, dann grab tiefer oder geh mit deinen Funden heim.\n\nBAUE DAS DORF AUS\nDaheim kaufst du mit dem hochgebrachten Glitzer Dauer-Upgrades in Omas Küche, neue Bohrer in der Schmiede und Käferfreunde im Käferstall. Der Pilzschuppen züchtet Glitzer, während du weg bist. Die Schichtkarte zeigt jede erhellte Schicht und den nächsten Wächter, der weiter unten wartet.\n\nJEDEN TAG EINE NEUE HÖHLE\nDer Tagesabstieg ist für alle dieselbe Höhle, mit wöchentlicher Topliste. Tagesgeschenke mit sieben Karten und eine nachsichtige Serie: Verpasst du einen Tag, zählt sie trotzdem. Neue Käferfreunde kommen nach 3, 7 und 14 Tagen in Folge.\n\nGRABE MIT FREUNDEN\nTausche einen sechsstelligen Freundescode und sieh, wie tief deine Freunde im heutigen Abstieg gekommen sind. Keine Konten, kein Chat.\n\nWarme, handgemachte Pixelgrafik, Musik und Klänge extra für das Spiel und kurze Abstiege, die in jede Kaffeepause passen.\n\nGratis spielbar, ohne Werbung, ohne Energie-Timer und ohne Tracking. Die ganze Höhle ist ohne Bezahlen schaffbar. Optionale Käufe: die Grabkiste, der Doppelte Pilzschuppen, der Kristallbohrer, das Ganze Bau-Paket und Glitzerpakete.\n\n15 Sprachen: Englisch, Schwedisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Dänisch, Norwegisch, Finnisch, Polnisch, Türkisch, Indonesisch und Malaiisch.",
-  "keywords": "Roguelike,BulletHeaven,Mine,Bergbau,Pixel,Action,Arcade,Held,Abenteuer,Dungeon,Crawler,Offline",
-  "whatsNew": "Der erste Abstieg nach Burrowbright. Willkommen, Pim!"
- },
- "iap": {
-  "allt": [
-   "Ganzes Bau-Paket",
-   "Alle Pakete: Glimmi, Schuppen, Bohrer"
-  ],
-  "gravarlada": [
-   "Grabkiste",
-   "Glimmi, 1.500 Glitzer, Extrawahl"
-  ],
-  "dubbelbod": [
-   "Doppelter Pilzschuppen",
-   "Der Schuppen wächst doppelt so schnell"
-  ],
-  "kristallborr": [
-   "Kristallbohrer",
-   "Neuer Bohrer mit fünf Upgrades"
-  ],
-  "skattkista": [
-   "Schatztruhe",
-   "40.000 Glitzer"
-  ],
-  "glimmerpung": [
-   "Glitzerbeutel",
-   "2.000 Glitzer"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Grab-Roguelite",
+    "subtitle": "Höhlen-Survivor mit Maulwurf",
+    "promo": "Unter der Wiese ist die Dunkelheit erwacht. Führe Maulwurf Pim durch zwölf leuchtende Schichten, wähle bei jeder Stufe eine neue Kraft und besiege jeden Wächter.",
+    "description": "Unter der Wiese von Burrowbright ist die Dunkelheit erwacht und kriecht Richtung Maulwurfsdorf. Du bist Pim, der kleinste Gräber im Dorf, mit einer getupften Stirnlampe und einem Bohrer, den man umbauen kann. Jeder Abstieg führt ein Stück tiefer.\n\nZIEHEN ZUM GRABEN, DER BOHRER MACHT DEN REST\nZieh mit einem Daumen irgendwo auf dem Bildschirm, um Pim zu bewegen. Der Bohrer pikst den nächsten Krabbler von allein, und dein Lampenschein hält die Dunkelheit fern. Sammle Glitzer, um die Leiste zu füllen, und wähle bei jeder neuen Stufe eines von drei Upgrades: Dornwurzeln, Steinschleuder, Erdstampfer, Funkenmotten, Kristallsplitter und mehr.\n\nZWÖLF SCHICHTEN, ZWÖLF WÄCHTER\nWurzelgänge, Kristallhöhlen, die Leuchtpilzgrotte und zuletzt der Glühkern. Läuft die Zeit ab, kommt der Wächter der Schicht: ein Riesenwurm, der unter dir gräbt, eine Glitzerspinne, die mit Splittern wirft, ein Pilzriese und ganz unten das Kernherz. Besiege ihn, dann grab tiefer oder geh mit deinen Funden heim.\n\nBAUE DAS DORF AUS\nDaheim kaufst du mit dem hochgebrachten Glitzer Dauer-Upgrades in Omas Küche, neue Bohrer in der Schmiede und Käferfreunde im Käferstall. Der Pilzschuppen züchtet Glitzer, während du weg bist. Die Schichtkarte zeigt jede erhellte Schicht und den nächsten Wächter, der weiter unten wartet.\n\nJEDEN TAG EINE NEUE HÖHLE\nDer Tagesabstieg ist für alle dieselbe Höhle, mit wöchentlicher Topliste. Tagesgeschenke mit sieben Karten und eine nachsichtige Serie: Verpasst du einen Tag, zählt sie trotzdem. Neue Käferfreunde kommen nach 3, 7 und 14 Tagen in Folge.\n\nGRABE MIT FREUNDEN\nTausche einen sechsstelligen Freundescode und sieh, wie tief deine Freunde im heutigen Abstieg gekommen sind. Keine Konten, kein Chat.\n\nWarme, handgemachte Pixelgrafik, Musik und Klänge extra für das Spiel und kurze Abstiege, die in jede Kaffeepause passen.\n\nGratis spielbar, ohne Werbung, ohne Energie-Timer und ohne Tracking. Die ganze Höhle ist ohne Bezahlen schaffbar. Optionale Käufe: die Grabkiste, der Doppelte Pilzschuppen, der Kristallbohrer, das Ganze Bau-Paket und Glitzerpakete.\n\n15 Sprachen: Englisch, Schwedisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Dänisch, Norwegisch, Finnisch, Polnisch, Türkisch, Indonesisch und Malaiisch.",
+    "keywords": "Roguelike,BulletHeaven,Mine,Bergbau,Pixel,Action,Arcade,Held,Abenteuer,Dungeon,Crawler,Offline",
+    "whatsNew": "Die gesamte Grafik ist neu gezeichnet: Pim, die Krabbler, die Höhlen, das Dorf und alle Menüs. Die zwölf Wächter haben jetzt jeweils ihr eigenes Aussehen.\n\nAußerdem neu seit der ersten Version:\n- Oma hat jeden Tag drei kleine Aufgaben für dich.\n- Unter Schicht 12 wartet die Tiefe, die immer weitergeht.\n- Ab Schicht 2 ist es schwieriger, mit größeren Schwärmen und Einstürzen.\n- Relikte zum Finden und Sammeln."
+  },
+  "iap": {
+    "allt": [
+      "Ganzes Bau-Paket",
+      "Alle Pakete: Glimmi, Schuppen, Bohrer"
+    ],
+    "gravarlada": [
+      "Grabkiste",
+      "Glimmi, 1.500 Glitzer, Extrawahl"
+    ],
+    "dubbelbod": [
+      "Doppelter Pilzschuppen",
+      "Der Schuppen wächst doppelt so schnell"
+    ],
+    "kristallborr": [
+      "Kristallbohrer",
+      "Neuer Bohrer mit fünf Upgrades"
+    ],
+    "skattkista": [
+      "Schatztruhe",
+      "40.000 Glitzer"
+    ],
+    "glimmerpung": [
+      "Glitzerbeutel",
+      "2.000 Glitzer"
+    ]
+  }
 }

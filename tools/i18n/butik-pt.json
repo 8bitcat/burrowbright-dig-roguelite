@@ -1,36 +1,36 @@
 {
- "store": {
-  "name": "Burrowbright: Cave Roguelite",
-  "subtitle": "Roguelike de sobrevivência",
-  "promo": "O escuro acordou sob o prado. Guie Pim, a pequena toupeira, por doze camadas brilhantes, escolha um novo poder a cada nível e vença o guardião de cada camada.",
-  "description": "Sob o prado de Burrowbright, o escuro acordou e vem subindo em direção à vila das toupeiras. Você é Pim, o menor escavador da vila, com uma lanterna de cabeça pintadinha e uma broca que pode ser reconstruída. A cada mergulho você vai um pouco mais fundo.\n\nARRASTE PARA CAVAR, A BROCA FAZ O RESTO\nArraste em qualquer lugar com um dedo para mover Pim. A broca ataca sozinha o bichinho mais próximo, e o seu círculo de luz mantém o escuro longe. Junte brilhos para encher a barra e, a cada novo nível, escolha uma entre três melhorias: Raízes Espinhosas, Estilingue de Pedra, Pisotão, Mariposas Faísca, Estilhaços de Cristal e muito mais.\n\nDOZE CAMADAS, QUATRO GUARDIÕES\nTúneis de Raiz, Cavernas de Cristal, Gruta dos Cogumelos e, por fim, o Núcleo Brilhante. Quando o tempo acaba, o guardião da camada aparece: uma minhoca gigante que se enterra debaixo de você, uma aranha glitter que atira estilhaços, um gigante cogumelo e o Rei Brasa. Vença-o e depois cave mais fundo ou volte para casa com o que achou.\n\nCONSTRUA A VILA\nDe volta em casa, os brilhos que você trouxe compram melhorias duradouras na Cozinha da Vovó, brocas novas na Forja e amigos besouros no Estábulo dos Besouros. A Casa dos Cogumelos cultiva brilhos enquanto você está fora. O mapa de camadas mostra cada camada que você acendeu e o próximo guardião esperando lá embaixo.\n\nUMA CAVERNA NOVA POR DIA\nO mergulho do dia é a mesma caverna para todos, com ranking semanal. Presentes diários com sete cartas e uma sequência camarada: perdeu um dia e ela ainda conta. Novos amigos besouros chegam com 3, 7 e 14 dias seguidos.\n\nCAVE COM AMIGOS\nTroque um código de amigo de seis dígitos e veja até onde seus amigos chegaram no mergulho de hoje. Sem contas, sem chat.\n\nPixel art feita à mão, música e sons criados para o jogo e mergulhos curtos que cabem num intervalo para o café.\n\nGrátis, sem anúncios, sem tempo de energia e sem rastreamento. A caverna inteira pode ser vencida sem pagar nada. Compras opcionais: a Caixa do Escavador, a Casa dos Cogumelos Dupla, a Broca de Cristal, o Pacote Toca Completa e as bolsas de brilhos.\n\n15 idiomas: inglês, sueco, alemão, francês, espanhol, italiano, português, holandês, dinamarquês, norueguês, finlandês, polonês, turco, indonésio e malaio.",
-  "keywords": "toupeira,caverna,pixel,ação,arcade,herói,mineração,dungeon,offline,toca,broca,cavar,grátis,aventura",
-  "whatsNew": "O primeiro mergulho em Burrowbright. Bem-vindo, Pim!"
- },
- "iap": {
-  "allt": [
-   "Pacote Toca Completa",
-   "Todos os pacotes: Lumi, casa, broca"
-  ],
-  "gravarlada": [
-   "Caixa do Escavador",
-   "Lumi, 1.500 brilhos, escolha extra"
-  ],
-  "dubbelbod": [
-   "Casa dos Cogumelos Dupla",
-   "A casa cultiva o dobro da velocidade"
-  ],
-  "kristallborr": [
-   "Broca de Cristal",
-   "Nova broca com cinco melhorias"
-  ],
-  "skattkista": [
-   "Baú do Tesouro",
-   "40.000 brilhos"
-  ],
-  "glimmerpung": [
-   "Bolsa de Brilhos",
-   "2.000 brilhos"
-  ]
- }
+  "store": {
+    "name": "Burrowbright: Cave Roguelite",
+    "subtitle": "Roguelike de sobrevivência",
+    "promo": "O escuro acordou sob o prado. Guie Pim, a pequena toupeira, por doze camadas brilhantes, escolha um novo poder a cada nível e vença o guardião de cada camada.",
+    "description": "Sob o prado de Burrowbright, o escuro acordou e vem subindo em direção à vila das toupeiras. Você é Pim, o menor escavador da vila, com uma lanterna de cabeça pintadinha e uma broca que pode ser reconstruída. A cada mergulho você vai um pouco mais fundo.\n\nARRASTE PARA CAVAR, A BROCA FAZ O RESTO\nArraste em qualquer lugar com um dedo para mover Pim. A broca ataca sozinha o bichinho mais próximo, e o seu círculo de luz mantém o escuro longe. Junte brilhos para encher a barra e, a cada novo nível, escolha uma entre três melhorias: Raízes Espinhosas, Estilingue de Pedra, Pisotão, Mariposas Faísca, Estilhaços de Cristal e muito mais.\n\nDOZE CAMADAS, DOZE GUARDIÕES\nTúneis de Raiz, Cavernas de Cristal, Gruta dos Cogumelos e, por fim, o Núcleo Brilhante. Quando o tempo acaba, o guardião da camada aparece: uma minhoca gigante que se enterra debaixo de você, uma aranha glitter que atira estilhaços, um gigante cogumelo e, bem lá no fundo, o Coração do Núcleo. Vença-o e depois cave mais fundo ou volte para casa com o que achou.\n\nCONSTRUA A VILA\nDe volta em casa, os brilhos que você trouxe compram melhorias duradouras na Cozinha da Vovó, brocas novas na Forja e amigos besouros no Estábulo dos Besouros. A Casa dos Cogumelos cultiva brilhos enquanto você está fora. O mapa de camadas mostra cada camada que você acendeu e o próximo guardião esperando lá embaixo.\n\nUMA CAVERNA NOVA POR DIA\nO mergulho do dia é a mesma caverna para todos, com ranking semanal. Presentes diários com sete cartas e uma sequência camarada: perdeu um dia e ela ainda conta. Novos amigos besouros chegam com 3, 7 e 14 dias seguidos.\n\nCAVE COM AMIGOS\nTroque um código de amigo de seis dígitos e veja até onde seus amigos chegaram no mergulho de hoje. Sem contas, sem chat.\n\nPixel art feita à mão, música e sons criados para o jogo e mergulhos curtos que cabem num intervalo para o café.\n\nGrátis, sem anúncios, sem tempo de energia e sem rastreamento. A caverna inteira pode ser vencida sem pagar nada. Compras opcionais: a Caixa do Escavador, a Casa dos Cogumelos Dupla, a Broca de Cristal, o Pacote Toca Completa e as bolsas de brilhos.\n\n15 idiomas: inglês, sueco, alemão, francês, espanhol, italiano, português, holandês, dinamarquês, norueguês, finlandês, polonês, turco, indonésio e malaio.",
+    "keywords": "toupeira,caverna,pixel,ação,arcade,herói,mineração,dungeon,offline,toca,broca,cavar,grátis,aventura",
+    "whatsNew": "Todos os gráficos foram redesenhados: Pim, os bichinhos, as cavernas, a vila e todos os menus. Agora cada um dos doze guardiões tem o próprio visual.\n\nTambém é novo desde a primeira versão:\n- A Vovó tem três tarefinhas para você todos os dias.\n- Abaixo da camada 12 espera o Abismo, que nunca acaba.\n- A partir da camada 2 ficou mais difícil, com enxames maiores e desabamentos.\n- Relíquias para encontrar e colecionar."
+  },
+  "iap": {
+    "allt": [
+      "Pacote Toca Completa",
+      "Todos os pacotes: Lumi, casa, broca"
+    ],
+    "gravarlada": [
+      "Caixa do Escavador",
+      "Lumi, 1.500 brilhos, escolha extra"
+    ],
+    "dubbelbod": [
+      "Casa dos Cogumelos Dupla",
+      "A casa cultiva o dobro da velocidade"
+    ],
+    "kristallborr": [
+      "Broca de Cristal",
+      "Nova broca com cinco melhorias"
+    ],
+    "skattkista": [
+      "Baú do Tesouro",
+      "40.000 brilhos"
+    ],
+    "glimmerpung": [
+      "Bolsa de Brilhos",
+      "2.000 brilhos"
+    ]
+  }
 }
