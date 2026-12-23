@@ -63,20 +63,40 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   const ljus = (k) => ev((k) => { const D = window.__D; D.egen.lykta = 3; D.ljus *= k; }, k);
   const stangVal = () => ev(() => { const D = window.__D; D.valKo = 0; if (window.__R.namn === 'val') window.__stang(); });
 
+  // Pim är odödlig medan svärmen växer, så krypen hopar sig ovanpå. Före bilden glesas de ut i en ring runt Pim, som de
+  // står för en spelare som håller undan. Rasvarningen tas bort, den täcker mitten av bilden.
+  const glesa = (antal, inner) => ev(([antal, inner]) => {
+    const D = window.__D, p = D.pim; D.ras = []; D.rasText = 0; D.rasCd = 9; D.rasSett = true;
+    D.fiender = D.fiender.slice(-antal);
+    let r = inner, i = 0;
+    while (i < D.fiender.length) {
+      const per = Math.max(6, Math.floor((2 * Math.PI * r) / 27));
+      for (let k = 0; k < per && i < D.fiender.length; k++, i++) {
+        const f = D.fiender[i], a = (k + (r % 2) / 2 + Math.sin(i * 7.3) * 0.22) / per * Math.PI * 2, rr = r + Math.sin(i * 3.7) * 7;
+        f.x = p.x + Math.cos(a) * rr; f.y = p.y + Math.sin(a) * rr;
+      }
+      r += 25;
+    }
+    p.hp = Math.round(p.max * 0.8);
+  }, [antal, inner]);
+
   // 1. svärmen i kristallgrottan: borr, lampsken, kiselslunga och kristallskärvor
   await dyk(4, { borr: 3, lampa: 2, sten: 2, kristall: 2 });
   await odödlig(); await stangVal();
   await ev(() => { window.__D.t = window.__D.lagerTid * 0.7; });
   await spring(); await ljus(1.5);
   await pg.waitForTimeout(9000); await stangVal();
-  await bild(2500);
+  await pg.waitForTimeout(1500); await stangVal(); await ev(() => clearInterval(window.__liv)); await glesa(62, 46);
+  await bild(260);
   // 2. vakten i svampgrottan
   await dyk(7, { borr: 3, lampa: 2, sporer: 2, malar: 2 });
   await odödlig(); await stangVal(); await ev(() => clearInterval(window.__spr)); await ljus(1.25);
   await pg.waitForTimeout(3000); await stangVal();
   await ev(() => { window.__D.t = window.__D.lagerTid - 1; });
-  await pg.waitForTimeout(3500); await stangVal();
-  await bild(1200);
+  await pg.waitForTimeout(4500); await stangVal();
+  await ev(() => { clearInterval(window.__liv); const D = window.__D, v = D.vakt; if (v) { v.x = D.pim.x + 8; v.y = D.pim.y - 62; v.hp = v.max * 0.62; } });
+  await glesa(26, 88);
+  await bild(260);
   // 3. uppgraderingsvalet i den glödande kärnan
   await dyk(10, { borr: 3, lampa: 2, skalv: 1, rotter: 2 });
   await odödlig(); await stangVal(); await spring(); await ljus(1.4);
