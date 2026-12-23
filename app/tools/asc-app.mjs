@@ -35,7 +35,17 @@ function jwt() {
 }
 const API = 'https://api.appstoreconnect.apple.com';
 // 429 (nyckeln delas av alla sessioner): vänta och försök igen i stället för att avbryta mitt i en uppladdning
+// Tornets paus när timkvoten är slut: D:\GamesProjects\_lock\asc-paus.json {till}. Vänta tills den gått ut.
+async function ventaPaus() {
+  for (let sagt = false; ; sagt = true) {
+    let till = 0; try { till = JSON.parse(fs.readFileSync('D:/GamesProjects/_lock/asc-paus.json', 'utf8')).till || 0; } catch { /* ingen paus */ }
+    const kvar = till - Date.now(); if (kvar <= 0) return;
+    if (!sagt) console.log(`  (ASC-paus till ${new Date(till).toLocaleTimeString('sv-SE')})`);
+    await new Promise((r) => setTimeout(r, Math.min(kvar + 500, 30000)));
+  }
+}
 async function call(method, p, body, varv = 0) {
+  await ventaPaus();
   try { return await call1(method, p, body); } catch (e) {
     if (e.status !== 429 || varv >= 12) throw e;
     const s = 60 + varv * 30; console.log(`  (429 – väntar ${s} s, försök ${varv + 2})`);
@@ -201,13 +211,7 @@ async function laddaUppBild(setId, fil) {
     if (!u.ok) throw new Error(`uppladdningen av ${fileName}: ${u.status} ${await u.text()}`);
   }
   await call('PATCH', `/v1/appScreenshots/${r.data.id}`, { data: { type: 'appScreenshots', id: r.data.id, attributes: { uploaded: true, sourceFileChecksum: crypto.createHash('md5').update(buf).digest('hex') } } });
-  for (let i = 0; i < 30; i++) {
-    await new Promise((res) => setTimeout(res, 3000));
-    const st = (await call('GET', `/v1/appScreenshots/${r.data.id}`)).data.attributes.assetDeliveryState;
-    if (st?.state === 'COMPLETE') return 'COMPLETE';
-    if (st?.state === 'FAILED') return `FAILED ${JSON.stringify(st.errors)}`;
-  }
-  return 'väntar fortfarande';
+  return r.data.id;
 }
 async function bilder() {
   const app = await appen(), v = await versionAv(app);
@@ -232,11 +236,25 @@ async function bilderFor(sv, mapp) {
     for (const f of filer) { const b = fs.readFileSync(path.join(mapp, f)); const w = b.readUInt32BE(16), h = b.readUInt32BE(20); if (w !== B.mått[0] || h !== B.mått[1]) throw new Error(`${f} är ${w}×${h}, ${B.typ} vill ha ${B.mått.join('×')}`); }
     let set = sets.find((s) => s.attributes.screenshotDisplayType === B.typ);
     if (!set) set = (await call('POST', '/v1/appScreenshotSets', { data: { type: 'appScreenshotSets', attributes: { screenshotDisplayType: B.typ }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', sv.id) } } })).data;
-    const gamla = await alla(`/v1/appScreenshotSets/${set.id}/appScreenshots`);
-    if (gamla.length && !args.includes('--om')) { console.log(`- ${B.typ}: ${gamla.length} bilder finns redan (--om byter ut dem)`); continue; }
-    for (const g of gamla) await call('DELETE', `/v1/appScreenshots/${g.id}`);
-    for (const f of filer) console.log(`  ${B.typ} ${f}: ${await laddaUppBild(set.id, path.join(mapp, f))}`);
-    console.log(`✓ ${B.typ}: ${filer.length} bilder`);
+    // Få anrop (timkvoten delas av alla sessioner): rätt bilder i rätt ordning hoppas över, annars byts hela setet på en gång
+    // och läget kollas en gång per set i stället för per bild. Kan köras om efter ett avbrott.
+    const summor = filer.map((f) => crypto.createHash('md5').update(fs.readFileSync(path.join(mapp, f))).digest('hex'));
+    const lasSet = () => alla(`/v1/appScreenshotSets/${set.id}/appScreenshots?limit=50`);
+    const ratt = (l) => l.length === filer.length && l.every((x, i) => x.attributes.sourceFileChecksum === summor[i] && !['FAILED', 'AWAITING_UPLOAD'].includes(x.attributes.assetDeliveryState?.state));
+    let gamla = await lasSet();
+    if (ratt(gamla)) { console.log(`- ${B.typ}: rätt bilder finns redan`); continue; }
+    if (gamla.length && !args.includes('--om')) { console.log(`- ${B.typ}: ${gamla.length} andra bilder finns (--om byter ut dem)`); continue; }
+    if (gamla.length) {
+      await call('DELETE', `/v1/appScreenshotSets/${set.id}`);
+      set = (await call('POST', '/v1/appScreenshotSets', { data: { type: 'appScreenshotSets', attributes: { screenshotDisplayType: B.typ }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', sv.id) } } })).data;
+    }
+    for (const f of filer) await laddaUppBild(set.id, path.join(mapp, f));
+    let l = [];
+    for (let i = 0; i < 8; i++) { await new Promise((r) => setTimeout(r, 8000)); l = await lasSet(); if (l.length === filer.length && l.every((x) => x.attributes.assetDeliveryState?.state === 'COMPLETE')) break; }
+    const lagen = l.map((x) => x.attributes.assetDeliveryState?.state);
+    const ok = ratt(l) && lagen.every((x) => x === 'COMPLETE');
+    if (!ok) process.exitCode = 1;
+    console.log(`${ok ? '✓' : '✗'} ${B.typ}: ${l.length} bilder ${ok ? 'COMPLETE i rätt ordning' : lagen.join(',')}`);
   }
 }
 

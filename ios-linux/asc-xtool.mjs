@@ -35,7 +35,17 @@ function jwt() {
 }
 const API = 'https://api.appstoreconnect.apple.com';
 // 429 RATE_LIMIT_EXCEEDED: alla sessioner delar ASC-nyckeln (12-13) – vänta och försök igen i stället för att stoppa
+// Tornets paus när timkvoten är slut (_lock/asc-paus.json): vänta ut den, skriv till stderr (stdout läses av bygg.sh)
+async function ventaPaus() {
+  for (;;) {
+    let till = 0; try { till = JSON.parse(fs.readFileSync('D:/GamesProjects/_lock/asc-paus.json', 'utf8')).till || 0; } catch { /* ingen paus */ }
+    const kvar = till - Date.now(); if (kvar <= 0) return;
+    console.error(`ASC-paus, väntar ${Math.ceil(kvar / 1000)} s`); await new Promise((r) => setTimeout(r, Math.min(kvar + 500, 60000)));
+  }
+}
 async function call(method, p, body, forsok = 0) {
+
+  await ventaPaus();
   const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   if (r.status === 429 && forsok < 8) {
     const vant = 60 + 30 * forsok;
