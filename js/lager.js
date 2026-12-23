@@ -25,7 +25,7 @@ function ny() {
     ab: Math.random() < 0.5 ? 'a' : 'b',   // G4: A/B-variant per installation (b får Grävarlådan efter 2 dykningar, a efter 3)
     uppdrag: { datum: '', lista: [], kista: false },          // s1 Mormors uppdrag
     bok: { kryp: {}, vakt: {}, tagna: {} },                    // s3 Krypboken
-    baggXp: {}, reliker: [], elitKistor: 0, extraKort: 0,      // s5 skalbaggarna växer, s6 reliker, kistan från uppdragen
+    baggXp: {}, reliker: [], elitKistor: 0, relikVid: 0, extraKort: 0,      // s5 skalbaggarna växer, s6 reliker, kistan från uppdragen
     prov: null,                                                // p3 prova Kristallborren en dykning
   };
 }
@@ -34,8 +34,10 @@ function lasIn() {
     const s = JSON.parse(localStorage.getItem(NYCKEL) || 'null');
     if (s && s.v === 1) {
       const b = ny();
+      if (s.relikVid === undefined) s.relikVid = Math.floor((s.elitKistor || 0) / 10) * 10;   // före 23 dec: en relik var tionde kista
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
       for (const k of ['stugor', 'kok', 'borrsteg', 'val', 'svit', 'gava', 'bod', 'kop', 'erbj', 'dagens', 'guide', 'ljud', 'basta', 'bok']) s[k] = { ...b[k], ...(s[k] || {}) };
+      s.svit.n = Math.max(s.svit.n || 0, s.svit.bast || 0);   // sviten räknar grävda dagar sedan 23 dec och börjar aldrig om
       return s;
     }
   } catch { /* trasig sparning: börja om */ }
@@ -56,30 +58,21 @@ document.addEventListener?.('visibilitychange', () => { if (document.hidden) spa
 
 // ---------- dagar (telefonens lokala datum) ----------
 export const idag = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const dagSkillnad = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / DAG);
 export function markeraDag() {
   const d = idag();
   if (!S.dagar.includes(d)) { S.dagar.push(d); if (S.dagar.length > 60) S.dagar.shift(); spara(); }
 }
 export const speldagar = () => S.dagar.length;
 
-// ---------- svit: dagar i rad med en dykning. En missad dag förlåts (men bara en i taget). ----------
-export function svitNu() {
-  if (!S.svit.sista) return 0;
-  const d = dagSkillnad(S.svit.sista, idag());
-  return d <= 2 ? S.svit.n : 0;
-}
+// ---------- svit: dagar med en dykning. En missad dag kostar inget, räkningen fortsätter där den var. ----------
+export const svitNu = () => S.svit.n || 0;
 export function svitDyk() {
   const d = idag();
   if (S.svit.sista === d) return { n: S.svit.n, ny: false };
-  const gap = S.svit.sista ? dagSkillnad(S.svit.sista, d) : 99;
-  let forlat = false;
-  if (gap === 1) S.svit.n += 1;
-  else if (gap === 2 && S.svit.forlat !== S.svit.sista) { S.svit.n += 1; S.svit.forlat = d; forlat = true; }
-  else S.svit.n = 1;
+  S.svit.n += 1;
   S.svit.sista = d; S.svit.bast = Math.max(S.svit.bast, S.svit.n);
   spara();
-  return { n: S.svit.n, ny: true, forlat };
+  return { n: S.svit.n, ny: true };
 }
 // svitbonus på dagens gåva: +10 % per dag, högst +100 %
 export const svitBonus = () => Math.min(1, Math.max(0, svitNu() - 1) * 0.1);
@@ -237,7 +230,7 @@ export const baggSteg = (k) => { const x = S.baggXp[k] || 0; return x >= BAGG_ST
 export const harRelik = (k) => S.reliker.includes(k);
 
 // ---------- erbjudanden ----------
-// Grävarlådan (startpaketet, G2) erbjuds efter tredje (variant b: andra) hemkomsten, i 72 timmar (sedan finns den kvar i butiken)
+// Grävarlådan (startpaketet, G2) erbjuds efter tredje (variant b: andra) hemkomsten, skylten i byn visas i 72 timmar utan nedräkning (lådan finns kvar i butiken till samma pris)
 export function ladaErbjudande() {
   if (ager('gravarlada')) return null;
   if (!S.erbj.lada && S.klaraDyk >= (S.ab === 'b' ? 2 : 3)) { S.erbj.lada = Date.now(); spara(); }

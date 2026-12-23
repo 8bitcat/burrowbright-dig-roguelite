@@ -1,7 +1,7 @@
 // Burrowbright – dykningen: Pim, krypen, vakten, vapnen, glimret och nivåerna. Bara simulering, ritas i dykvy.js.
 // Ett lager tar 3 minuter (första dykningen 95 s, dagens dykning 90 s per lager). Sedan kommer lagrets vakt.
 // Besegrad vakt: gå djupare eller vänd hem med fynden. Faller Pim flyr den hem och tappar 40 % av fynden.
-import { LAGER, MILJO, FIENDE, VAKT, VAPEN, EGEN, MAXNIVA, PLATSER, TID, LAMPOR, xpTill, glimmerFaktor, ANTAL_LAGER, lagerInfo, EVO, RELIKER, SPOTT } from './data.js';
+import { LAGER, MILJO, FIENDE, VAKT, VAPEN, EGEN, MAXNIVA, PLATSER, TID, LAMPOR, xpTill, glimmerFaktor, gratisKort, ANTAL_LAGER, lagerInfo, EVO, RELIKER, RELIK_VAR, SPOTT } from './data.js';
 import { S, vapenPool, egenPool, extraVal, harRelik, baggSteg } from './lager.js';
 
 export const D = { aktiv: false };
@@ -38,8 +38,10 @@ export function startaDyk({ lager = 1, dagens = false, forsta = false, borr = nu
     borr: borr || S.val.borr, borrsteg: S.borrsteg[borr || S.val.borr] || 0, styr: { x: 0, y: 0 }, skak: 0, ny: { forstaNiva: false }, efterVakt: 0, lugn: false, vaktKommer: false,
   });
   if (lager > 1) { // börjar man djupare får man lite startkraft (gratiskorten kan väljas åt en, m6)
-    D.vapen.lampa = { n: 1, cd: 0 }; D.niva = 1 + Math.round(lager * 4); D.valKo = Math.round(lager * 4); D.gratis = D.valKo;   // lika stark som den som dykt hela vägen ner
+    D.vapen.lampa = { n: 1, cd: 0 }; D.valKo = gratisKort(lager); D.niva = 1 + D.valKo; D.gratis = D.valKo;   // nästan lika stark som den som dykt hela vägen ner
   }
+  // kistorna man skulle ha hunnit öppna på vägen ner: de utvecklar vapnen efter gratiskorten (räknas inte mot relikerna)
+  for (let i = 0, n = 2 * Math.floor((lager - 1) / 3); i < n; i++) { const a = (i / n) * TAU - Math.PI / 2; D.plock.push({ typ: 'kista', x: Math.cos(a) * 34, y: Math.sin(a) * 34, v: 1, start: true }); }
   if (harRelik('start')) D.valKo++;
   if (S.extraKort > 0 && !dagens) { D.valKo += S.extraKort; D.kistaKo += S.extraKort; S.extraKort = 0; }   // kistan från Mormors uppdrag
   if (harRelik('skydd')) D.relikSkydd = 1;
@@ -184,11 +186,14 @@ function kantPunkt() {
   return [D.pim.x + Math.cos(a) * r, D.pim.y + Math.sin(a) * r * 1.2];
 }
 // startlagret djupare ner börjar mjukare (liv och antal), så att gratiskorten hinner göra Pim stark
-const startMjuk = (andel) => (D.lager === D.startLager && D.lager > 1 ? 0.45 + Math.min(1, andel * 1.6) * 0.55 : 1);
+const startLiv = (l) => Math.max(0.3, 0.5 - l * 0.02);   // lager 4: 0,42 · 7: 0,36 · 10: 0,3
+const startMjuk = (andel) => (D.lager === D.startLager && D.lager > 1 ? startLiv(D.lager) + Math.min(1, andel * 1.4) * (1 - startLiv(D.lager)) : 1);
+// börjar man på lager 7 eller 10 biter krypen också mjukare i början (balansrundan: nio av tio försök på lager 10 tog slut inom två minuter)
+const startBett = (andel) => (D.lager === D.startLager && D.lager >= 7 ? 0.5 + Math.min(1, andel * 1.2) * 0.5 : 1);
 function nyFiende(typ, x, y, elit = false) {
   const F = FIENDE[typ], L = lagerInfo(D.lager), andel = Math.min(1, D.t / D.lagerTid), mjuk = startMjuk(andel);
   const liv = F.liv * L.h * mjuk * (1 + andel * (D.lager >= 2 ? 1.0 : 0.55)) * (elit ? 9 : 1) * (D.forsta ? 0.8 : 1);
-  D.fiender.push({ id: D.idNr++, typ, x, y, hp: liv, max: liv, r: F.r * (elit ? 2 : 1), fart: F.fart * (elit ? 0.8 : 1) * slump(0.9, 1.1) * Math.min(1.7, 1 + (D.lager - 1) * 0.06), skada: F.skada * (0.9 + Math.min(D.lager, 6) * 0.12 + Math.max(0, D.lager - 6) * 0.06) * (elit ? 1.5 : 1), spott: (SPOTT[typ] && D.lager >= 2 && rnd() < 0.5) || (D.lager >= 3 && typ === MILJO[miljoFor(D.lager)].fiender[1] && rnd() < 0.25) ? slump(1.5, 3.5) : 0, xp: F.xp * (elit ? 10 : 1), elit, f: rnd() * 2, ont: 0, slow: 0, bran: 0, kbx: 0, kby: 0, fas: rnd() * TAU });
+  D.fiender.push({ id: D.idNr++, typ, x, y, hp: liv, max: liv, r: F.r * (elit ? 2 : 1), fart: F.fart * (elit ? 0.8 : 1) * slump(0.9, 1.1) * Math.min(1.7, 1 + (D.lager - 1) * 0.06), skada: F.skada * startBett(andel) * (0.9 + Math.min(D.lager, 6) * 0.12 + Math.max(0, D.lager - 6) * 0.06) * (elit ? 1.5 : 1), spott: (SPOTT[typ] && D.lager >= 2 && rnd() < 0.5) || (D.lager >= 3 && typ === MILJO[miljoFor(D.lager)].fiender[1] && rnd() < 0.25) ? slump(1.5, 3.5) : 0, xp: F.xp * (elit ? 10 : 1), elit, f: rnd() * 2, ont: 0, slow: 0, bran: 0, kbx: 0, kby: 0, fas: rnd() * TAU });
 }
 // rutnät för grannar (så att krypen inte staplas i en hög)
 const RUT = 14;
@@ -504,6 +509,7 @@ function skottUppdatera(dt) {
 function plockUppdatera(dt) {
   const nos = D.nos * (D.forsta && D.t < 30 ? 1.8 : 1), p = D.pim, nos2 = nos * nos;   // m2
   for (const pl of D.plock) {
+    if (pl.start && D.valKo > 0) continue;   // startkistorna öppnas efter gratiskorten, så att de kan utveckla vapnen
     const dx = p.x - pl.x, dy = p.y - pl.y, d2 = dx * dx + dy * dy;
     if (!pl.drag && (d2 < nos2 || (pl.typ !== 'gl' && d2 < 16 * 16))) pl.drag = true;
     if (pl.drag) { const d = Math.sqrt(d2) || 1, v = 160 + (pl.dv = (pl.dv || 0) + dt * 260); pl.x += (dx / d) * Math.min(d, v * dt); pl.y += (dy / d) * Math.min(d, v * dt); }
@@ -514,7 +520,7 @@ function plockUppdatera(dt) {
 }
 function ta(pl) {
   if (pl.typ === 'gl') {
-    D.fynd += pl.v * glimmerFaktor(D.lager) * D.tur;
+    D.fynd += pl.v * (D.forsta ? 1 : glimmerFaktor(D.lager, miljoFor(D.lager))) * D.tur;
     D.rad += pl.v;
     D.xp += pl.v;
     hand('plopp');
@@ -532,10 +538,10 @@ function nivaHopp() {
   D.fx.push({ ring: true, x: D.pim.x, y: D.pim.y, r: 2, max: 0.3, t: 0, farg: '#fff8ec', vr: 90 });
   hand('niva');
 }
-// m4: kistans ögonblick. Locket flyger, texten, sedan kistans kort. s2: utvecklar ett vapen. s6: var tionde elitkista har en relik.
+// m4: kistans ögonblick. Locket flyger, texten, sedan kistans kort. s2: utvecklar ett vapen. s6: elitkistorna har ibland en relik.
 function oppnaKista(pl) {
   const extra = harRelik('kista') ? 40 : 0;
-  D.fynd += (20 + extra) * D.tur; D.elitKistor++;
+  D.fynd += (20 + extra) * D.tur; if (!pl.start) D.elitKistor++;
   D.kistaText = 1.4; D.kistaGlimmer = 20 + extra;
   for (let i = 0; i < 8; i++) D.fx.push({ x: pl.x + slump(-6, 6), y: pl.y - 4, vx: slump(-40, 40), vy: slump(-90, -50), t: 0, max: 0.6, farg: i % 2 ? '#c98e52' : '#f6d050', g: 220, st: 2 });
   D.fx.push({ ring: true, x: pl.x, y: pl.y, r: 3, max: 0.35, t: 0, farg: '#f6d050', vr: 100 });
@@ -544,9 +550,9 @@ function oppnaKista(pl) {
   const evo = Object.keys(EVO).find((k) => D.vapen[k]?.n >= MAXNIVA && !D.vapen[k].evo && e(EVO[k].egen) > 0);
   if (evo) { D.vapen[evo].evo = true; D.evoText = { k: evo, t: 2.4 }; hand('evo', { k: evo }); }
   else { D.valKo++; D.kistaKo++; }
-  // s6: var tionde elitkista totalt har en relik
+  // s6: en relik när det gått RELIK_VAR elitkistor sedan den förra
   const tot = (S.elitKistor || 0) + D.elitKistor, saknas = Object.keys(RELIKER).filter((k) => !harRelik(k));
-  if (tot % 10 === 0 && saknas.length) { const k = valjEn(saknas); S.reliker.push(k); D.relikText = { k, t: 2.6 }; hand('relik', { k }); raknaOm(); }
+  if (!pl.start && tot - (S.relikVid || 0) >= RELIK_VAR(S.reliker.length) && saknas.length) { S.relikVid = tot; const k = valjEn(saknas); S.reliker.push(k); D.relikText = { k, t: 2.6 }; hand('relik', { k }); raknaOm(); }
 }
 
 // ---------- uppgraderingsvalet ----------

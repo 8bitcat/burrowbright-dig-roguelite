@@ -4,7 +4,8 @@ import { g, V, PAL, rect, px, bild, skugga, skriv, textW, zon, knapp, knappRita,
 import * as RT from './ritning.js';
 import { S, bodInne, bodTak, bodFull, gavaKlar, svitNu, kostStuga, kostKok, ladaErbjudande, ager, idag, uppdragKlara, bokKlara } from './lager.js';
 import { STUGOR, KOK, KOP } from './data.js';
-import { T, tal, tid } from './sprak.js';
+import { T, tal } from './sprak.js';
+import { priceText } from './shop.js';
 
 const A = () => window.ARK;
 let flugor = null;
@@ -63,7 +64,7 @@ export function ritaByn(t, oppna, o = {}) {
   // u5: erbjudandeskylten är större (44 pt) och säger vad som erbjuds
   const kvar = ladaErbjudande();
   if (kvar && S.stugor.smedja) {
-    const s1 = T(KOP.gravarlada.namn), s2 = tid(kvar / 1000 / 60), w = Math.max(textW(s1), textW(s2)) + 12, x = Math.round(P.smedja.x + 32 - w / 2), y = P.smedja.y - 22;
+    const s1 = T(KOP.gravarlada.namn), s2 = priceText('gravarlada'), w = Math.max(textW(s1), textW(s2)) + 12, x = Math.round(P.smedja.x + 32 - w / 2), y = P.smedja.y - 22;
     kort(x, y, w, 20, Math.floor(t * 2) % 2 ? PAL.rod1 : PAL.rod2, PAL.rod0, PAL.kontur, PAL.rod3);
     skriv(s1, x + w / 2, y + 2, { align: 'c', color: PAL.vit });
     skriv(s2, x + w / 2, y + 11, { align: 'c', color: PAL.gul0 });
@@ -83,8 +84,8 @@ export function ritaByn(t, oppna, o = {}) {
   rect(0, top - 1, W, 23, PAL.kontur); rect(0, top, W, 21, PAL.tra3); rect(0, top, W, 1, PAL.tra1); rect(0, top + 2, W, 17, PAL.tra4); rect(0, top + 20, W, 1, PAL.jord5);
   g.drawImage(RT.ikon('glimmer'), 4, ty + 1);
   skriv(tal(S.glimmer), 20, ty + 4, { color: PAL.gul0, shadow: PAL.natt });
-  // u5: sviten som ett chip med text, «4 dagar i rad», som går att trycka på
-  const sv = svitNu(), svx = 30 + textW(tal(S.glimmer)) + 6, svs = sv === 1 ? T(['1 day in a row', '1 dag i rad']) : sv ? T(['{0} days in a row', '{0} dagar i rad'], sv) : T(['Start a streak', 'Börja en svit']);
+  // u5: sviten som ett chip med text, «4 grävda dagar», som går att trycka på
+  const sv = svitNu(), svx = 30 + textW(tal(S.glimmer)) + 6, svs = sv === 1 ? T(['1 day dug', '1 grävd dag']) : T(['{0} days dug', '{0} grävda dagar'], sv);
   const svw = Math.min(textW(svs) + 22, W - svx - 66);
   kort(svx, ty, svw, 16, sv ? PAL.glod3 : PAL.tra3, sv ? PAL.glod1 : PAL.tra2, PAL.kontur);
   g.drawImage(RT.ikon('svit'), svx + 1, ty + 1); skriv(svs, svx + 16, ty + 5, { color: PAL.vit, shadow: PAL.natt });

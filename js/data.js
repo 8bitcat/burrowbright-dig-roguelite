@@ -2,11 +2,12 @@
 // Siffrorna kan skrivas över från servern (fjarr.js läser balans.json), så att ekonomin kan styras utan bygge (G4).
 
 // ---------- grottans fyra miljöer och tolv lager ----------
+// korn = hur många glimmerkorn miljöns kryp ger jämfört med Rotgångarna (uppmätt i balansagenten), se glimmerFaktor längst ner
 export const MILJO = {
-  rot: { namn: ['Root Tunnels', 'Rotgångarna'], golv: 'rot', fiender: ['mask', 'sugga', 'loppa'], vakt: 'jattemask', musik: 'rotter' },
-  kri: { namn: ['Crystal Caves', 'Kristallgrottorna'], golv: 'kri', fiender: ['kvalster', 'spindling', 'mal'], vakt: 'kristallspindel', musik: 'kristall' },
-  svp: { namn: ['Glowshroom Grotto', 'Lyssvampsgrottan'], golv: 'svp', fiender: ['sporboll', 'svampis', 'snigel'], vakt: 'svampjatte', musik: 'kristall' },
-  glo: { namn: ['The Glowing Core', 'Den glödande kärnan'], golv: 'glo', fiender: ['glodlarv', 'magmasnigel', 'gnista'], vakt: 'glodkung', musik: 'karnan' },
+  rot: { namn: ['Root Tunnels', 'Rotgångarna'], golv: 'rot', korn: 1, fiender: ['mask', 'sugga', 'loppa'], vakt: 'jattemask', musik: 'rotter' },
+  kri: { namn: ['Crystal Caves', 'Kristallgrottorna'], golv: 'kri', korn: 1.3, fiender: ['kvalster', 'spindling', 'mal'], vakt: 'kristallspindel', musik: 'kristall' },
+  svp: { namn: ['Glowshroom Grotto', 'Lyssvampsgrottan'], golv: 'svp', korn: 2.2, fiender: ['sporboll', 'svampis', 'snigel'], vakt: 'svampjatte', musik: 'kristall' },
+  glo: { namn: ['The Glowing Core', 'Den glödande kärnan'], golv: 'glo', korn: 2.5, fiender: ['glodlarv', 'magmasnigel', 'gnista'], vakt: 'glodkung', musik: 'karnan' },
 };
 // lager 1–12: miljö, vaktens namn och hur svårt det är (h = krypens liv, n = hur många, vh = vaktens liv)
 export const LAGER = [
@@ -93,7 +94,8 @@ export const EVO = {
   kristall: { egen: 'magnet', namn: ['Prism Burst', 'Prismasprak'], text: ['Shards in every direction.', 'Skärvor åt alla håll.'] },
   borr: { egen: 'tassar', namn: ['Whirl Drill', 'Virvelborr'], text: ['The drill spins all the way round.', 'Borren snurrar hela varvet runt.'] },
 };
-// reliker (s6): var tionde elitkista, en bestående liten förmåga, tolv på hyllan i Mormors kök
+// reliker (s6): den första efter 10 elitkistor, sedan 3 kistor mer för varje relik man har (balansrundan: alla tolv kom på en vecka), en bestående liten förmåga, tolv på hyllan i Mormors kök
+export const RELIK_VAR = (har) => 10 + har * 3;
 export const RELIKER = {
   vaktkort: { namn: ['Guardian Tooth', 'Vakttand'], text: ['+1 card when a guardian falls.', '+1 kort när en vakt faller.'] },
   lysglim: { namn: ['Glow Jar', 'Lysburk'], text: ['Glimmer shines in the dark.', 'Glimret lyser i mörkret.'] },
@@ -148,29 +150,29 @@ export const STUGOR = {
   smedja: { namn: ['Smithy', 'Smedjan'], text: ['Upgrade drills. Unlocks Ground Pound and Bark Coat.', 'Bygg om borrarna. Låser upp Jordskalv och Barkrock.'], kost: [150, 900, 2400] },
   stall: { namn: ['Beetle Stable', 'Skalbaggsstallet'], text: ['Beetle friends. Unlocks Spark Moths and Lucky Clover.', 'Skalbaggsvänner. Låser upp Gnistmalar och Klöverlycka.'], kost: [400] },
 };
-// Mormors kök: bestående förbättringar (fem steg var)
+// Mormors kök: bestående förbättringar. Steg 1–5 som förut, steg 6–10 tillkom i balansrundan 23 dec (köket var fullt efter en timme).
 export const KOK = {
-  liv: { namn: ['Hearty Soup', 'Mustig soppa'], text: ['+10 health', '+10 hälsa'], kost: [100, 250, 550, 1100, 2200] },
-  skada: { namn: ['Spicy Stew', 'Stark gryta'], text: ['+6% damage', '+6 % skada'], kost: [150, 350, 750, 1500, 3000] },
+  liv: { namn: ['Hearty Soup', 'Mustig soppa'], text: ['+10 health', '+10 hälsa'], kost: [100, 250, 550, 1100, 2200, 3200, 4400, 5800, 7600, 10000] },
+  skada: { namn: ['Spicy Stew', 'Stark gryta'], text: ['+6% damage', '+6 % skada'], kost: [150, 350, 750, 1500, 3000, 4200, 5800, 7600, 10000, 13000] },
   fart: { namn: ['Berry Juice', 'Bärsaft'], text: ['+4% speed', '+4 % fart'], kost: [120, 300, 650, 1300, 2600] },
-  nos: { namn: ['Sniff Snacks', 'Nosgodis'], text: ['+15% pickup range', '+15 % plockavstånd'], kost: [80, 200, 450, 900, 1800] },
-  glimmer: { namn: ['Honey Cake', 'Honungskaka'], text: ['+8% glimmer', '+8 % glimmer'], kost: [200, 450, 900, 1800, 3600] },
-  ljus: { namn: ['Lamp Oil', 'Lampolja'], text: ['+6% light', '+6 % ljus'], kost: [100, 250, 550, 1100, 2200] },
+  nos: { namn: ['Sniff Snacks', 'Nosgodis'], text: ['+15% pickup range', '+15 % plockavstånd'], kost: [80, 200, 450, 900, 1800, 2400, 3200, 4200, 5400, 7000] },
+  glimmer: { namn: ['Honey Cake', 'Honungskaka'], text: ['+8% glimmer', '+8 % glimmer'], kost: [200, 450, 900, 1800, 3600, 5000, 6800, 9000, 11600, 15000] },
+  ljus: { namn: ['Lamp Oil', 'Lampolja'], text: ['+6% light', '+6 % ljus'], kost: [100, 250, 550, 1100, 2200, 3200, 4400, 5800, 7600, 10000] },
 };
 
 // ---------- köpen (App Store) ----------
 // id i App Store Connect: io.eightbitcat.burrowbright.<nyckel>. forbruk = förbrukningsköp, resten är engångsköp som går att återställa.
 // sek = sekundär prisvisning när App Store inte svarat (webben, proven); riktiga priser kommer från StoreKit.
 export const KOP = {
-  allt: { namn: ['Whole Burrow Bundle', 'Hela grytet'], text: ['Everything below in one bundle: Glowy, 1,500 glimmer, an extra upgrade choice, the double shed and the Crystal Drill.', 'Allt nedan i ett paket: Glödis, 1 500 glimmer, ett extra uppgraderingsval, dubbel svampbod och Kristallborren.'], sek: '129 kr', usd: '$12.99' },
-  gravarlada: { namn: ['Digger\'s Crate', 'Grävarlådan'], text: ['The beetle Glowy, 1,500 glimmer and an extra upgrade choice in every dive.', 'Skalbaggen Glödis, 1 500 glimmer och ett extra uppgraderingsval i varje dykning.'], sek: '25 kr', usd: '$1.99', basta: true },
+  allt: { namn: ['Whole Burrow Bundle', 'Hela grytet'], text: ['Everything in one bundle: Glowy, 1,500 glimmer, an extra upgrade choice, the double shed and the Crystal Drill.', 'Allt i ett paket: Glödis, 1 500 glimmer, ett extra uppgraderingsval, dubbel svampbod och Kristallborren.'], sek: '129 kr', usd: '$12.99', basta: true },
+  gravarlada: { namn: ['Digger\'s Crate', 'Grävarlådan'], text: ['The beetle Glowy, 1,500 glimmer and an extra upgrade choice in every dive.', 'Skalbaggen Glödis, 1 500 glimmer och ett extra uppgraderingsval i varje dykning.'], sek: '25 kr', usd: '$1.99' },
   dubbelbod: { namn: ['Double Mushroom Shed', 'Dubbel svampbod'], text: ['The shed grows glimmer twice as fast and holds twice as much. Forever.', 'Svampboden odlar dubbelt så fort och rymmer dubbelt så mycket. För alltid.'], sek: '49 kr', usd: '$4.99' },
   kristallborr: { namn: ['Crystal Drill', 'Kristallborren'], text: ['A new drill tree with five upgrades and its own look. Every hit splinters into shards.', 'Ett nytt borrträd med fem steg och eget utseende. Varje träff splittras i skärvor.'], sek: '79 kr', usd: '$7.99' },
   // förbrukningsköp (G3: prisstegen har ett köp på ≤ $0.99 och ett på ≥ $19.99). Går inte att återställa.
-  skattkista: { namn: ['Treasure Chest', 'Skattkistan'], text: ['40,000 glimmer: enough for almost every upgrade in the village.', '40 000 glimmer: räcker till nästan varje förbättring i byn.'], sek: '249 kr', usd: '$19.99', forbruk: true, glimmer: 40000 },
+  skattkista: { namn: ['Treasure Chest', 'Skattkistan'], text: ['40,000 glimmer for the kitchen, the shed and the smithy.', '40 000 glimmer till köket, svampboden och smedjan.'], sek: '249 kr', usd: '$19.99', forbruk: true, glimmer: 40000 },
   glimmerpung: { namn: ['Glimmer Pouch', 'Glimmerpung'], text: ['2,000 glimmer for the kitchen or the smithy.', '2 000 glimmer till köket eller smedjan.'], sek: '12 kr', usd: '$0.99', forbruk: true, glimmer: 2000 },
 };
-export const KOPORDNING = ['allt', 'gravarlada', 'dubbelbod', 'kristallborr', 'skattkista', 'glimmerpung'];
+export const KOPORDNING = ['gravarlada', 'allt', 'dubbelbod', 'kristallborr', 'skattkista', 'glimmerpung'];
 
 // ---------- dagens gåva: sju kort ----------
 export const GAVOR = [
@@ -183,5 +185,10 @@ export const TID = { lager: 180, forsta: 95, dagens: 90 };
 // XP som behövs till nästa nivå
 // de tre första nivåerna går fort (m3): nivå 2 efter ungefär 9 s, nivå 3 efter 20 s, nivå 4 efter 35 s
 export const xpTill = (niva) => (niva <= 3 ? [0, 2, 5, 9][niva] : Math.round(5 + niva * 5 + niva * niva * 0.5));
-// glimmer man tar hem: ju djupare, desto mer per korn
-export const glimmerFaktor = (lager) => 1 + (lager - 1) * 0.22;
+// glimmer man tar hem: varje lager ger 22 % mer än lager 1. Krypen är 2–3 gånger fler längre ner och släpper fler korn, så kornets
+// värde delas med det (balansrundan 23 dec: förut gav en enda djup dykning mer än hela byn kostade). Första dykningen är som förut.
+export const GLIMMER = 0.18;
+export const lagerLon = (lager) => 1 + (lager - 1) * 0.22;
+export const glimmerFaktor = (lager, miljo = lagerInfo(lager).m) => GLIMMER * lagerLon(lager) / ((lagerInfo(lager).n / LAGER[1].n) * MILJO[miljo].korn);
+// gratiskorten när man börjar djupare: ungefär så många som den som grävt hela vägen har hunnit få, utan kistorna
+export const gratisKort = (lager) => (lager > 1 ? Math.min(40, Math.round(12 + lager * 3.5)) : 0);

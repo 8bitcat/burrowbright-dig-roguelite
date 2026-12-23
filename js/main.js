@@ -8,7 +8,7 @@ import { MILJO, KOP, BAGGAR, BORRAR, LAMPOR } from './data.js';
 import { D, vidHandelse, startaDyk, uppdatera, styr, djupare, slut, avsluta, paus, miljoFor, valjBasta } from './dyk.js';
 import { ritaDyk } from './dykvy.js';
 import { ritaByn, stugPlatser } from './byn.js';
-import { R, visa, ovanpa, stang, oppen, ritaRuta, handlingar } from './rutor.js';
+import { R, visa, ovanpa, stang, oppen, ritaRuta, handlingar, kanKopa } from './rutor.js';
 import * as ljud from './ljud.js';
 import { ritaGuide, guideTryck, guideHandelse, guideHandlingar, guideAktiv, startaOm } from './guide.js';
 import { startShop, buy, restore, priceText, canBuy } from './shop.js';
@@ -66,7 +66,7 @@ vidHandelse((typ, d) => {
       ljud.spela('bossdown'); uppdragNotera('vakt');
       const ny = d.lager > S.besegrad;
       S.besegrad = Math.max(S.besegrad, d.lager); S.djupast = Math.max(S.djupast, d.lager); spara();
-      if (ny) { st8('vakt_' + d.lager); if (d.lager === 1) st8('forsta_vakt'); if (d.lager >= 2) happyMoment('vakt', speldagar()); }
+      if (ny) { st8('vakt_' + d.lager); window.balans8?.niva(d.lager); if (d.lager === 1) st8('forsta_vakt'); if (d.lager >= 2) happyMoment('vakt', speldagar()); }
       guideHandelse('besegrad');
       ljud.musik(MILJO[miljoFor(D.lager)].musik);
       break;
@@ -115,6 +115,7 @@ function slutet(res) {
   st8(res.hemma ? 'dyk_hem' : 'dyk_foll');
   if (!res.hemma) st8(`foll_l${res.lager}_t${Math.floor(res.tid / 60)}`);   // p5: var och när Pim faller
   if (forstaHem) st8('forsta_hem');
+  if (S.dyk > 1 && !kanKopa()) window.balans8?.ingetAttKopa();
   if (rekord && S.dyk > 1 && res.lager >= 3) happyMoment('rekord', speldagar());
   guideHandelse('slut');
   visa('slut', { res, rekord: rekord && S.dyk > 1, nyheter });
@@ -125,7 +126,7 @@ function tillByn() {
   for (const n of [3, 7, 14]) if (S.svit.bast >= n && S.sett['svitny' + n] === false) {
     S.sett['svitny' + n] = true;
     const typ = { 3: 'skrapa', 7: 'pansar', 14: 'stjarnis' }[n];
-    visa('beloning', { titel: T(['New beetle friend!', 'Ny skalbaggsvän!']), bild: RT.bagge(typ, 0), text: T(['{0} days in a row! A new beetle has moved into the stable.', '{0} dagar i rad! En ny skalbagge har flyttat in i stallet.'], n) });
+    visa('beloning', { titel: T(['New beetle friend!', 'Ny skalbaggsvän!']), bild: RT.bagge(typ, 0), text: T(['{0} days dug! A new beetle has moved into the stable.', '{0} grävda dagar! En ny skalbagge har flyttat in i stallet.'], n) });
   }
   if (canAsk() && S.dyk >= 1 && !S.sett.notisFragad) { S.sett.notisFragad = true; visa('notis'); }
   erbjudanden();
@@ -134,16 +135,17 @@ function tillByn() {
 // erbjudandena dyker upp en gång vid rätt tillfälle; sedan finns de kvar i butiken
 function erbjudanden() {
   if (guideAktiv()) return;
+  const ledigt = !G.erbjPass;   // b5: högst ett erbjudande per spelpass (den gratis provdykningen räknas inte)
   const kvar = ladaErbjudande();
-  if (kvar && !S.erbj.ladaSedd) { S.erbj.ladaSedd = true; st8('erbjudande_visat'); st8('erbj_lada'); visa('erbjudande', { k: 'gravarlada', kvar: ladaErbjudande }); return; }
+  if (ledigt && kvar && !S.erbj.ladaSedd) { G.erbjPass = true; S.erbj.ladaSedd = true; st8('erbjudande_visat'); st8('erbj_lada'); visa('erbjudande', { k: 'gravarlada' }); return; }
   // p3: efter vakten på lager 4 får spelaren prova Kristallborren en dykning, sedan erbjudandet
   if (S.besegrad >= 4 && !S.erbj.borr && !ager('kristallborr')) {
     S.erbj.borr = true; S.prov = { borr: 'kristall', kvar: 1 }; spara(); st8('prov_erbjuden');
     visa('beloning', { titel: T(['Try the Crystal Drill!', 'Prova Kristallborren!']), bild: RT.kopBild('kristallborr'), text: T(['Your next dive is with the Crystal Drill, for free. Every hit splinters into shards!', 'Nästa dykning gör du med Kristallborren, gratis. Varje träff splittras i skärvor!']) });
     return;
   }
-  if (S.prov && S.prov.kvar === 0 && !S.prov.visad && !ager('kristallborr')) { S.prov.visad = true; spara(); st8('erbjudande_visat'); st8('erbj_borr'); visa('erbjudande', { k: 'kristallborr', prov: true }); return; }
-  if (S.dyk >= 2 && bodFull() && !S.erbj.bod && !ager('dubbelbod')) { S.erbj.bod = true; st8('erbjudande_visat'); st8('erbj_bod'); visa('erbjudande', { k: 'dubbelbod' }); }
+  if (ledigt && S.prov && S.prov.kvar === 0 && !S.prov.visad && !ager('kristallborr')) { G.erbjPass = true; S.prov.visad = true; spara(); st8('erbjudande_visat'); st8('erbj_borr'); visa('erbjudande', { k: 'kristallborr', prov: true }); return; }
+  if (ledigt && S.dyk >= 2 && bodFull() && !S.erbj.bod && !ager('dubbelbod')) { G.erbjPass = true; S.erbj.bod = true; st8('erbjudande_visat'); st8('erbj_bod'); visa('erbjudande', { k: 'dubbelbod' }); }
 }
 window.__visa = visa; window.__stang = stang; window.__dyk = (o) => dykNu(o); window.__V = V; window.__zon = zonAv;
 window.__platser = () => { if (G.var === 'dyk' && D.laget === 'spel' && !oppen()) visa('platser'); };
@@ -182,9 +184,9 @@ handlingar({
   kopt: (ev) => { ljud.spela('buy'); if (ev) st8(ev); },   // p5: kok_<sak>, smedja_<sak>
   // p2: glimret räcker inte. Glimmerpungen erbjuds högst en gång om dagen (när den räcker), annars en rad.
   saknas: (behov = 0, sak = '') => {
-    ljud.spela('warn');
+    ljud.spela('warn'); window.balans8?.valutaSlut();
     if (sak) st8('glimmer_saknas_' + sak);
-    if (behov > 0 && behov <= KOP.glimmerpung.glimmer && S.sett.pungDag !== idag() && R.namn !== 'saknas') { S.sett.pungDag = idag(); spara(); st8('erbj_pung'); ovanpa('saknas', { behov }); return; }
+    if (behov > 0 && behov <= KOP.glimmerpung.glimmer && S.sett.pungDag !== idag() && !G.erbjPass && R.namn !== 'saknas') { G.erbjPass = true; S.sett.pungDag = idag(); spara(); st8('erbj_pung'); ovanpa('saknas', { behov }); return; }
     toast(T(['Not enough glimmer yet.', 'Inte tillräckligt med glimmer än.']), PAL.rod0);
   },
   erbjNej: (k) => st8('erbj_nej_' + k),
@@ -262,6 +264,7 @@ pekskarm({
 // ---------- appen i bakgrunden ----------
 document.addEventListener('visibilitychange', () => {
   ljud.tyst(document.hidden);
+  if (document.hidden) G.dold = Date.now(); else if (G.dold && Date.now() - G.dold > 30 * 60e3) G.erbjPass = false;   // ett nytt spelpass
   if (document.hidden) { spara(true); if (G.var === 'dyk' && D.laget === 'spel' && !oppen()) { paus(true); visa('paus'); } }
 });
 startShop((k) => { if (k) kopt(k); });
@@ -323,6 +326,7 @@ function overgang(dt, t) {
 }
 function bildruta(nu) {
   const dt = Math.min(0.1, (nu - forra) / 1000); forra = nu;
+  window.balans8?.tick(dt);
   const t = nu / 1000;
   if (G.over) {
     overgang(dt, t);

@@ -2,6 +2,7 @@
 // Produkterna skapas i App Store Connect med asc/asc-iap.mjs (id io.eightbitcat.burrowbright.<nyckel>).
 // Fyra engångsköp (går att återställa) och två förbrukningsköp med glimmer (G3: prisstegen). Webben har inga köp ("Finns i appen"). ?testkop=1 låtsas köpa (testerna).
 import { known } from './font.js';
+import { SPRAK } from './sprak.js';
 import { S, spara, geProdukt } from './lager.js';
 import { KOP } from './data.js';
 
@@ -9,9 +10,14 @@ const PFX = 'io.eightbitcat.burrowbright.';
 const TEST = (() => { try { return new URLSearchParams(location.search).has('testkop'); } catch { return false; } })();
 const plug = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.NativePurchases || null : null; } catch { return null; } };
 export const canBuy = () => !!plug() || TEST;
-const prices = {};
+const prices = {}, belopp = {};
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 let kopPagar = false;
+// b6: vad glimmer motsvarar i pengar, räknat på Glimmerpungens pris (tomt på webben, där inget säljs)
+export function pengar(n) {
+  const c = belopp.pris ?? (TEST ? 0.99 : 0); if (!c || !(n > 0)) return '';
+  try { const s = '≈ ' + new Intl.NumberFormat(SPRAK, { style: 'currency', currency: belopp.valuta || 'USD' }).format(n / KOP.glimmerpung.glimmer * c).replace(/[\u00a0\u202f\u2009]/g, ' '); return known(s) ? s : ''; } catch { return ''; }
+}
 export const priceText = (k) => prices[k] || (canBuy() ? KOP[k].usd : KOP[k].usd);
 
 function book(tx) {
@@ -63,7 +69,7 @@ export function startShop(onBought) {
   if (!NP) return;
   try { NP.addListener?.('transactionUpdated', (tx) => { const k = book(tx); if (k) { if (!kopPagar) st8('kop'); onBought?.(k); } }); } catch { /* ok */ }
   NP.getProducts({ productIdentifiers: Object.keys(KOP).map((k) => PFX + k), productType: 'inapp' })
-    .then((r) => { for (const pr of r?.products || []) { const k = String(pr.identifier || pr.productIdentifier || '').slice(PFX.length); if (KOP[k] && pr.priceString) { const ps = String(pr.priceString).replace(/[\u00a0\u202f\u2009]/g, ' '); prices[k] = known(ps) ? ps : (pr.price != null && pr.currencyCode ? `${pr.price} ${pr.currencyCode}` : ps.replace(/[^0-9.,' ]/g, '').trim() || KOP[k].usd); } } onBought?.(null); })
+    .then((r) => { for (const pr of r?.products || []) { const k = String(pr.identifier || pr.productIdentifier || '').slice(PFX.length); if (k === 'glimmerpung' && pr.price > 0 && pr.currencyCode) { belopp.pris = +pr.price; belopp.valuta = pr.currencyCode; } if (KOP[k] && pr.priceString) { const ps = String(pr.priceString).replace(/[\u00a0\u202f\u2009]/g, ' '); prices[k] = known(ps) ? ps : (pr.price != null && pr.currencyCode ? `${pr.price} ${pr.currencyCode}` : ps.replace(/[^0-9.,' ]/g, '').trim() || KOP[k].usd); } } onBought?.(null); })
     .catch(() => {});
   setTimeout(() => { restore(true).then((n) => { if (n > 0) onBought?.(null); }).catch(() => {}); }, 3000);
 }

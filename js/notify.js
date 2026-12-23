@@ -1,11 +1,11 @@
 // Notiserna (grundreglerna: lokala påminnelser + push från vår egen server burrowbright.8bitcat.io).
 // - Lokalt, schemalagt när appen går i bakgrunden: svampboden är full, dagens dykning har öppnat (vid den tid man
-//   brukar spela, texterna roterar), en räddning för sviten på kvällen och en sista efter 3 och 7 dagar.
+//   brukar spela, texterna roterar), och en efter 3 och 7 dagar.
 //   Högst 2 per dag, aldrig 21–08, och ingenting efter 14 dagar utan appen.
 // - Frågan ställs efter första hemkomsten: först spelets egen ruta (rutor.js «notis»), sedan Apples.
 // - Pushkoden går till servern via vanner.reg({ token }) – servern skickar «din kompis nådde lager 7 i dag».
 import { T, SPRAK, tal } from './sprak.js';
-import { S, svitNu, idag, bodFullTid, bodTak } from './lager.js';
+import { S, svitNu, bodFullTid, bodTak } from './lager.js';
 import { vanner } from './vanner.js';
 
 const KEY = 'burrowbright.notis';
@@ -32,10 +32,9 @@ const at = (daysAhead, h, m = 0) => { const d = new Date(); d.setDate(d.getDate(
 
 // alla notiser som borde ligga i kö just nu: [{ id, prio, t, body }]
 export function plan(now = Date.now()) {
-  const out = [], grav = S.svit.sista === idag(), sn = svitNu(), h = Math.min(20, Math.max(9, N.hour | 0));
+  const out = [], h = Math.min(20, Math.max(9, N.hour | 0));
   const dayNo = Math.floor(now / DAY);
   if (S.stugor.bod > 0) { const t = bodFullTid(); if (t > now + 20 * 60e3) out.push({ id: IDS.bod, prio: 0, t, body: T(['The mushroom shed is full: {0} glimmer is waiting for you.', 'Svampboden är full: {0} glimmer väntar på dig.'], tal(bodTak())) }); }
-  if (sn >= 2) out.push({ id: IDS.svit, prio: 0, t: at(grav ? 1 : 0, 20, 15), body: T(['You have dug {0} days in a row. One dive tonight keeps the streak going.', 'Du har grävt {0} dagar i rad. En dykning i kväll håller sviten vid liv.'], sn) });
   out.push({ id: IDS.dag, prio: 1, t: at(1, h, 5), body: T(DAGTEXT[(dayNo + 1) % DAGTEXT.length]) });
   out.push({ id: IDS.back3, prio: 2, t: at(3, h, 5), body: T(['The shed is overflowing and the critters are getting bold. Pim misses you!', 'Boden svämmar över och krypen blir kaxiga. Pim saknar dig!']) });
   out.push({ id: IDS.back7, prio: 2, t: at(7, h, 5), body: T(['Granny says the deep layers are glowing again. Time for a dive?', 'Mormor säger att de djupa lagren lyser igen. Dags för en dykning?']) });
