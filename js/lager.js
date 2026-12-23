@@ -1,5 +1,5 @@
 // Burrowbright – det som sparas (localStorage), ekonomin i byn, svit, dagens gåva, svampboden och köpen.
-import { STUGOR, KOK, BORRSTEG, GAVOR, LAMPOR, BAGGAR, BORRAR, VAPEN, EGEN, STARTLAGER, KOP } from './data.js';
+import { STUGOR, KOK, BORRSTEG, GAVOR, LAMPOR, BAGGAR, BORRAR, VAPEN, EGEN, STARTLAGER, KOP, GANGAR, GANG, BLANDNING, FOSSIL, FOSSIL_LAS, fossilTak, MATSACK, MATSACK_LAS, matsackKost, MOLLY_LAS, DAGNYTT, lagerLon } from './data.js';
 
 const NYCKEL = 'burrowbright.spar';
 const DAG = 864e5;
@@ -11,7 +11,7 @@ function ny() {
     v: 1, skapad: Date.now(), glimmer: 0,
     stugor: { kok: 1, bod: 1, smedja: 0, stall: 0 },
     kok: { liv: 0, skada: 0, fart: 0, nos: 0, glimmer: 0, ljus: 0 },
-    borrsteg: { stal: 0, rot: 0, glod: 0, kristall: 0 },
+    borrsteg: { stal: 0, rot: 0, glod: 0, kristall: 0, ben: 0 },
     val: { borr: 'stal', lampa: 'sprackla', bagge: 'ingen', start: 1 },
     djupast: 0, besegrad: 0, dyk: 0, klaraDyk: 0, doda: 0, glimmerTot: 0, basta: { lager: 0, tid: 0, kryp: 0 },
     svit: { n: 0, sista: '', bast: 0, forlat: '' },
@@ -26,6 +26,9 @@ function ny() {
     uppdrag: { datum: '', lista: [], kista: false },          // s1 Mormors uppdrag
     bok: { kryp: {}, vakt: {}, tagna: {} },                    // s3 Krypboken
     baggXp: {}, reliker: [], elitKistor: 0, relikVid: 0, extraKort: 0,      // s5 skalbaggarna växer, s6 reliker, kistan från uppdragen
+    gangar: {},                                                // sidogångarna: { mork: { v1, v2, bast, dag } }
+    fossil: { n: 0, bas: 0, klara: [] },                       // Fossilhyddan: hittade bitar, dagen räkningen började, monterade
+    matsack: null, dagnytt: 1,                                 // maten till nästa dykning, senaste dagen vars nyhet har visats
     prov: null,                                                // p3 prova Kristallborren en dykning
   };
 }
@@ -35,8 +38,10 @@ function lasIn() {
     if (s && s.v === 1) {
       const b = ny();
       if (s.relikVid === undefined) s.relikVid = Math.floor((s.elitKistor || 0) / 10) * 10;   // före 23 dec: en relik var tionde kista
+      if (!s.fossil) s.fossil = { n: 0, bas: Math.max(0, (s.svit?.bast || 0) - 2), klara: [] };   // gamla sparfiler: fossilen räknas från i dag
+      if (s.dagnytt === undefined) s.dagnyttFran = s.svit?.bast || 0;   // skalbaggarna som redan flyttat in visas inte igen
       for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
-      for (const k of ['stugor', 'kok', 'borrsteg', 'val', 'svit', 'gava', 'bod', 'kop', 'erbj', 'dagens', 'guide', 'ljud', 'basta', 'bok']) s[k] = { ...b[k], ...(s[k] || {}) };
+      for (const k of ['stugor', 'kok', 'borrsteg', 'val', 'svit', 'gava', 'bod', 'kop', 'erbj', 'dagens', 'guide', 'ljud', 'basta', 'bok', 'gangar', 'fossil']) s[k] = { ...b[k], ...(s[k] || {}) };
       s.svit.n = Math.max(s.svit.n || 0, s.svit.bast || 0);   // sviten räknar grävda dagar sedan 23 dec och börjar aldrig om
       return s;
     }
@@ -125,6 +130,7 @@ export function geProdukt(k) {
 export const extraVal = () => ager('gravarlada');
 
 // ---------- vad är upplåst? ----------
+export const lasDag = (las) => +String(las).slice(4) || 0;
 export function upplast(las) {
   switch (las) {
     case 'start': return true;
@@ -136,11 +142,8 @@ export function upplast(las) {
     case 'lager3': return S.djupast >= 3;
     case 'lager4': return S.djupast >= 4;
     case 'lager6': return S.djupast >= 6;
-    case 'svit3': return S.svit.bast >= 3;
-    case 'svit7': return S.svit.bast >= 7;
-    case 'svit14': return S.svit.bast >= 14;
     case 'kop': return false;
-    default: return false;
+    default: return /^svit\d+$/.test(las) && S.svit.bast >= lasDag(las);   // svitN = N grävda dagar
   }
 }
 export const harBorr = (k) => (k === 'kristall' ? ager('kristallborr') : upplast(BORRAR[k]?.las));
@@ -238,3 +241,81 @@ export function ladaErbjudande() {
   const kvar = S.erbj.lada + 72 * 3600e3 - Date.now();
   return kvar > 0 ? kvar : null;
 }
+
+// ---------- sidogångarna ----------
+export const gangOppen = (k) => upplast(GANGAR[k].las);
+export const gangSteg2 = (k) => !!GANGAR[k].las2 && upplast(GANGAR[k].las2) && (S.gangar[k]?.v1 || 0) > 0;
+export const gangarOppna = () => Object.keys(GANGAR).filter(gangOppen);
+export const gangKlarIdag = (k) => S.gangar[k]?.dag === idag();
+// krypens nivå följer spelarens djupaste startlager
+export const gangLager = () => startlager().at(-1);
+export const blandningIdag = (t = Date.now()) => { const d = new Date(t); return BLANDNING[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % BLANDNING.length]; };
+// vad som gäller i gången i dag: regel (mörkt/ström), uppdrag och hur många
+export function gangRegler(k, steg = 1) {
+  const G = GANGAR[k];
+  if (!G.bland) return { mork: !!G.mork, strom: !!G.strom, uppdrag: G.uppdrag, mal: G.mal[steg - 1], miljo: G.miljo };
+  const [regel, uppdrag] = blandningIdag(), bas = Object.values(GANGAR).find((x) => x.uppdrag === uppdrag);
+  return { mork: regel === 'mork', strom: regel === 'strom', uppdrag, mal: bas.mal[0], miljo: bas.miljo };
+}
+export const gangBonus = (steg = 1) => Math.round(GANG.bonus * lagerLon(gangLager()) * (steg === 2 ? 1.6 : 1) / 10) * 10;
+// efter en gång (anropas från main.js slutet): segern räknas, första segern per gång och dag ger bonus
+export function gangNotera(res) {
+  const q = res.gang, G = (S.gangar[q.typ] ||= { v1: 0, v2: 0, bast: 0, dag: '' });
+  G.bast = Math.max(G.bast, q.n);
+  let bonus = 0;
+  if (q.vann) {
+    if (q.steg === 2) G.v2++; else G.v1++;
+    if (G.dag !== idag()) { bonus = gangBonus(q.steg); G.dag = idag(); S.glimmer += bonus; S.glimmerTot += bonus; }
+  }
+  spara();
+  return { bonus };
+}
+
+// ---------- Fossilhyddan ----------
+export const FOSSILER = Object.keys(FOSSIL), FOSSIL_BITAR = FOSSILER.reduce((a, k) => a + FOSSIL[k].bitar, 0);
+export const fossilOppen = () => upplast(FOSSIL_LAS);
+// bitar som går att hitta i dag (det man inte hann med ligger kvar)
+export const fossilKvar = () => (fossilOppen() ? Math.max(0, Math.min(FOSSIL_BITAR, fossilTak(S.svit.bast - S.fossil.bas)) - S.fossil.n) : 0);
+export function fossilLage(k) {
+  let fore = 0;
+  for (const f of FOSSILER) { if (f === k) break; fore += FOSSIL[f].bitar; }
+  const av = FOSSIL[k].bitar, har = Math.max(0, Math.min(av, S.fossil.n - fore));
+  return { har, av, hel: har >= av, monterad: S.fossil.klara.includes(k) };
+}
+export const fossilNu = () => FOSSILER.find((k) => !fossilLage(k).hel) || null;
+export const harFossil = (k) => S.fossil.klara.includes(k);
+export const fossilAttMontera = () => FOSSILER.filter((k) => fossilLage(k).hel && !harFossil(k));
+// en bit hittas (vakten faller eller gången klaras) → { k, har, av } eller null när dagens bitar är slut
+export function fossilBit() {
+  if (fossilKvar() <= 0) return null;
+  const k = fossilNu();
+  if (!k) return null;
+  S.fossil.n++; spara();
+  const l = fossilLage(k);
+  return { k, har: l.har, av: l.av };
+}
+export function monteraFossil(k) {
+  const c = FOSSIL[k].kost;
+  if (harFossil(k) || !fossilLage(k).hel || S.glimmer < c) return false;
+  S.glimmer -= c; S.fossil.klara.push(k); spara(true); return true;
+}
+
+// ---------- Molly och matsäcken ----------
+export const mollyOppen = () => upplast(MOLLY_LAS);
+export const matsackOppen = () => upplast(MATSACK_LAS);
+export const kostMat = () => matsackKost(startlager().at(-1));
+export function kopMat(k) {
+  const c = kostMat();
+  if (!matsackOppen() || S.matsack || !MATSACK[k] || S.glimmer < c) return false;
+  S.glimmer -= c; S.matsack = k; spara(true); return true;
+}
+
+// ---------- nyheterna som grävda dagar öppnar ----------
+export function dagnyttNu() {
+  const fran = S.dagnytt || 1, till = S.svit.bast || 0;
+  if (till <= fran) return [];
+  return DAGNYTT.filter((x) => x.n > fran && x.n <= till && !(x.gammal && x.n <= (S.dagnyttFran || 0)));
+}
+
+// kryp som besegrats med skalbaggen med (Dinoägget ger 50 % mer)
+export function baggXpNotera(k, kryp) { S.baggXp[k] = Math.round((S.baggXp[k] || 0) + kryp * (harFossil('agg') ? 1.5 : 1)); }

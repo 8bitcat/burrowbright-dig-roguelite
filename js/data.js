@@ -71,7 +71,12 @@ export const VAPEN = {
   sporer: { namn: ['Spore Puffs', 'Sporpuffar'], text: ['Leaves clouds of tickly spores.', 'Lämnar moln av kittliga sporer.'], las: 'svampbod2' },
   malar: { namn: ['Spark Moths', 'Gnistmalar'], text: ['Little moths chase critters.', 'Små malar jagar kryp.'], las: 'stall' },
   kristall: { namn: ['Crystal Shards', 'Kristallskärvor'], text: ['Shards fly ahead of Pim.', 'Skärvor flyger framför Pim.'], las: 'lager4' },
+  rop: { namn: ['Mole Call', 'Mullvadsropet'], text: ['A loud squeak shoves critters back.', 'Ett högt pip knuffar bort krypen.'], las: 'svit6' },
+  bomb: { namn: ['Puff Bomb', 'Puffbomben'], text: ['Throws a mushroom that goes boom.', 'Kastar en svamp som smäller.'], las: 'svit11' },
 };
+// de nya vapnens siffror (utbyggnaden 23 dec): nivå 1–5
+export const ROP = { takt: [2.7, 2.5, 2.3, 2.1, 1.9], rack: [52, 56, 60, 65, 70], skada: [12, 15, 19, 23, 28], vinkel: 0.75, knuff: 150, evo: { rack: 1.2, skada: 1.35 } };
+export const BOMB = { takt: [3.0, 2.8, 2.6, 2.4, 2.2], antal: [1, 1, 1, 2, 2], radie: [22, 24, 26, 28, 31], skada: [20, 25, 31, 37, 45], flyg: 0.6, sikte: 105, evo: { radie: 1.3, skada: 1.4, antal: 1 } };
 export const EGEN = {
   hjarta: { namn: ['Big Heart', 'Stort hjärta'], text: ['+20% health.', '+20 % hälsa.'], las: 'start' },
   tassar: { namn: ['Quick Paws', 'Snabba tassar'], text: ['+8% speed.', '+8 % fart.'], las: 'start' },
@@ -82,7 +87,10 @@ export const EGEN = {
   lykta: { namn: ['Bright Wick', 'Klar veke'], text: ['+12% light radius.', '+12 % ljuscirkel.'], las: 'start' },
   laka: { namn: ['Herb Tea', 'Örtte'], text: ['Slowly heals Pim.', 'Läker Pim lite i taget.'], las: 'svampbod2' },
   tur: { namn: ['Lucky Clover', 'Klöverlycka'], text: ['+12% glimmer.', '+12 % glimmer.'], las: 'stall' },
+  langa: { namn: ['Long Arms', 'Långa armar'], text: ['Weapons reach 7% further.', 'Vapnen når 7 % längre.'], las: 'svit9' },
+  blick: { namn: ['Sharp Eyes', 'Skarp blick'], text: ['8% chance of double damage.', '8 % chans till dubbel skada.'], las: 'svit15' },
 };
+export const LANGA = 0.07, BLICK = 0.08;
 // vapnen utvecklas (s2): vapnet på nivå 5 + egenskapen → ett nytt vapen när nästa kista öppnas
 export const EVO = {
   rotter: { egen: 'pansar', namn: ['Thorn Mantle', 'Törnemantel'], text: ['Six thorny roots and a thicker bark.', 'Sex taggiga rötter och tjockare bark.'] },
@@ -93,6 +101,8 @@ export const EVO = {
   malar: { egen: 'tur', namn: ['Spark Swarm', 'Gnistsvärm'], text: ['Six moths that hit harder.', 'Sex malar som slår hårdare.'] },
   kristall: { egen: 'magnet', namn: ['Prism Burst', 'Prismasprak'], text: ['Shards in every direction.', 'Skärvor åt alla håll.'] },
   borr: { egen: 'tassar', namn: ['Whirl Drill', 'Virvelborr'], text: ['The drill spins all the way round.', 'Borren snurrar hela varvet runt.'] },
+  rop: { egen: 'hjarta', namn: ['Mole Choir', 'Mullvadskören'], text: ['The call rings out in every direction.', 'Ropet hörs åt alla håll.'] },
+  bomb: { egen: 'langa', namn: ['Thunder Puff', 'Dundersvampen'], text: ['More bombs with a much bigger boom.', 'Fler bomber som smäller mycket större.'] },
 };
 // reliker (s6): den första efter 10 elitkistor, sedan 3 kistor mer för varje relik man har (balansrundan: alla tolv kom på en vecka), en bestående liten förmåga, tolv på hyllan i Mormors kök
 export const RELIK_VAR = (har) => 10 + har * 3;
@@ -119,7 +129,9 @@ export const BORRAR = {
   rot: { namn: ['Root Drill', 'Rotborren'], text: ['Hits slow critters down.', 'Träffar bromsar krypen.'], las: 'smedja2' },
   glod: { namn: ['Ember Drill', 'Glödborren'], text: ['Hits set critters smouldering.', 'Träffar får krypen att pyra.'], las: 'smedja3' },
   kristall: { namn: ['Crystal Drill', 'Kristallborren'], text: ['Every hit splinters into shards.', 'Varje träff splittras i skärvor.'], las: 'kop' },
+  ben: { namn: ['Bone Drill', 'Benborren'], text: ['Every fifth jab is a giant swing.', 'Var femte stöt är en jättesväng.'], las: 'svit18' },
 };
+export const BEN = { var: 5, skada: 2.2, rack: 1.45 };
 // borrträdet: fem steg per borr, köps i smedjan
 export const BORRSTEG = [
   { namn: ['Sharper tip', 'Vassare spets'], kost: 120 },
@@ -132,6 +144,7 @@ export const LAMPOR = {
   sprackla: { namn: ['Speckled Lamp', 'Spräckliga lampan'], text: ['Pim\'s old headlamp.', 'Pims gamla pannlampa.'], las: 'start', r: 1.0, bran: 1.0 },
   bred: { namn: ['Wide Lamp', 'Breda lampan'], text: ['A much wider circle of light.', 'En mycket större ljuscirkel.'], las: 'lager3', r: 1.3, bran: 0.9 },
   het: { namn: ['Hot Lamp', 'Heta lampan'], text: ['Smaller light that burns hard.', 'Mindre ljus som bränner hårt.'], las: 'lager6', r: 0.92, bran: 1.9 },
+  mane: { namn: ['Moon Lamp', 'Månlampan'], text: ['Its glow pulls glimmer from afar.', 'Skenet drar till sig glimmer.'], las: 'svit12', r: 1.12, bran: 1.0, nos: 1.4 },
 };
 export const BAGGAR = {
   ingen: { namn: ['No beetle', 'Ingen skalbagge'], text: ['Pim digs alone.', 'Pim gräver ensam.'], las: 'start' },
@@ -139,8 +152,13 @@ export const BAGGAR = {
   skrapa: { namn: ['Scratch', 'Skrapa'], text: ['Nips at nearby critters.', 'Nyper kryp i närheten.'], las: 'svit3' },
   pansar: { namn: ['Shellby', 'Pansarn'], text: ['Blocks one hit each layer.', 'Stoppar en träff per lager.'], las: 'svit7' },
   stjarnis: { namn: ['Twinkle', 'Stjärnis'], text: ['Shoots little stars.', 'Skjuter små stjärnor.'], las: 'svit14' },
+  prick: { namn: ['Dot', 'Prick'], text: ['Heals Pim now and then.', 'Läker Pim då och då.'], las: 'svit8' },
+  tordis: { namn: ['Roly', 'Tordis'], text: ['Rolls a ball that bowls critters over.', 'Rullar en kula som välter kryp.'], las: 'svit17' },
   glodis: { namn: ['Glowy', 'Glödis'], text: ['Zaps critters with bright sparks.', 'Zappar kryp med klara gnistor.'], las: 'kop' },
 };
+
+// Prick läker lak (andel av hälsan) var takt:e sekund; Tordis kula går runt Pim på radie r. Steg 2 och 3 ger mer.
+export const PRICK = { takt: 7, lak: 0.025, perSteg: 0.5 }, KULA = { radie: 34, fart: 2.6, skada: 13, knuff: 170, perSteg: 0.4 };
 
 // ---------- byn ----------
 // Varje stuga byggs en gång (kost[0]) och byggs sedan ut (kost[1…]). Svampbodens takt i glimmer per timme.
@@ -178,6 +196,68 @@ export const KOPORDNING = ['gravarlada', 'allt', 'dubbelbod', 'kristallborr', 's
 export const GAVOR = [
   { glimmer: 100 }, { glimmer: 150 }, { glimmer: 200 }, { glimmer: 250 },
   { glimmer: 300, lada: true }, { glimmer: 350 }, { glimmer: 800, stor: true },
+];
+
+// ---------- sidogångarna (utbyggnaden 23 dec): korta dykningar med egna regler, öppnas från byn ----------
+// las = grävda dagar, las2 = steg II (kräver också att steg I är klarat). mal = hur många som ska samlas/stängas/klaras per steg.
+// mork: lampan falnar tills nästa lyssten · strom: vattnet knuffar allt · uppdrag: stenar | kranar | kistor | vagor
+export const GANGAR = {
+  mork: { namn: ['The Dark Tunnel', 'Mörka gången'], text: ['Your lamp is dying. Glow stones light it again.', 'Lampan falnar. Lysstenar tänder den igen.'], kort: ['Glow stones', 'Lysstenar'], las: 'svit4', las2: 'svit16', mork: true, uppdrag: 'stenar', mal: [10, 14], miljo: 'rot' },
+  vatten: { namn: ['The Flooded Tunnel', 'Översvämmade gången'], text: ['The current pushes everyone. Shut the taps.', 'Strömmen knuffar alla. Stäng kranarna.'], kort: ['Taps', 'Kranar'], las: 'svit7', las2: 'svit19', strom: true, uppdrag: 'kranar', mal: [4, 6], miljo: 'kri' },
+  kist: { namn: ['The Chest Hunt', 'Kistjakten'], text: ['Find the chests before the time is up.', 'Hitta kistorna innan tiden är slut.'], kort: ['Chests', 'Kistor'], las: 'svit10', las2: 'svit20', uppdrag: 'kistor', mal: [4, 6], miljo: 'svp' },
+  svarm: { namn: ['The Swarm', 'Svärmen'], text: ['Hold out against wave after wave.', 'Håll ut mot våg efter våg.'], kort: ['Waves', 'Vågor'], las: 'svit13', las2: 'svit22', uppdrag: 'vagor', mal: [6, 8], miljo: 'glo' },
+  bland: { namn: ['The Mixed Tunnel', 'Blandgången'], text: ['Two rules at once. A new mix every day.', 'Två regler på en gång. Ny blandning varje dag.'], kort: ['Today', 'I dag'], las: 'svit21', bland: true, mal: [0, 0], miljo: 'kri' },
+};
+// Blandgångens dagar: [regel, uppdrag]
+export const BLANDNING = [['mork', 'vagor'], ['strom', 'kistor'], ['mork', 'kranar'], ['strom', 'vagor'], ['mork', 'kistor'], ['strom', 'stenar']];
+// liv/antal/bett = krypen jämfört med lagret de hämtas från, kort = uppgraderingar man börjar med, per steg
+export const GANG = {
+  liv: [0.42, 0.55], antal: [0.62, 0.72], bett: [0.7, 0.85], kort: 10, bonus: 160,
+  falna: 16, svagast: 0.38,                       // mörkret: sekunder från fullt sken till det svagaste
+  strom: 21, stromByte: 7, stromVarsel: 1.5,       // vattnet: bildpunkter/s, hur ofta den vänder
+  avstand: [130, 185], kranTid: 2.4, kranRadie: 20, kistaAvstand: [190, 270], kistTid: [85, 110], kistRing: 9,
+  vagPaus: 1.6, vagTid: 15, vagAntal: [12, 3],     // svärmen: första vågens kryp och hur många fler per våg
+};
+
+// ---------- Fossilhyddan: bitar från vakter och sidogångar, monteras för glimmer, varsin bestående förmåga ----------
+export const FOSSIL_LAS = 'svit2';
+export const FOSSIL = {
+  ammonit: { namn: ['Ammonite', 'Ammonit'], text: ['+5% health.', '+5 % hälsa.'], bitar: 2, kost: 100 },
+  trilobit: { namn: ['Trilobite', 'Trilobit'], text: ['Take 4% less damage.', 'Tål 4 % mer.'], bitar: 3, kost: 200 },
+  fjader: { namn: ['Ancient Feather', 'Urfågelns fjäder'], text: ['+3% speed.', '+3 % fart.'], bitar: 3, kost: 350 },
+  mygga: { namn: ['Amber Fly', 'Bärnstensflugan'], text: ['+5% glimmer.', '+5 % glimmer.'], bitar: 4, kost: 550 },
+  tand: { namn: ['Shark Tooth', 'Hajtanden'], text: ['+4% damage.', '+4 % skada.'], bitar: 4, kost: 800 },
+  ormbunke: { namn: ['Stone Fern', 'Stenbunken'], text: ['Heal 10% when a guardian falls.', 'Läk 10 % när en vakt faller.'], bitar: 4, kost: 1100 },
+  agg: { namn: ['Dino Egg', 'Dinoägget'], text: ['Beetles grow 50% faster.', 'Skalbaggar växer 50 % fortare.'], bitar: 4, kost: 1500 },
+  fisk: { namn: ['Stone Fish', 'Stenfisken'], text: ['Weapons are 3% faster.', 'Vapnen är 3 % snabbare.'], bitar: 5, kost: 2000 },
+  bete: { namn: ['Mammoth Tusk', 'Mammutbeten'], text: ['+8% damage to guardians.', '+8 % skada på vakter.'], bitar: 5, kost: 2600 },
+  drake: { namn: ['Little Dragon', 'Lilla draken'], text: ['Start every dive with a card.', 'Börja varje dykning med ett kort.'], bitar: 6, kost: 3300 },
+};
+// hur många bitar som hunnit bli tillgängliga efter n grävda dagar: en på dag 2 och 3, sedan två om dagen (gångarna öppnar dag 4)
+export const fossilTak = (n) => Math.max(0, n - 1) + Math.max(0, n - 3);
+
+// ---------- Molly (ryggsäcken efter varje vakt) och matsäcken före dykningen ----------
+export const MOLLY_LAS = 'svit2', MATSACK_LAS = 'svit5';
+export const MOLLY = {
+  soppa: { namn: ['Hot soup', 'Varm soppa'], text: ['Heals 40%', 'Läker 40 %'], lak: 0.4, kost: (l) => 40 + l * 22 },
+  kort: { namn: ['A card', 'Ett kort'], text: ['One more pick', 'Ett val till'], kost: (l) => 70 + l * 36 },
+};
+export const MATSACK = {
+  macka: { namn: ['Pepper Roll', 'Pepparmacka'], text: ['+15% damage', '+15 % skada'], skada: 1.15 },
+  paj: { namn: ['Berry Pie', 'Bärpaj'], text: ['+25% health', '+25 % hälsa'], liv: 1.25 },
+  te: { namn: ['Clover Tea', 'Klöverte'], text: ['+20% glimmer', '+20 % glimmer'], tur: 1.2 },
+};
+export const matsackKost = (start) => 60 + start * 30;
+
+// ---------- det som öppnas av grävda dagar och visas en gång i byn (efter en dykning) ----------
+export const DUK_LAS = 'svit23', STATY_LAS = 'svit24';
+export const DAGNYTT = [
+  { n: 2, sort: 'fossil', k: 'hydda' }, { n: 3, sort: 'bagge', k: 'skrapa', gammal: true }, { n: 4, sort: 'gang', k: 'mork' }, { n: 5, sort: 'mat', k: 'matsack' },
+  { n: 6, sort: 'vapen', k: 'rop' }, { n: 7, sort: 'gang', k: 'vatten' }, { n: 7, sort: 'bagge', k: 'pansar', gammal: true }, { n: 8, sort: 'bagge', k: 'prick' },
+  { n: 9, sort: 'egen', k: 'langa' }, { n: 10, sort: 'gang', k: 'kist' }, { n: 11, sort: 'vapen', k: 'bomb' }, { n: 12, sort: 'lampa', k: 'mane' },
+  { n: 13, sort: 'gang', k: 'svarm' }, { n: 14, sort: 'bagge', k: 'stjarnis', gammal: true }, { n: 15, sort: 'egen', k: 'blick' }, { n: 16, sort: 'gang2', k: 'mork' },
+  { n: 17, sort: 'bagge', k: 'tordis' }, { n: 18, sort: 'borr', k: 'ben' }, { n: 19, sort: 'gang2', k: 'vatten' }, { n: 20, sort: 'gang2', k: 'kist' },
+  { n: 21, sort: 'gang', k: 'bland' }, { n: 22, sort: 'gang2', k: 'svarm' }, { n: 23, sort: 'duk', k: 'duk' }, { n: 24, sort: 'staty', k: 'staty' },
 ];
 
 // ---------- dykningens tider (sekunder) ----------
