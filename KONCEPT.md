@@ -49,6 +49,49 @@ XP [=========-----]  NIV 6
 ## Progression
 Lagerkartan i byn visar alla tolv lager som ringar nedåt. Avklarade lager lyser, och nästa vakt syns som en siluett. Byn får nya stugor (smedja, svampbod, skalbaggsstall), som var och en låser upp nya uppgraderingar.
 
+## Balansplan (utbyggnaden 23 dec 2026, «expandera Burrowbright»)
+Mål: något nytt varje dag i 14 dagar, saker kvar dag 15–24, allt upplåst tidigast dag 21 (regelbunden spelare, tre pass om dagen).
+«Dag» är **grävda dagar** (`S.svit.bast`). En missad dag kostar inget, räkningen fortsätter där den var. Köp, vakter, startlager, reliker,
+skalbaggarnas steg och Krypboken kommer dessutom i spelarens egen takt ovanpå listan.
+
+| Dag | Det nya | Sort |
+|---|---|---|
+| 1 | Första dykningen, köket, svampboden, dagens dykning, smedjan och stallet | grunden |
+| 2 | **Fossilhyddan** öppnar i byn (två bitar om dagen att hitta), **Molly** säljer ur ryggsäcken efter varje vakt | att göra, stuga |
+| 3 | Skrapa (skalbagge), första fossilet kan bli klart | skalbagge, samling |
+| 4 | **Mörka gången**: lampan falnar, lysstenar tänder den | nytt sätt att dyka |
+| 5 | **Matsäcken**: välj mat före dykningen | att göra |
+| 6 | Mullvadsropet (vapen, utvecklas med Stort hjärta) | vapen |
+| 7 | **Översvämmade gången**: strömmen knuffar allt, stäng kranarna · Pansarn | nytt sätt att dyka, skalbagge |
+| 8 | Prick, nyckelpigan som läker | skalbagge |
+| 9 | Långa armar (större räckvidd på allt) | egenskap |
+| 10 | **Kistjakten**: kistor på tid, ingen vakt | nytt sätt att dyka |
+| 11 | Puffbomben (vapen, utvecklas med Långa armar) | vapen |
+| 12 | Månlampan | lampa |
+| 13 | **Svärmen**: håll ut mot vågor | nytt sätt att dyka |
+| 14 | Stjärnis | skalbagge |
+| 15 | Skarp blick (dubbel skada ibland) | egenskap |
+| 16 | **Mörka gången II** (fler stenar, starkare kryp) | att göra |
+| 17 | Tordis, tordyveln som rullar en kula | skalbagge |
+| 18 | Benborren (nytt borrträd, fem steg) | borr |
+| 19 | **Översvämmade gången II** | att göra |
+| 20 | **Kistjakten II** | att göra |
+| 21 | **Blandgången**: två gångars regler på en gång, ny blandning varje dag | att göra |
+| 22 | **Svärmen II**, sista fossilet kan bli klart | att göra, samling |
+| 23 | Guldhalsduken | utseende |
+| 24 | Statyn av Pim på ängen | byn |
+
+**Efter dag 24:** Blandgången byts varje dag, Djupet fortsätter under lager 12, dagens dykning och topplistan.
+
+**Fossilen:** tio stycken, 40 bitar. En bit per slagen vakt eller klarad gång, högst så många som dagarna räcker till (dag 2: 1, sedan 2 om dagen).
+Bitar man inte hann med ligger kvar till nästa gång. Ett färdigt fossil monteras för glimmer och ger en liten bestående förmåga.
+
+**Sidogångarna** tar 1–2 minuter. Första segern per gång och dag ger en bonus. Krypens nivå följer spelarens djupaste startlager.
+Faller Pim behåller den 60 % av fyndet, precis som i en vanlig dykning.
+
+**Köptakten:** Matsäcken (före dykningen), Molly (efter varje vakt) och fossilmonteringen ger små köp mellan de stora i köket, så att glimret
+alltid går att använda. Inga nya köp i App Store och inga ändrade priser.
+
 ## Skäl att komma tillbaka
 - Dagens dykning har en fast seed och samma lager för alla, med veckotopplista.
 - Svampboden i byn odlar glimmer medan man är borta, med ett synligt tak.
