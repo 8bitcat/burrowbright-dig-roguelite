@@ -2,7 +2,9 @@
 // vidare först när spelaren trycker på just den; resten av skärmen är nedtonad och knappen lyser. Bara steg som enbart
 // förklarar har «OK». Guiden kan hoppas över och startas om från inställningarna (Så spelar man).
 import { g, V, PAL, rect, panel, stycke, knapp, nyaZonerMed, baraZon, wrap, LINE } from './skarm.js';
-import { S, spara, kostKok, bodInne } from './lager.js';
+import { S, spara, gangarOppna, fossilAttMontera, matsackOppen } from './lager.js';
+import { FOSSIL } from './data.js';
+import { D, mollyPris } from './dyk.js';
 import { T } from './sprak.js';
 
 // m1: förberedelsen är inget eget steg längre; den visas först när det finns något att välja och förklarar sig själv.
@@ -14,6 +16,19 @@ const STEG = [
   { id: 'kok', var: 'byn', zon: 'stuga_kok', text: ['Back home! Spend glimmer in Granny\'s Kitchen on upgrades that last for every dive.', 'Hemma igen! Använd glimret i Mormors kök till förbättringar som gäller i varje dykning.'] },
   { id: 'bod', var: 'byn', zon: 'stuga_bod', text: ['The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!', 'Svampboden odlar glimmer medan du är borta. Tryck på den. Tryck på Skörda för att ta glimret. Gräv sedan igen och kom djupare!'] },
 ];
+
+// engångstips för det som öppnas senare (en gång var, går att hoppa över). Pekar tipset på en knapp går det vidare när den trycks.
+const TIPS = [
+  { id: 'molly', var: 'djup', zon: 'molly_', ok: true, om: () => D.molly && !D.molly.kopt && (D.fynd >= mollyPris('kort') || (D.fynd >= mollyPris('soppa') && D.pim.hp < D.pim.max)), text: ['This is Molly! She sells hot soup or an extra card for glimmer from this dive.', 'Det här är Molly! Hon säljer varm soppa eller ett extra kort för glimmer från den här dykningen.'] },
+  { id: 'gang', var: 'byn', zon: 'gangar', om: () => gangarOppna().length > 0, text: ['A side tunnel has opened! It has its own rules. Tap here to see it.', 'En sidogång har öppnat! Den har egna regler. Tryck här för att se den.'] },
+  { id: 'gang2', var: 'gangar', zon: 'gang_', om: () => true, text: ['No guardian here, just a task. Tap Enter to try it!', 'Här finns ingen vakt, bara ett uppdrag. Tryck på Gå in och prova!'] },
+  { id: 'fossil', var: 'byn', zon: 'stuga_fossil', om: () => fossilAttMontera().some((k) => FOSSIL[k].kost <= S.glimmer), text: ['You have found every piece of a fossil! Tap the Fossil Hut.', 'Du har hittat alla bitar till ett fossil! Tryck på Fossilhyddan.'] },
+  { id: 'fossil2', var: 'fossil', zon: 'montera', om: () => fossilAttMontera().some((k) => FOSSIL[k].kost <= S.glimmer), text: ['Tap here to put it together. Pim gets its skill for good.', 'Tryck här för att sätta ihop det. Pim får dess förmåga för alltid.'] },
+  { id: 'mat', var: 'forbered', zon: 'mat_', ok: true, om: () => matsackOppen() && !S.matsack, text: ['New! Pack one treat for the next dive. It costs a little glimmer.', 'Nytt! Packa en rätt till nästa dykning. Den kostar lite glimmer.'] },
+];
+let tips = null;   // tipset som visas just nu
+const tipsKlart = (id) => { S.sett['tips_' + id] = true; tips = null; spara(); H.st8?.('tips_' + id); };
+export const tipsVisas = () => tips?.id || null;
 
 let H = {};
 export const guideHandlingar = (h) => { H = h; };
@@ -32,6 +47,7 @@ export function startaOm() { S.guide = { steg: 0, klar: false }; spara(); }
 
 // spelaren tryckte på en yta (main.js anropar för varje träff)
 export function guideTryck(id) {
+  if (tips && tips.zon && id.startsWith(tips.zon)) { tipsKlart(tips.id); return; }
   if (!guideAktiv()) return;
   const s = nu();
   if (s.zon && id.startsWith(s.zon) && (!s.om || s.om())) nasta();
@@ -48,12 +64,13 @@ export function guideHandelse(h) {
 
 // ritas sist i varje bildruta. ctx = { var: 'byn'|'dyk', ruta: namn eller null, data }
 export function ritaGuide(ctx, t) {
-  if (!guideAktiv()) return;
-  const s = nu();
   const plats = ctx.ruta || ctx.var;
+  tips = guideAktiv() ? null : TIPS.find((x) => x.var === plats && !S.sett['tips_' + x.id] && x.om() && nyaZonerMed(x.zon).length) || null;
+  if (!guideAktiv() && !tips) return;
+  const s = tips || nu();
   if (s.var !== plats) { if (!(s.var === 'stuga' && ctx.ruta === 'stuga')) return; }
   if (s.var === 'stuga' && ctx.data?.k !== (s.id === 'kop' ? 'kok' : 'bod')) return;
-  const villkor = !s.om || s.om();
+  const villkor = tips || !s.om || s.om();
   const lista = s.zon && villkor ? nyaZonerMed(s.zon) : [];
   const z = lista.length ? lista.reduce((a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; }) : null;
   const visaOk = s.ok || (s.zon && !villkor) || (s.zon && !z);
@@ -88,6 +105,6 @@ export function ritaGuide(ctx, t) {
   if (z) baraZon(lista, null);
   else if (!s.fri) baraZon(null, null);
   // hoppa över och OK ligger överst
-  knapp('guide_hoppa', bx + bw - 64, by + bh - 4, 58, 14, T(['Skip guide', 'Hoppa över']), () => hoppaOver(), { farg: 'tra', nyp: 6 });
-  if (visaOk) knapp('guide_ok', bx + 10, by + bh - 28, 60, 18, 'OK', () => nasta(), { farg: 'gul' });
+  knapp('guide_hoppa', bx + bw - 64, by + bh - 4, 58, 14, T(['Skip guide', 'Hoppa över']), () => (tips ? tipsKlart(tips.id) : hoppaOver()), { farg: 'tra', nyp: 6 });
+  if (visaOk) knapp('guide_ok', bx + 10, by + bh - 28, 60, 18, 'OK', () => (tips ? tipsKlart(tips.id) : nasta()), { farg: 'gul' });
 }

@@ -3,10 +3,10 @@
 // importerar varandra i cirkel.
 import { g, V, PAL, rect, px, panel, band, knapp, knappRita, zon, skriv, stycke, textW, wrap, LINE, stapel, prick, pek, zonAntal, klippZoner, kort, fack } from './skarm.js';
 import * as RT from './ritning.js';
-import { S, spara, ager, kostStuga, kostKok, kostBorr, byggStuga, kopKok, kopBorr, uppdragIdag, uppdragTa, UPPDRAG, UPPDRAG_GLIMMER, bokTa, BOK_STEG, BOK_GLIMMER, baggSteg, BAGG_STEG, harRelik, bodInne, bodTak, bodTakt, bodSkorda, bodFullTid, harBorr, harLampa, harBagge, startlager, gavaKlar, taGava, svitNu, svitBonus, idag, upplast } from './lager.js';
-import { STUGOR, KOK, BORRAR, BORRSTEG, LAMPOR, BAGGAR, VAPEN, EGEN, KOP, KOPORDNING, GAVOR, LAGER, MILJO, ANTAL_LAGER, STARTLAGER, FIENDE, VAKT, EVO, RELIKER, lagerInfo, lagerLon, gratisKort } from './data.js';
+import { S, spara, ager, kostStuga, kostKok, kostBorr, byggStuga, kopKok, kopBorr, uppdragIdag, uppdragTa, UPPDRAG, UPPDRAG_GLIMMER, bokTa, BOK_STEG, BOK_GLIMMER, baggSteg, BAGG_STEG, harRelik, bodInne, bodTak, bodTakt, bodSkorda, bodFullTid, harBorr, harLampa, harBagge, startlager, gavaKlar, taGava, svitNu, svitBonus, idag, lasDag, gangOppen, gangSteg2, gangKlarIdag, gangRegler, gangBonus, gangarOppna, FOSSILER, fossilOppen, fossilKvar, fossilLage, fossilNu, harFossil, fossilAttMontera, monteraFossil, matsackOppen, kostMat, kopMat } from './lager.js';
+import { STUGOR, KOK, BORRAR, BORRSTEG, LAMPOR, BAGGAR, VAPEN, EGEN, KOP, KOPORDNING, GAVOR, LAGER, MILJO, ANTAL_LAGER, STARTLAGER, FIENDE, VAKT, EVO, RELIKER, GANGAR, FOSSIL, MOLLY, MATSACK, lagerInfo, lagerLon, gratisKort } from './data.js';
 import { pengar } from './shop.js';
-import { D, valj, valjBasta, dagensOrdning, dagNr, miljoFor, evoMojlig } from './dyk.js';
+import { D, valj, valjBasta, dagensOrdning, dagNr, miljoFor, evoMojlig, mollyPris, kopMolly } from './dyk.js';
 import { T, tal, tid, SPRAKLISTA, SPRAK, sprakNamn, bytSprak } from './sprak.js';
 
 export const R = { namn: null, data: null, ko: [], t0: 0 };
@@ -88,7 +88,8 @@ const RUTA = {
     const ny = !S.sett.forbered, sl = startlager();
     if (!sl.includes(S.val.start)) S.val.start = 1;
     const gratis = gratisKort(S.val.start);
-    const r = ram(236, 270 + (ny ? 12 : 0) + (gratis ? 11 : 0), T(['Get ready', 'Gör dig redo']));
+    const mat = matsackOppen();
+    const r = ram(236, 270 + (ny ? 12 : 0) + (gratis ? 11 : 0) + (mat ? 50 : 0), T(['Get ready', 'Gör dig redo']));
     let y = r.iy;
     if (ny) { skriv(T(['New! Pick drill, lamp and beetle here.', 'Nytt! Välj borr, lampa och skalbagge här.']), V.W / 2, y, { align: 'c', color: PAL.rod2 }); y += 12; }
     skriv(T(['Start at layer', 'Börja på lager']), r.ix, y, { color: ink2 });
@@ -121,6 +122,28 @@ const RUTA = {
         knapp('fram_' + k, r.ix + r.iw - 22, y + 13, 20, 18, '>', () => { S.val[k] = lista[(i + 1) % lista.length]; spara(); }, { farg: 'tra' });
       }
       y += 48;
+    }
+    if (mat) {   // matsäcken: en rätt till nästa dykning, för glimmer
+      const c = kostMat(), vald = S.matsack;
+      rad(r.ix - 2, y, r.iw + 4, 46);
+      skriv(T(['Lunch box, one dive', 'Matsäck, en dykning']), r.ix + 2, y + 3, { color: ink2 });
+      if (vald) {
+        fack(r.ix + 2, y + 18); g.drawImage(RT.ikon(vald), r.ix + 3, y + 19);
+        skriv(T(MATSACK[vald].namn), r.ix + 22, y + 17, { color: ink }); skriv(T(MATSACK[vald].text), r.ix + 22, y + 29, { color: ink2 });
+        g.drawImage(RT.ikon('bock'), r.ix + r.iw - 16, y + 20);
+      } else {
+        g.drawImage(RT.ikon('glimmer'), r.ix + r.iw - 16 - textW(tal(c)), y - 1); skriv(tal(c), r.ix + r.iw - 1, y + 3, { align: 'r', color: S.glimmer >= c ? PAL.gul3 : PAL.rod2 });
+        const bw = Math.floor((r.iw - 4) / 3);
+        Object.keys(MATSACK).forEach((k, i) => {
+          const x = r.ix + i * (bw + 2), id = 'mat_' + k, nere = pek.ner && pek.zon?.id === id, yy = y + 14 + (nere ? 2 : 0);
+          knappRita(x, y + 14, bw, 30, '', { farg: S.glimmer >= c ? 'gron' : 'gra', nere });
+          g.drawImage(RT.ikon(k), Math.round(x + bw / 2 - 7), yy + 2);
+          const s = T(MATSACK[k].text), del = textW(s) > bw - 2 ? s.split(' ')[0] : s;
+          skriv(del, x + bw / 2, yy + 18, { align: 'c', color: PAL.vit, shadow: 'rgba(0,0,0,0.3)' });
+          zon(id, x, y + 14, bw, 30, () => { if (kopMat(k)) H.kopt?.('matsack_' + k); else saknas(c, 'matsack'); }, { ljud: null, nyp: 1 });
+        });
+      }
+      y += 50;
     }
     knapp('dyk_start', r.ix, r.y + r.h - 40, r.iw, 28, T(['DIG!', 'GRÄV!']), () => { S.sett.forbered = true; spara(); stang(); H.dyk?.({ lager: S.val.start }); }, { farg: 'gul', ljud: 'grav' });
   },
@@ -158,7 +181,7 @@ const RUTA = {
   djup(d) {
     // m7: vad det ger att gå djupare, vad det kostar att falla, och nästa vakts siluett. s4: efter lager 12 öppnas Djupet.
     const L = d.lager, karnan = L >= ANTAL_LAGER, slutDagens = karnan && D.dagens, nasta = L + 1;
-    const r = ram(230, slutDagens ? 150 : 196, T(['Guardian defeated!', 'Vakten besegrad!']), { stang: false, typ: 'jord' });
+    const r = ram(230, (slutDagens ? 150 : 196) + (D.molly && !slutDagens ? 62 : 0), T(['Guardian defeated!', 'Vakten besegrad!']), { stang: false, typ: 'jord' });
     let y = r.iy + 2;
     y += stycke(L === ANTAL_LAGER ? T(['You reached the glowing core! Pim is the bravest digger in Burrowbright.', 'Du nådde den glödande kärnan! Pim är den modigaste grävaren i Burrowbright.']) : T(['Layer {0} is safe. Dig deeper for more glimmer, or head home with what you found.', 'Lager {0} är tryggt. Gräv djupare efter mer glimmer, eller vänd hem med fynden.'], L), r.ix, y, r.iw, { color: PAL.vit1 }) + 4;
     if (!slutDagens) {
@@ -169,6 +192,21 @@ const RUTA = {
       skriv(T(['If Pim falls you keep {0}%', 'Faller Pim behåller du {0} %'], harRelik('hem') ? 70 : 60), r.ix, y + 22, { color: PAL.rod0 });
       skriv(nasta > ANTAL_LAGER ? T(['Critters 12% stronger', 'Krypen 12 % starkare']) : T(['Next guardian: {0}', 'Nästa vakt: {0}'], S.djupast >= nasta ? T(lagerInfo(nasta).vakt) : '???'), r.ix, y + 33, { color: PAL.vit2 });
     }
+    if (D.molly && !slutDagens) {   // Molly med ryggsäcken: en sak efter varje vakt, för glimmer ur dykningens fynd
+      const my = r.y + r.h - 128, kopt = D.molly.kopt, bw = Math.floor((r.iw - 48) / 2);
+      kort(r.ix - 2, my, r.iw + 4, 58, PAL.jord4, PAL.jord3, PAL.kontur, PAL.natt);
+      g.drawImage(RT.molly(Math.floor(performance.now() / 450) % 2), r.ix, my + 24);
+      skriv(kopt ? T(['Molly: Good luck, dear!', 'Molly: Lycka till, vännen!']) : T(['Molly: Pick one!', 'Molly: Ta en sak!']), r.ix + 4, my + 5, { color: PAL.gul0 });
+      ['soppa', 'kort'].forEach((k, i) => {
+        const c = mollyPris(k), x = r.ix + 44 + i * (bw + 2), id = 'molly_' + k, nere = pek.ner && pek.zon?.id === id, gar = !kopt && D.fynd >= c && !(k === 'soppa' && D.pim.hp >= D.pim.max), yy = my + 17 + (nere && gar ? 2 : 0);
+        knappRita(x, my + 17, bw, 37, '', { farg: gar ? 'gron' : 'gra', nere: nere && gar });
+        g.drawImage(RT.ikon(kopt === k ? 'bock' : k), x + 4, yy + 3);
+        if (!kopt) { skriv(tal(c), x + bw - 4, yy + 7, { align: 'r', color: PAL.gul0, shadow: 'rgba(0,0,0,0.3)' }); }
+        const s = T(MOLLY[k].text), s2 = textW(s) <= bw - 2 ? s : T(MOLLY[k].namn);
+        skriv(s2, x + bw / 2, yy + 22, { align: 'c', color: PAL.vit, shadow: 'rgba(0,0,0,0.3)' });
+        zon(id, x, my + 17, bw, 37, () => { if (gar && kopMolly(k)) H.mollyKopt?.(k); else if (!kopt) H.mollyNej?.(k); }, { ljud: null, nyp: 1 });
+      });
+    }
     const by = r.y + r.h - 64;
     if (!slutDagens) knapp('djupare', r.ix, by, r.iw, 26, nasta > ANTAL_LAGER ? T(['Into the Deep: layer {0}', 'In i Djupet: lager {0}'], nasta) : T(['Dig deeper: layer {0}', 'Gräv djupare: lager {0}'], nasta), () => { stang(); H.djupare?.(); }, { farg: 'gul', ljud: 'grav' });
     knapp('hem', r.ix, by + 30, r.iw, 24, T(['Head home with {0} glimmer', 'Vänd hem med {0} glimmer'], tal(D.fynd * (karnan ? 1.5 : 1))), () => { stang(); H.hem?.(true, karnan); }, { farg: karnan ? 'gul' : 'tra' });
@@ -177,14 +215,14 @@ const RUTA = {
   // ===== resultatet =====
   slut(d, t) {
     const res = d.res || {};
-    const titel = res.karnan ? T(['The core!', 'Kärnan!']) : res.hemma ? T(['Home again!', 'Hemma igen!']) : T(['Pim fled home', 'Pim flydde hem']);
+    const GG = res.gang, titel = GG && res.hemma ? (GG.vann ? T(['Tunnel cleared!', 'Gången klar!']) : T(["Time's up!", 'Tiden är slut!'])) : res.karnan ? T(['The core!', 'Kärnan!']) : res.hemma ? T(['Home again!', 'Hemma igen!']) : T(['Pim fled home', 'Pim flydde hem']);
     const rad3 = radMed(), kan = rad3.filter((x) => x.c <= S.glimmer).slice(0, 3);
     const tips = !res.hemma ? fallTips() : null, nyheter = d.nyheter || [];
     const r = ram(232, 130 + (res.hemma ? 0 : 38) + (kan.length ? 14 + kan.length * 24 : 14) + nyheter.length * 11 + (d.rekord ? 14 : 0), titel, { stang: false });
     let y = r.iy + 2;
     if (!res.hemma) y += stycke(T(['The critters got too close, so Pim scurried home and dropped some glimmer on the way.', 'Krypen kom för nära, så Pim skuttade hem och tappade lite glimmer på vägen.']), r.ix, y, r.iw, { color: ink2 }) + 2;
     const rader = [
-      [T(['Deepest layer', 'Djupaste lager']), String(res.lager)],
+      GG ? [T(GANGAR[GG.typ].namn) + (GG.steg === 2 ? ' II' : ''), `${GG.n}/${GG.mal}`] : [T(['Deepest layer', 'Djupaste lager']), String(res.lager)],
       [T(['Time', 'Tid']), tid(res.tid)],
       [T(['Critters', 'Kryp']), tal(res.kryp)],
     ];
@@ -213,7 +251,7 @@ const RUTA = {
       }
     } else if (rad3.length) { const n = rad3[0]; skriv(T(['Next: {0} for {1} glimmer', 'Nästa: {0} för {1} glimmer'], n.namn, tal(n.c)), V.W / 2, y, { align: 'c', color: ink2 }); y += 14; }
     const bw = Math.floor(r.iw / 2) - 2;
-    knapp('grav_igen', r.ix, r.y + r.h - 38, bw, 28, T(['Dig again', 'Gräv igen']), () => { stang(); H.gravIgen?.(); }, { farg: 'gul', ljud: 'grav' });
+    knapp('grav_igen', r.ix, r.y + r.h - 38, bw, 28, GG ? T(['Tunnels', 'Sidogångar']) : T(['Dig again', 'Gräv igen']), () => { stang(); H.gravIgen?.(GG ? 'gangar' : 'forbered'); }, { farg: 'gul', ljud: 'grav' });
     knapp('tillbyn', r.ix + bw + 4, r.y + r.h - 38, bw, 28, T(['Village', 'Till byn']), () => { stang(); H.tillByn?.(); }, { farg: 'tra' });
   },
 
@@ -301,7 +339,7 @@ const RUTA = {
     g.drawImage(RT.ikon('svit'), r.ix, y - 2);
     skriv(T(['{0} days dug: +{1}% on gifts', '{0} grävda dagar: +{1} % på gåvorna'], sv, Math.round(svitBonus() * 100)), r.ix + 16, y + 1, { color: ink });
     y += 13;
-    const nasta = [3, 7, 14].find((n) => S.svit.bast < n);
+    const nasta = Object.values(BAGGAR).map((b) => lasDag(b.las)).filter((n) => n > S.svit.bast).sort((a, b) => a - b)[0];
     if (nasta) stycke(T(['A new beetle friend joins after {0} days of digging. A missed day costs nothing.', 'En ny skalbaggsvän kommer efter {0} grävda dagar. En missad dag kostar inget.'], nasta), r.ix, y, r.iw, { color: ink2 });
     knapp('ta_gava', r.ix, r.y + r.h - 36, r.iw, 26, klar ? T(['Open gift', 'Öppna gåvan']) : T(['Come back tomorrow', 'Kom tillbaka i morgon']), () => { if (!klar) return; const res = taGava(); if (res) { H.gava?.(res); } }, { farg: klar ? 'rod' : 'gra', av: !klar, ljud: null });
   },
@@ -328,7 +366,64 @@ const RUTA = {
     }
     const y = r.iy + ANTAL_LAGER * rh + 2;
     const yy = y + stycke(S.djupast > ANTAL_LAGER ? T(['The Deep: your best is layer {0}.', 'Djupet: ditt bästa är lager {0}.'], S.djupast) : T(['Beat a guardian to light up its layer. Beating layers 3, 6 and 9 lets you start deeper.', 'Besegra en vakt så tänds lagret. Klarar du lager 3, 6 och 9 kan du börja djupare.']), r.ix, y, r.iw, { color: ink2, align: 'c' });
-    knapp('bok', r.ix, Math.max(yy + 2, r.y + r.h - 34), r.iw, 24, T(['Critter Book', 'Krypboken']), () => ovanpa('bok'), { farg: 'tra', ikon: RT.ikon('bok') });
+    const tunnlar = gangarOppna().length > 0, kb = tunnlar ? Math.floor(r.iw / 2) - 2 : r.iw;
+    if (tunnlar) knapp('k_gangar', r.ix + kb + 4, Math.max(yy + 2, r.y + r.h - 34), kb, 24, T(['Tunnels', 'Sidogångar']), () => ovanpa('gangar'), { farg: 'lila' });
+    knapp('bok', r.ix, Math.max(yy + 2, r.y + r.h - 34), kb, 24, T(['Critter Book', 'Krypboken']), () => ovanpa('bok'), { farg: 'tra', ikon: tunnlar ? null : RT.ikon('bok') });
+  },
+
+  // ===== sidogångarna =====
+  gangar(d, t) {
+    const ks = Object.keys(GANGAR), rh = 74, total = 26 + ks.length * rh;
+    const r = ram(240, Math.min(V.H - V.top - V.bot - 24, total + 22), T(['Side tunnels', 'Sidogångarna']), { bandFarg: PAL.kri3 });
+    const R2 = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 22, total);
+    let y = r.iy + R2.dy;
+    y += stycke(T(['The first win in each tunnel every day gives a bonus. All loot is yours to keep.', 'Dagens första seger i varje gång ger en bonus. Allt du hittar får du behålla.']), r.ix, y, r.iw - 14, { color: ink2 }) + 4;
+    for (const k of ks) {
+      const G = GANGAR[k], ok = gangOppen(k), klar = gangKlarIdag(k), steg2 = ok && gangSteg2(k), q = ok ? gangRegler(k, 1) : null;
+      rad(r.ix - 2, y, r.iw + 4, rh - 4, !ok);
+      fack(r.ix + 2, y + 6, ok ? 'tra' : 'pap'); g.drawImage(RT.ikon(ok ? 'g_' + k : 'las'), r.ix + 3, y + 7);
+      skriv(ok ? T(G.namn) : '???', r.ix + 23, y + 4, { color: ok ? ink : PAL.pap4 });
+      if (!ok) { skriv(T(['Opens after {0} days dug', 'Öppnar efter {0} grävda dagar'], lasDag(G.las)), r.ix + 23, y + 16, { color: PAL.pap4 }); y += rh; continue; }
+      let ty = y + 15;
+      if (G.bland) { const b2 = Object.values(GANGAR).find((x) => x.uppdrag === q.uppdrag); skriv((q.mork ? T(GANGAR.mork.namn) : T(GANGAR.vatten.namn)) + ' +', r.ix + 23, ty, { color: ink2 }); skriv(T(b2.namn), r.ix + 23, ty + 10, { color: ink2 }); }
+      else stycke(T(G.text), r.ix + 23, ty, r.iw - 26, { color: ink2 });
+      const by = y + rh - 33;
+      if (klar) { g.drawImage(RT.ikon('bock'), r.ix + 1, by + 5); }
+      else { g.drawImage(RT.ikon('glimmer'), r.ix, by + 5); skriv(`+${tal(gangBonus(1))}`, r.ix + 15, by + 9, { color: PAL.gul3 }); }
+      const bw = steg2 ? 56 : 84;
+      if (steg2) knapp('gang2_' + k, r.ix + r.iw - bw, by, bw, 24, T(['Level {0}', 'Nivå {0}'], 'II'), () => { stang(); H.dyk?.({ gang: k, steg: 2 }); }, { farg: 'lila', ljud: 'grav' });
+      knapp('gang_' + k, r.ix + r.iw - bw * (steg2 ? 2 : 1) - (steg2 ? 3 : 0), by, bw, 24, steg2 ? T(['Level {0}', 'Nivå {0}'], 'I') : T(['Enter', 'Gå in']), () => { stang(); H.dyk?.({ gang: k, steg: 1 }); }, { farg: klar ? 'tra' : 'gul', ljud: 'grav' });
+      y += rh;
+    }
+    rullaSlut(R2);
+  },
+  // ===== Fossilhyddan =====
+  fossil(d, t) {
+    const att = fossilAttMontera(), nu = fossilNu();
+    if (!d.k || (d.satt && harFossil(d.k))) { d.k = att[0] || nu || FOSSILER[0]; d.satt = false; }
+    const r = ram(240, 226, T(['Fossil Hut', 'Fossilhyddan']));
+    const kw = Math.floor(r.iw / 5), kh = 34;
+    FOSSILER.forEach((k, i) => {   // montrarna: tryck på en för att se den nedanför
+      const l = fossilLage(k), x = r.ix + (i % 5) * kw, y = r.iy + 2 + Math.floor(i / 5) * (kh + 2), vald = d.k === k;
+      kort(x, y, kw - 2, kh, vald ? PAL.gul0 : l.monterad ? PAL.pap0 : PAL.pap1, PAL.vit, vald ? PAL.gul3 : PAL.pap4, PAL.pap3);
+      g.drawImage(RT.fossil(k, l.har, l.av), Math.round(x + (kw - 2) / 2 - 15), y + 4);
+      if (l.monterad) g.drawImage(RT.ikon('bock'), x + kw - 15, y + 21);
+      else if (l.hel) prick(x + kw - 7, y + 4);
+      zon('fossil_' + k, x, y, kw - 2, kh, () => { d.k = k; }, { nyp: 1 });
+    });
+    let y = r.iy + 2 * (kh + 2) + 6;
+    const k = d.k, l = fossilLage(k), F = FOSSIL[k], kand = l.har > 0;
+    rad(r.ix - 2, y, r.iw + 4, 92);
+    skriv(kand ? T(F.namn) : '???', V.W / 2, y + 5, { align: 'c', color: ink });
+    skriv(T(F.text), V.W / 2, y + 17, { align: 'c', color: l.monterad ? PAL.gras3 : ink2 });
+    for (let i = 0; i < l.av; i++) { const X = Math.round(V.W / 2 - l.av * 7 + i * 14); g.globalAlpha = i < l.har ? 1 : 0.25; g.drawImage(RT.fossilbit(0), X, y + 29); g.globalAlpha = 1; }
+    skriv(T(['{0} of {1} pieces', '{0} av {1} bitar'], l.har, l.av), V.W / 2, y + 43, { align: 'c', color: ink2 });
+    if (l.monterad) skriv(T(['On display! Pim has this skill now.', 'Monterad! Pim har förmågan nu.']), V.W / 2, y + 68, { align: 'c', color: PAL.gras3 });
+    else if (l.hel) knapp('montera', r.ix + 20, y + 56, r.iw - 40, 28, T(['Assemble for {0}', 'Montera för {0}'], tal(F.kost)), () => { if (monteraFossil(k)) { d.satt = false; H.monterat?.(k); } else saknas(F.kost, 'fossil'); }, { farg: S.glimmer >= F.kost ? 'gron' : 'gra', ikon: RT.ikon('glimmer'), ljud: null });
+    else stycke(T(['Guardians and side tunnels hide the pieces.', 'Vakter och sidogångar gömmer bitarna.']), r.ix + 4, y + 60, r.iw - 8, { align: 'c', color: PAL.pap4 });
+    y += 97;
+    const kvar = fossilKvar();
+    stycke(!nu ? T(['Every fossil is found!', 'Alla fossil är hittade!']) : kvar ? T(['Pieces to find right now: {0}', 'Bitar att hitta just nu: {0}'], kvar) : T(['No more pieces today. Dig tomorrow for new ones!', 'Inga fler bitar i dag. Gräv i morgon så finns nya!']), r.ix, y, r.iw, { align: 'c', color: ink2 });
   },
 
   // ===== kompisar =====
@@ -559,12 +654,21 @@ const RUTA = {
   },
   // ===== belöning och information =====
   beloning(d, t) {
-    const r = ram(210, 140, d.titel || T(['Reward!', 'Belöning!']), { stang: false, bandFarg: PAL.gul2 });
+    const ikH = (d.bild || RT.ikon(d.ikon || 'glimmer')).height;
+    const r = ram(210, Math.max(140, 14 + ikH + 8 + wrap(d.text || '', 190).length * LINE + 40), d.titel || T(['Reward!', 'Belöning!']), { stang: false, bandFarg: PAL.gul2 });
     const ik = d.bild || RT.ikon(d.ikon || 'glimmer');
     g.drawImage(ik, Math.round(V.W / 2 - ik.width / 2), r.iy + 2);
     stycke(d.text || '', r.ix, r.iy + ik.height + 8, r.iw, { color: ink, align: 'c' });
     for (let i = 0; i < 24; i++) { const a = ((t * 0.5 + i * 0.37) % 1), x = Math.round(V.W / 2 + Math.sin(i * 2.3) * (40 + a * 70)), y = Math.round(r.y + a * 90 - 20); px(x, y, ['#f6d050', '#e8563f', '#4fc3e8', '#a8d65a'][i % 4]); px(x + 1, y, ['#f6d050', '#e8563f', '#4fc3e8', '#a8d65a'][i % 4]); }
     knapp('ok_bel', r.ix + 30, r.y + r.h - 30, r.iw - 60, 20, T(['Nice!', 'Toppen!']), () => stang(), { farg: 'gul' });
+  },
+  // flera nyheter på en gång (den som grävt länge och uppdaterar)
+  nyheter(d) {
+    const l = d.lista || [], total = l.length * 22, r = ram(226, Math.min(V.H - V.top - V.bot - 24, 66 + total), T(["What's new in the cave", 'Nytt i grottan']), { stang: false, bandFarg: PAL.gul2 });
+    const R2 = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 54, total);
+    l.forEach((x, i) => { const y = r.iy + R2.dy + i * 22; rad(r.ix - 2, y, r.iw + 4, 20); const b = x.bild.width > 18 ? RT.ikon(x.bild.width === 30 ? 'fossil' : 'duk') : x.bild; g.drawImage(b, Math.round(r.ix + 9 - b.width / 2), Math.round(y + 10 - b.height / 2)); skriv(x.namn, r.ix + 22, y + 6, { color: ink }); });
+    rullaSlut(R2);
+    knapp('ok_ny', r.ix + 30, r.y + r.h - 34, r.iw - 60, 24, T(['Nice!', 'Toppen!']), () => stang(), { farg: 'gul' });
   },
   info(d) {
     const r = ram(210, 120, d.titel || '', { stang: false });
@@ -656,21 +760,22 @@ function smedja() {
     } else if (b === 'kristall') {
       stycke(T(def.text), r.ix + 21, y + 15, r.iw - 88, { color: ink2 });
       knapp('borr_kop', r.ix + r.iw - 64, y + 26, 64, 18, H.pris?.('kristallborr') || KOP.kristallborr.usd, () => ovanpa('erbjudande', { k: 'kristallborr' }), { farg: 'rod' });
-    } else skriv(T(['Smithy level {0} needed', 'Kräver smedja nivå {0}'], def.las === 'smedja2' ? 2 : 3), r.ix + 21, y + 16, { color: PAL.pap4 });
+    } else if (lasDag(def.las)) skriv(T(['{0} days dug', '{0} grävda dagar'], lasDag(def.las)), r.ix + 21, y + 16, { color: PAL.pap4 });
+    else skriv(T(['Smithy level {0} needed', 'Kräver smedja nivå {0}'], def.las === 'smedja2' ? 2 : 3), r.ix + 21, y + 16, { color: PAL.pap4 });
     y += 52;
   }
 }
 function stall() {
   const lista = Object.keys(BAGGAR).filter((k) => k !== 'ingen');
   const r = ram(236, Math.min(V.H - V.top - V.bot - 24, 40 + lista.length * 44), T(STUGOR.stall.namn));
-  let y = r.iy;
-  const krav = { svit3: 3, svit7: 7, svit14: 14 };
+  const R2 = rulla(r.ix - 2, r.iy, r.iw + 4, r.h - 22, lista.length * 44);
+  let y = r.iy + R2.dy;
   for (const k of lista) {
     const def = BAGGAR[k], har = harBagge(k), vald = S.val.bagge === k;
     rad(r.ix - 2, y, r.iw + 4, 40, vald);
     fack(r.ix + 1, y + 6); if (har) g.drawImage(RT.bagge(k, Math.floor(performance.now() / 300) % 2), r.ix + 1, y + 8); else g.drawImage(RT.ikon('las'), r.ix + 2, y + 7);
     skriv(T(def.namn), r.ix + 21, y + 4, { color: ink });
-    skriv(har ? T(def.text) : k === 'glodis' ? T(['In the Digger\'s Crate', 'I Grävarlådan']) : T(['{0} days dug', '{0} grävda dagar'], krav[def.las] || 0), r.ix + 21, y + 17, { color: ink2 });
+    skriv(har ? T(def.text) : k === 'glodis' ? T(['In the Digger\'s Crate', 'I Grävarlådan']) : T(['{0} days dug', '{0} grävda dagar'], lasDag(def.las)), r.ix + 21, y + 17, { color: ink2 });
     if (har && !vald) knapp('bagge_' + k, r.ix + r.iw - 52, y + 7, 52, 18, T(['Bring', 'Ta med']), () => { S.val.bagge = k; spara(); }, { farg: 'tra' });
     else if (vald) skriv('✓', r.ix + r.iw - 10, y + 11, { color: PAL.gras3 });
     else if (k === 'glodis') knapp('bagge_kop', r.ix + r.iw - 52, y + 7, 52, 18, T(['Shop', 'Butik']), () => ovanpa('erbjudande', { k: 'gravarlada' }), { farg: 'rod' });
@@ -678,12 +783,14 @@ function stall() {
     if (har) { const st = baggSteg(k), xp = S.baggXp[k] || 0; pips(r.ix + 21, y + 28, st, 3, PAL.gras2); skriv(st < 3 ? T(['Stage {0} · {1} / {2} critters', 'Steg {0} · {1} / {2} kryp'], st, tal(xp), tal(BAGG_STEG[st])) : T(['Fully grown!', 'Fullvuxen!']), r.ix + 43, y + 28, { color: ink2 }); }
     y += 44;
   }
+  rullaSlut(R2);
 }
 // u2: de billigaste köken, stugorna och borrstegen (sorterade på pris)
 function radMed() {
   const ut = [];
   for (const k of Object.keys(KOK)) { const c = kostKok(k); if (c != null) ut.push({ id: 'kok_' + k, namn: T(KOK[k].namn), c, kop: () => kopKok(k), ev: 'kok_' + k }); }
   for (const k of Object.keys(STUGOR)) { const c = kostStuga(k); if (c) ut.push({ id: 'st_' + k, namn: S.stugor[k] ? T(['{0}: next level', '{0}: nästa nivå'], T(STUGOR[k].namn)) : T(STUGOR[k].namn), c, kop: () => byggStuga(k), ev: 'bygg_' + k }); }
+  for (const k of fossilOppen() ? fossilAttMontera() : []) ut.push({ id: 'fos_' + k, namn: T(['Assemble: {0}', 'Montera: {0}'], T(FOSSIL[k].namn)), c: FOSSIL[k].kost, kop: () => monteraFossil(k), ev: 'fossil_monterad' });
   const b = S.val.borr, cb = kostBorr(b);
   if (cb != null && harBorr(b) && S.stugor.smedja > 0) ut.push({ id: 'borr_' + b, namn: T(['Drill: {0}', 'Borr: {0}'], T(BORRSTEG[S.borrsteg[b]].namn)), c: cb, kop: () => kopBorr(b), ev: 'smedja_' + b });
   return ut.sort((a, c) => a.c - c.c);

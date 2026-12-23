@@ -409,7 +409,7 @@ function narmast(x, y, max) {
 }
 function traffa(m, s, o = {}) {
   if (m === D.vakt) { skadaVakt(e('blick') && rnd() < e('blick') * BLICK ? s * 2 : s); if (o.slow) m.slow = o.slow; if (o.bran) { m.bran = 2; m.branDps = o.bran; } return; }
-  if (e('blick') && rnd() < e('blick') * BLICK) { s *= 2; m.krit = 0.25; }
+  if (e('blick') && rnd() < e('blick') * BLICK) { s *= 2; D.fx.push({ krit: true, x: m.x, y: m.y - m.r, t: 0, max: 0.35 }); }
   if (o.kb) { const dx = m.x - D.pim.x, dy = m.y - D.pim.y, d = Math.hypot(dx, dy) || 1; m.kbx += (dx / d) * o.kb; m.kby += (dy / d) * o.kb; }
   if (o.slow) m.slow = o.slow;
   if (o.bran) { m.bran = 2; m.branDps = o.bran; }
@@ -684,6 +684,7 @@ function gangUppdatera(dt) {
   }
   G.narmast = b;
   if (G.saker.length > 8) G.saker = G.saker.filter((s) => !s.klar);
+  if (G.uppdrag !== 'kistor' && D.total > GANG.maxTid[G.steg - 1]) return gangKlar(false);
   if (G.uppdrag === 'kistor') { G.tid -= dt; if (G.tid <= 0) { G.tid = 0; gangKlar(false); } }
   if (G.uppdrag === 'vagor') {
     G.vagT -= dt;

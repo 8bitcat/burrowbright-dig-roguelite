@@ -3,8 +3,8 @@ import { VERSION, WEB, APP_STORE_ID, BUNDLE, STATS_APP } from './config.js';
 import { T, tal } from './sprak.js';
 import { g, V, PAL, anpassa, rect, panel, skriv, textW, zonerKlara, pekskarm, pek, zonAv, zon, bild } from './skarm.js';
 import * as RT from './ritning.js';
-import { S, nySpelare, spara, markeraDag, speldagar, svitDyk, idag, bodFull, ladaErbjudande, ager, uppdragNotera, uppdragKlara, baggSteg, startlager, harBorr, harLampa, harBagge } from './lager.js';
-import { MILJO, KOP, BAGGAR, BORRAR, LAMPOR } from './data.js';
+import { S, nySpelare, spara, markeraDag, speldagar, svitDyk, idag, bodFull, ladaErbjudande, ager, uppdragNotera, uppdragKlara, baggSteg, startlager, harBorr, harLampa, harBagge, gangNotera, baggXpNotera, dagnyttNu, matsackOppen, gangarOppna, fossilLage } from './lager.js';
+import { MILJO, KOP, BAGGAR, BORRAR, LAMPOR, GANGAR, FOSSIL, VAPEN, EGEN } from './data.js';
 import { D, vidHandelse, startaDyk, uppdatera, styr, djupare, slut, avsluta, paus, miljoFor, valjBasta } from './dyk.js';
 import { ritaDyk } from './dykvy.js';
 import { ritaByn, stugPlatser } from './byn.js';
@@ -42,23 +42,23 @@ function musikNu() {
 // ---------- dykningen ----------
 // a4: Pim hoppar ner i hålet, skärmen sluts i en cirkel runt hålet och öppnas igen i grottan
 function dyk(o = {}) { if (G.over) return; G.over = { fas: 'ner', t: 0, o }; ljud.spela('hopp'); }
-function dykNu({ lager = 1, dagens = false } = {}) {
-  const forsta = S.dyk === 0 && !dagens;
+function dykNu({ lager = 1, dagens = false, gang = null, steg = 1 } = {}) {
+  const forsta = S.dyk === 0 && !dagens && !gang;
   // p3: provdykningen med Kristallborren
   let borr = null;
-  if (S.prov?.kvar > 0 && !dagens && !ager('kristallborr')) { borr = S.prov.borr; S.prov.kvar = 0; spara(); st8('prov_borr'); }
-  startaDyk({ lager: forsta ? 1 : lager, dagens, forsta, borr });
+  if (S.prov?.kvar > 0 && !dagens && !gang && !ager('kristallborr')) { borr = S.prov.borr; S.prov.kvar = 0; spara(); st8('prov_borr'); }
+  startaDyk({ lager: forsta ? 1 : lager, dagens, forsta, borr, gang, steg });
   G.var = 'dyk';
   G.dragSum = 0;
   musikNu();
 }
 // m1: förberedelsen visas först när det finns något att välja
 function forberedBehovs() {
-  return startlager().length > 1 || Object.keys(BORRAR).filter(harBorr).length > 1 || Object.keys(LAMPOR).filter(harLampa).length > 1 || Object.keys(BAGGAR).filter(harBagge).length > 1;
+  return matsackOppen() || startlager().length > 1 || Object.keys(BORRAR).filter(harBorr).length > 1 || Object.keys(LAMPOR).filter(harLampa).length > 1 || Object.keys(BAGGAR).filter(harBagge).length > 1;
 }
 vidHandelse((typ, d) => {
   switch (typ) {
-    case 'start': st8(d.dagens ? 'dagens_start' : 'dyk_start'); if (S.dyk === 0) st8('forsta_dyk'); break;
+    case 'start': st8(d.gang ? `gang_start_${d.gang.typ}${d.gang.steg}` : d.dagens ? 'dagens_start' : 'dyk_start'); if (S.dyk === 0) st8('forsta_dyk'); break;
     case 'pop': ljud.spela('pop'); break;
     case 'plopp': ljud.spela('plop'); break;
     case 'vakt': ljud.spela('boss'); ljud.musik('vakten'); guideHandelse('vakt'); break;
@@ -80,18 +80,19 @@ vidHandelse((typ, d) => {
     case 'valt': st8('val_' + d.k); break;
     case 'evo': ljud.spela('evo'); st8('evo_' + d.k); break;
     case 'relik': ljud.spela('relik'); st8('relik_' + d.k); spara(true); break;
+    case 'fossil': ljud.spela('fossil'); st8(d.har >= d.av ? 'fossil_klar_' + d.k : 'fossil_bit'); spara(); break;
+    case 'gangklar': ljud.spela(d.vann ? 'gangvann' : 'gangslut'); st8(`gang_${d.vann ? 'vann' : 'forlor'}_${d.typ}${d.steg}`); break;
     default: ljud.spela(typ);
   }
 });
 function slutet(res) {
-  const forstaHem = S.dyk === 0;
+  const forstaHem = S.dyk === 0, gang = res.gang;   // en sidogång räknas inte i lagerrekordet, toppen eller lageruppdraget
   S.glimmer += res.glimmer; S.glimmerTot += res.glimmer; S.dyk++;
   if (res.hemma) S.klaraDyk++; else S.doda++;
-  S.djupast = Math.max(S.djupast, res.lager);
-  const rekord = res.lager > S.basta.lager || (res.lager === S.basta.lager && res.kryp > S.basta.kryp);
+  if (!gang) S.djupast = Math.max(S.djupast, res.lager);
+  const rekord = !gang && (res.lager > S.basta.lager || (res.lager === S.basta.lager && res.kryp > S.basta.kryp));
   if (rekord) S.basta = { lager: res.lager, tid: Math.round(res.tid), kryp: res.kryp };
   const sv = svitDyk();
-  if (sv.ny && [3, 7, 14].includes(sv.n)) S.sett['svitny' + sv.n] = false;
   if (res.dagens) {
     const poang = res.besegrad * 1000 + res.kryp;
     S.dagens = { datum: idag(), gjord: true, lager: res.lager, poang };
@@ -102,18 +103,20 @@ function slutet(res) {
   for (const [k, n] of Object.entries(res.dodade || {})) S.bok.kryp[k] = (S.bok.kryp[k] || 0) + n;
   S.elitKistor = (S.elitKistor || 0) + (res.elitKistor || 0);
   const nyheter = [];
+  if (gang) { const n = gangNotera(res); if (n.bonus) nyheter.push(T(["Today's bonus: +{0} glimmer", 'Dagens bonus: +{0} glimmer'], tal(n.bonus))); if (!gang.vann && !res.hemma) st8(`gang_foll_${gang.typ}${gang.steg}`); }
+  if (res.fossil) { const l = fossilLage(res.fossil.k); nyheter.push(l.hel ? T(['{0} is complete! Take it to the hut.', '{0} är hel! Ta den till hyddan.'], T(FOSSIL[res.fossil.k].namn)) : T(['Fossil: {0} {1}/{2}', 'Fossil: {0} {1}/{2}'], T(FOSSIL[res.fossil.k].namn), l.har, l.av)); }
   if (res.bagge && res.bagge !== 'ingen') {
     const fore = baggSteg(res.bagge);
-    S.baggXp[res.bagge] = (S.baggXp[res.bagge] || 0) + res.kryp;
+    baggXpNotera(res.bagge, res.kryp);
     const efter = baggSteg(res.bagge);
     if (efter > fore) { nyheter.push(T(['{0} grew to stage {1}!', '{0} växte till steg {1}!'], T(BAGGAR[res.bagge].namn), efter)); st8('bagge_steg' + efter); }
   }
-  uppdragNotera('kryp', res.kryp); uppdragNotera('lager', res.lager, true); uppdragNotera('glimmer', res.glimmer); uppdragNotera('dyk');
+  uppdragNotera('kryp', res.kryp); if (!gang) uppdragNotera('lager', res.lager, true); uppdragNotera('glimmer', res.glimmer); uppdragNotera('dyk');
   if (uppdragKlara() > 0) nyheter.push(T(["Granny's task done! Collect it in the kitchen.", 'Mormors uppdrag klart! Hämta det i köket.']));
   spara(true);
   ljud.spela(res.hemma ? 'win' : 'lose');
   st8(res.hemma ? 'dyk_hem' : 'dyk_foll');
-  if (!res.hemma) st8(`foll_l${res.lager}_t${Math.floor(res.tid / 60)}`);   // p5: var och när Pim faller
+  if (!res.hemma && !gang) st8(`foll_l${res.lager}_t${Math.floor(res.tid / 60)}`);   // p5: var och när Pim faller
   if (forstaHem) st8('forsta_hem');
   if (S.dyk > 1 && !kanKopa()) window.balans8?.ingetAttKopa();
   if (rekord && S.dyk > 1 && res.lager >= 3) happyMoment('rekord', speldagar());
@@ -122,15 +125,33 @@ function slutet(res) {
 }
 function tillByn() {
   avsluta(); G.var = 'byn'; musikNu();
-  // skalbaggar som blivit upplåsta av sviten
-  for (const n of [3, 7, 14]) if (S.svit.bast >= n && S.sett['svitny' + n] === false) {
-    S.sett['svitny' + n] = true;
-    const typ = { 3: 'skrapa', 7: 'pansar', 14: 'stjarnis' }[n];
-    visa('beloning', { titel: T(['New beetle friend!', 'Ny skalbaggsvän!']), bild: RT.bagge(typ, 0), text: T(['{0} days dug! A new beetle has moved into the stable.', '{0} grävda dagar! En ny skalbagge har flyttat in i stallet.'], n) });
-  }
+  nyheterna();
   if (canAsk() && S.dyk >= 1 && !S.sett.notisFragad) { S.sett.notisFragad = true; visa('notis'); }
   erbjudanden();
   spara();
+}
+// det som grävda dagar har öppnat visas en gång, efter dykningen. Mer än två på en gång (gamla sparfiler) samlas i en ruta.
+function nyhetText(x) {
+  const N = { bagge: BAGGAR, vapen: VAPEN, egen: EGEN, lampa: LAMPOR, borr: BORRAR, gang: GANGAR, gang2: GANGAR }[x.sort]?.[x.k], namn = N ? T(N.namn) : '', om = N ? `${namn}: ${T(N.text)}` : '';
+  const stall = S.stugor.stall ? '' : ' ' + T(['Build the stable to meet it.', 'Bygg stallet för att träffa den.']);
+  switch (x.sort) {
+    case 'fossil': return { titel: T(['The Fossil Hut!', 'Fossilhyddan!']), namn: T(['Fossil Hut', 'Fossilhyddan']), bild: RT.fossil('ammonit'), text: T(['Guardians now drop fossil pieces. Whole fossils make Pim stronger. And Molly waits with her backpack after each guardian!', 'Vakterna tappar nu fossilbitar. Hela fossil gör Pim starkare. Och Molly väntar med sin ryggsäck efter varje vakt!']) };
+    case 'bagge': return { titel: T(['New beetle friend!', 'Ny skalbaggsvän!']), namn, bild: RT.bagge(x.k, 0), text: om + stall };
+    case 'gang': return { titel: T(['A side tunnel opens!', 'En sidogång öppnar!']), namn, bild: RT.ikon('g_' + x.k), text: om };
+    case 'gang2': return { titel: T(['A deeper tunnel!', 'En djupare gång!']), namn: namn + ' II', bild: RT.ikon('g_' + x.k), text: T(['{0} level II: tougher critters and a bigger bonus. Win level I first.', '{0} nivå II: tuffare kryp och större bonus. Klara nivå I först.'], namn) };
+    case 'mat': return { titel: T(['The lunch box!', 'Matsäcken!']), namn: T(['Lunch box', 'Matsäck']), bild: RT.ikon('matsack'), text: T(['Pack a roll, a pie or some tea before you dig. It lasts for one dive.', 'Packa en macka, en paj eller lite te innan du gräver. Det räcker i en dykning.']) };
+    case 'vapen': return { titel: T(['A new weapon!', 'Ett nytt vapen!']), namn, bild: RT.ikon(x.k), text: om + ' ' + T(['Look for the card when you level up.', 'Kortet kan komma när du når en ny nivå.']) };
+    case 'egen': return { titel: T(['A new skill!', 'En ny egenskap!']), namn, bild: RT.ikon(x.k), text: om + ' ' + T(['Look for the card when you level up.', 'Kortet kan komma när du når en ny nivå.']) };
+    case 'lampa': return { titel: T(['A new lamp!', 'En ny lampa!']), namn, bild: RT.ikon('lampa_mane'), text: om };
+    case 'borr': return { titel: T(['A new drill!', 'En ny borr!']), namn, bild: RT.ikon('borr_' + x.k), text: om };
+    case 'duk': return { titel: T(['The Golden Scarf!', 'Guldhalsduken!']), namn: T(['Golden Scarf', 'Guldhalsduken']), bild: RT.pim(0, { duk: 1 }), text: T(['Granny knitted it from golden thread. Pim will never take it off.', 'Mormor har stickat den av guldtråd. Pim tänker aldrig ta av sig den.']) };
+    default: return { titel: T(['A statue of Pim!', 'En staty av Pim!']), namn: T(['Statue of Pim', 'Statyn av Pim']), bild: RT.staty(), text: T(['The whole village is proud of its bravest digger.', 'Hela byn är stolt över sin modigaste grävare.']) };
+  }
+}
+function nyheterna() {
+  const l = dagnyttNu();
+  if (l.length) { st8('nyhet_d' + S.svit.bast); if (l.length <= 2) for (const x of l) visa('beloning', nyhetText(x)); else visa('nyheter', { lista: l.map(nyhetText) }); }
+  S.dagnytt = Math.max(S.dagnytt || 1, S.svit.bast || 0);
 }
 // erbjudandena dyker upp en gång vid rätt tillfälle; sedan finns de kvar i butiken
 function erbjudanden() {
@@ -190,7 +211,10 @@ handlingar({
     toast(T(['Not enough glimmer yet.', 'Inte tillräckligt med glimmer än.']), PAL.rod0);
   },
   erbjNej: (k) => st8('erbj_nej_' + k),
-  gravIgen: () => { tillByn(); if (!oppen()) oppna('forbered'); },
+  gravIgen: (vart = 'forbered') => { tillByn(); if (!oppen()) oppna(vart); },
+  monterat: (k) => { ljud.spela('evo'); st8('fossil_monterad_' + k); toast(T(FOSSIL[k].text), PAL.gul0); },
+  mollyKopt: (k) => { ljud.spela('buy'); st8('molly_' + k); },
+  mollyNej: (k) => { ljud.spela('warn'); toast(k === 'soppa' && D.pim.hp >= D.pim.max ? T(['Pim is not hurt.', 'Pim är inte skadad.']) : T(['Not enough glimmer yet.', 'Inte tillräckligt med glimmer än.']), PAL.rod0); },
   valjAtMig: () => { D.autoGratis = true; valjBasta(); },
   uppdragTaget: (res) => {
     ljud.spela('collect'); st8('uppdrag_tagen'); toast(`+${tal(res.glimmer)} ` + T(['glimmer', 'glimmer']), PAL.gul0);
@@ -234,6 +258,7 @@ async function hamtaFler() {
 // ---------- byn öppnar rutor ----------
 function oppna(namn, data = {}) {
   if (namn === 'forbered' && !forberedBehovs()) return dyk({ lager: 1 });
+  if (namn === 'gangar' && !gangarOppna().length) return;
   if (namn === 'dagens' && S.dagens.datum === idag() && S.dagens.gjord) return visa('topp');
   visa(namn, data);
 }

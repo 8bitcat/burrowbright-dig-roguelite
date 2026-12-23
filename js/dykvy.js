@@ -1,10 +1,10 @@
 // Burrowbright – dykningen på skärmen: marken, dekoren, krypen, vakten, Pim, skotten, mörkret med pannlampans
 // ljuscirkel och kägla, och HUD:en (hälsa, lager, tid, XP, platserna, paus).
-import { g, V, PAL, rect, px, bild, skugga, stapel, skriv, textW, zon, knappRita, pek, skylt, fack } from './skarm.js';
+import { g, V, PAL, rect, px, bild, skugga, stapel, skriv, stycke, textW, zon, knappRita, pek, skylt, fack } from './skarm.js';
 import * as RT from './ritning.js';
 import { D, ljusRadie, lampAura, miljoFor, platserVapen, platserEgen, FALL_TID } from './dyk.js';
-import { lagerInfo, xpTill, MILJO, EVO, RELIKER, VAPEN } from './data.js';
-import { harRelik } from './lager.js';
+import { lagerInfo, xpTill, MILJO, EVO, RELIKER, VAPEN, GANGAR, GANG, FOSSIL, BOMB, DUK_LAS } from './data.js';
+import { harRelik, upplast } from './lager.js';
 import { T, tid } from './sprak.js';
 
 const A = () => window.ARK;
@@ -94,6 +94,7 @@ export function ritaDyk(t) {
       if (RT.LYSER[d.typ]) lysande.push({ x: d.x + b.width / 2, y: d.y + b.height / 2, f: RT.LYSER[d.typ] });
     }
   }
+  if (D.gang?.strom) stromRita(D.gang, t);
   // moln (sporer, eld)
   for (const m of D.moln) {
     const r = Math.round(m.r * (m.t < 0 ? 1 : Math.min(1, m.t * 4 + 0.4)));
@@ -126,6 +127,8 @@ export function ritaDyk(t) {
   if (v) lista.push({ y: v.y, rita: () => ritaVakt(v, t) });
   lista.push({ y: p.y, rita: () => ritaPim(p, t) });
   if (D.bagge.typ && D.bagge.typ !== 'ingen') lista.push({ y: D.bagge.y, rita: () => { const b = RT.bagge(D.bagge.typ, Math.floor(D.bagge.f) % 2); skugga(sx(D.bagge.x), sy(D.bagge.y) + 5, 6, 2); bild(b, sx(D.bagge.x) - 8, sy(D.bagge.y) - 7, D.pim.fx < 0); } });
+  if (D.gang) for (const s of D.gang.saker) if (!s.klar || s.typ === 'kran') lista.push({ y: s.y, rita: () => sakRita(s, t) });
+  if (D.bagge.typ === 'tordis' && D.bagge.kx != null && D.laget !== 'faller') lista.push({ y: D.bagge.ky, rita: () => { skugga(sx(D.bagge.kx), sy(D.bagge.ky) + 6, 5, 2); g.drawImage(RT.kula(Math.floor(D.kula * 3) & 3), sx(D.bagge.kx) - 7, sy(D.bagge.ky) - 7); } });
   lista.sort((a, b) => a.y - b.y).forEach((o) => o.rita());
   // taggrötterna och malarna
   const rot = D.vapen.rotter;
@@ -140,11 +143,19 @@ export function ritaDyk(t) {
   // effekter
   for (const f of D.fx) {
     if (f.bage) bageRita(f);
+    else if (f.rop) ropRita(f);
+    else if (f.small) smallRita(f);
+    else if (f.krit) { const x = sx(f.x), y = sy(f.y) - Math.round(f.t * 22); rect(x - 3, y, 7, 1, PAL.gul0); rect(x, y - 3, 1, 7, PAL.gul0); rect(x - 1, y - 1, 3, 3, PAL.vit); }
+    else if (f.hjarta) { const a = 1 - f.t / f.max, x = sx(f.x), y = sy(f.y) - Math.round(f.t * 16); g.globalAlpha = Math.min(1, a * 2); rect(x - 2, y - 1, 2, 2, PAL.rod0); rect(x + 1, y - 1, 2, 2, PAL.rod1); rect(x - 2, y, 5, 2, PAL.rod1); rect(x - 1, y + 2, 3, 1, PAL.rod1); px(x, y + 3, PAL.rod2); g.globalAlpha = 1; }
     else if (f.ring) ringRita(sx(f.x), sy(f.y), Math.round(f.r + f.t * (f.vr || 80)), f.farg, 1 - f.t / f.max);
     else if (f.blixt) blixtRita(sx(f.x), sy(f.y), sx(f.x2), sy(f.y2));
     else { const a = 1 - f.t / f.max, n = f.st || (a > 0.55 ? 2 : 1); g.globalAlpha = Math.max(0, Math.min(1, a * 1.4)); rect(sx(f.x), sy(f.y), n, n, f.farg); g.globalAlpha = 1; }
   }
   for (const r of D.ras) { const k = 1 + r.t / 0.9, x = sx(r.x), y = sy(r.y) - Math.round((1 - k) * 110); g.drawImage(RT.rasSten(), x - 7, y - 7); }
+  for (const b of D.bomber) {   // puffbomberna flyger i en båge, skuggan visar var de landar
+    const k = Math.min(1, b.t / BOMB.flyg), x = sx(b.x0 + (b.x - b.x0) * k), y = sy(b.y0 + (b.y - b.y0) * k);
+    skugga(sx(b.x), sy(b.y) + 3, Math.round(3 + k * 5), 2); g.drawImage(RT.bombSkott(Math.floor(t * 12) % 2), x - 7, y - 8 - Math.round(Math.sin(k * Math.PI) * 26));
+  }
   for (const r of D.ringar) ringRita(sx(r.x), sy(r.y), Math.round(r.r * (0.4 + (r.t / r.max) * 0.6)), r.fiende ? PAL.rod1 : PAL.jord1, 1 - r.t / r.max);
 
   // ---------- mörkret ----------
@@ -165,6 +176,9 @@ export function ritaDyk(t) {
   for (const s of D.skott) { const lc = ljusCirkel(6); mo.drawImage(lc, sx(s.x) - 6, sy(s.y) - 6); }
   for (const s of D.fskott) { const lc = ljusCirkel(8); mo.drawImage(lc, sx(s.x) - 8, sy(s.y) - 8); }
   for (const m of D.moln) if (m.eld) { const lc = ljusCirkel(m.r); mo.globalAlpha = 0.5; mo.drawImage(lc, sx(m.x) - (lc.width >> 1), sy(m.y) - (lc.height >> 1)); mo.globalAlpha = 1; }
+  for (const b of D.bomber) { const lc = ljusCirkel(14); mo.drawImage(lc, sx(b.x) - 14, sy(b.y) - 14); }
+  for (const f of D.fx) if (f.small) { const lc = ljusCirkel(Math.round(f.r)); mo.globalAlpha = 1 - f.t / f.max; mo.drawImage(lc, sx(f.x) - (lc.width >> 1), sy(f.y) - (lc.height >> 1)); mo.globalAlpha = 1; }
+  if (D.gang) for (const s of D.gang.saker) if (!s.klar) { const n = s.typ === 'sten' ? 30 + Math.round(Math.sin(t * 2 + s.f)) * 2 : 24, lc = ljusCirkel(n); mo.globalAlpha = s.typ === 'sten' ? 1 : 0.8; mo.drawImage(lc, sx(s.x) - n, sy(s.y) - n); mo.globalAlpha = 1; }
   mo.globalCompositeOperation = 'source-over';
   g.drawImage(morker, 0, 0);
   // varmt sken från lampan (lampskenet som vapen syns som en varm ring)
@@ -268,9 +282,54 @@ function ritaPim(p, t) {
   }
   const blink = p.skydd > 0 && Math.floor(t * 20) % 2 === 0 && p.ont <= 0;
   if (blink) return;
-  const b = RT.pim(p.f, { slag: p.slag > 0, ont: p.ont > 0, borr: D.borr });
+  const b = RT.pim(p.f, { slag: p.slag > 0, ont: p.ont > 0, borr: D.borr, duk: upplast(DUK_LAS) });
   skugga(sx(p.x), sy(p.y) + 7, 9, 2);
   bild(b, sx(p.x) - RT.PIM.ox, sy(p.y) - RT.PIM.oy, p.fx < 0);
+}
+
+// ---------- sidogångarna ----------
+function sakRita(s, t) {
+  const x = sx(s.x), y = sy(s.y), fl = Math.floor(t * 5 + s.f);
+  if (x < -30 || y < -30 || x > V.W + 30 || y > V.H + 30) return;
+  if (s.typ === 'sten') { skugga(x, y + 7, 8, 2); g.drawImage(RT.lyssten(fl), x - 9, y - 12); }
+  else if (s.typ === 'kista') { skugga(x, y + 6, 7, 2); g.drawImage(RT.kista(fl), x - 7, y - 8); }
+  else {
+    g.drawImage(RT.kran(s.klar ? 1 : s.p, fl), x - 12, y - 16);
+    if (s.p > 0 && !s.klar) { stapel(x - 13, y - 23, 26, 5, s.p, PAL.gras2); }
+  }
+}
+// strömmen: ljusa streck som glider åt det håll vattnet drar
+function stromRita(G, t) {
+  if (G.klar) return;
+  const c = Math.cos(G.stromA), s = Math.sin(G.stromA), RUT = 44, fram = (G.strack || 0) * 2.2;
+  for (let i = Math.floor((kx - 40) / RUT); i * RUT < kx + V.W + 40; i++) for (let j = Math.floor((ky - 40) / RUT); j * RUT < ky + V.H + 40; j++) {
+    const h = A().hash(i, j, 91), l = 9 + Math.floor(h * 9), f = (fram + h * 88) % 88 - 44, x = sx(i * RUT + h * 40 + c * f), y = sy(j * RUT + A().hash(i, j, 92) * 40 + s * f);
+    g.globalAlpha = 0.5 * Math.sin((f + 44) / 88 * Math.PI);
+    for (let q = 0; q < l; q++) { const X = Math.round(x + c * q), Y = Math.round(y + s * q + Math.sin((q + fram * 0.2) * 0.6)); rect(X, Y, 1, 1, q > l - 4 ? PAL.kri0 : PAL.kri1); }
+  }
+  g.globalAlpha = 1;
+}
+// en stor pil runt Pim innan strömmen vänder
+function stromPil(G, t) {
+  if (!G.strom || G.klar || G.stromNy === G.stromA || Math.floor(t * 6) % 3 === 0) return;
+  const a = G.stromNy, x = sx(D.pim.x) + Math.cos(a) * 34, y = sy(D.pim.y) - 4 + Math.sin(a) * 34;
+  for (let i = -8; i < 7; i++) { const w = i < 0 ? 2 : 7 - i; for (let j = -w - 1; j <= w + 1; j++) { const kant = Math.abs(j) > w || i === -8; px(Math.round(x + Math.cos(a) * i - Math.sin(a) * j), Math.round(y + Math.sin(a) * i + Math.cos(a) * j), kant ? PAL.kontur : PAL.kri1); } }
+}
+function ropRita(f) {   // ropet: tre bågar som går utåt
+  const a = f.t / f.max, v = f.helt ? Math.PI : 0.62;
+  for (let q = 0; q < 3; q++) {
+    const r = f.r * Math.min(1, a * 1.25 - q * 0.16); if (r < 6) continue;
+    g.globalAlpha = Math.max(0, 1 - a) * (1 - q * 0.22); g.fillStyle = q ? PAL.kri1 : PAL.kri0;
+    const n = Math.max(6, Math.round(r * v * 1.4)); for (let i = -n; i <= n; i++) { const w = f.a + (i / n) * v, X = sx(f.x + Math.cos(w) * r), Y = sy(f.y + Math.sin(w) * r); g.fillRect(X, Y, 1, 1); if (q === 0) g.fillRect(sx(f.x + Math.cos(w) * (r - 1)), sy(f.y + Math.sin(w) * (r - 1)), 1, 1); }
+  }
+  g.globalAlpha = 1;
+}
+const smallCache = new Map();
+function smallRita(f) {   // puffbomben smäller: en rund röd puff med vita prickar som blir en ring
+  const a = f.t / f.max, r = Math.max(4, Math.round(f.r * Math.min(1, 0.5 + a) / 3) * 3), k = r + (a > 0.5 ? 'b' : 'a');
+  let c = smallCache.get(k);
+  if (!c) { const P = A().Pix(r * 2 + 1, r * 2 + 1); for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = Math.hypot(x, y) / r; if (d > 1 || (a > 0.5 && d < 0.55)) continue; if (d > 0.8 && A().bayer(x, y) < 0.5) continue; P.px(r + x, r + y, d < 0.4 ? 0xfff4b8 : A().hash(x >> 2, y >> 2, 4) < 0.16 ? 0xfff8ec : d < 0.7 ? 0xff9a84 : 0xe8563f); } c = P.canvas(); smallCache.set(k, c); }
+  g.globalAlpha = Math.min(1, (1 - a) * 1.5) * 0.85; g.drawImage(c, sx(f.x) - r, sy(f.y) - r); g.globalAlpha = 1;
 }
 
 // ---------- HUD ----------
@@ -282,12 +341,14 @@ export function ritaHud(t) {
   g.drawImage(RT.ikon('hjarta'), 5, top);
   stapel(20, top + 2, hw - 3, 9, p.hp / p.max, p.hp / p.max < 0.3 ? PAL.rod1 : PAL.rod2);
   skriv(`${Math.max(0, Math.ceil(p.hp))}`, 19 + hw / 2, top + 3, { align: 'c', color: PAL.vit, scale: 1, outline: PAL.kontur });
+  if (D.gang) gangHud(t, hw + 22, top); else {
   // lager och tid
   const lagTxt = T(['LAYER {0}', 'LAGER {0}'], D.lager), tTxt = D.vakt ? T(['GUARDIAN', 'VAKTEN']) : tid(Math.max(0, D.lagerTid - D.t));
   const mw = Math.max(textW(lagTxt), textW(tTxt)) + 10, mx = Math.round(V.W / 2 + 18);
   skylt(mx - mw / 2 - 1, top - 1, mw + 2, 24);
   skriv(lagTxt, mx, top + 2, { align: 'c', color: PAL.lampa });
   skriv(tTxt, mx, top + 12, { align: 'c', color: D.vakt ? PAL.rod0 : PAL.vit });
+  }
   // paus
   const pb = 22, pxx = V.W - pb - 3;
   knappRita(pxx, top, pb, pb, '', { farg: 'tra', ikon: RT.ikon('paus'), nere: pek.ner && pek.zon?.id === 'paus' });
@@ -298,7 +359,7 @@ export function ritaHud(t) {
     skylt(x - 4, y - 2, w + 8, 18);
     skriv(T(D.vakt.namn || L.vakt), V.W / 2, y + 1, { align: 'c', color: PAL.rod0 });
     stapel(x, y + 9, w, 5, D.vakt.hp / D.vakt.max, PAL.rod1);
-    vaktPil(t);
+    vaktPil(D.vakt, t);
   } else if (D.varning > 0 && Math.floor(t * 4) % 2) {
     skriv(T(['The guardian is coming!', 'Vakten kommer!']), V.W / 2, top + 30, { align: 'c', color: PAL.rod0, outline: PAL.natt });
   }
@@ -334,16 +395,33 @@ function platsRita(x, y, k, n, egen = false, evo = false) {
   skriv(evo ? '+' : `${n}`, x + 15, y - 1, { align: 'r', color: n >= 5 || evo ? PAL.gul0 : PAL.vit, outline: PAL.natt });
 }
 // u4/m5: en pil vid skärmkanten pekar mot vakten när den är utanför bild
-function vaktPil(t) {
-  const v = D.vakt; if (!v) return;
+function vaktPil(v, t, guld = false) {
+  if (!v) return;
   const x = sx(v.x), y = sy(v.y), m = 10, y0 = V.top + 44, y1 = V.H - V.bot - 44;
   if (x > m && x < V.W - m && y > y0 && y < y1) return;
   const cx = V.W / 2, cy = (y0 + y1) / 2, dx = x - cx, dy = y - cy;
   const k = Math.min((V.W / 2 - m) / Math.abs(dx || 1e-3), ((y1 - y0) / 2) / Math.abs(dy || 1e-3));
   const ax = Math.round(cx + dx * k), ay = Math.round(cy + dy * k), a = Math.atan2(dy, dx), studs = Math.floor(t * 4) % 2;
-  for (let i = 0; i < 7; i++) { const w = 7 - i; for (let j = -w; j <= w; j++) { const bx = ax - Math.cos(a) * (i + studs * 2) - Math.sin(a) * j * 0.6, by2 = ay - Math.sin(a) * (i + studs * 2) + Math.cos(a) * j * 0.6; px(Math.round(bx), Math.round(by2), i === 0 || Math.abs(j) === w ? PAL.kontur : PAL.rod1); } }
+  for (let i = 0; i < 7; i++) { const w = 7 - i; for (let j = -w; j <= w; j++) { const bx = ax - Math.cos(a) * (i + studs * 2) - Math.sin(a) * j * 0.6, by2 = ay - Math.sin(a) * (i + studs * 2) + Math.cos(a) * j * 0.6; px(Math.round(bx), Math.round(by2), i === 0 || Math.abs(j) === w ? PAL.kontur : guld ? PAL.gul1 : PAL.rod1); } }
+  if (guld) return;
   const tx = Math.round(ax - Math.cos(a) * 16), ty = Math.round(ay - Math.sin(a) * 16) - 3;
   skriv('!', tx, ty, { align: 'c', color: PAL.rod0, outline: PAL.natt });
+}
+// gångens rad överst: uppdraget (3/10), tiden eller en stapel, och pilen till nästa sak
+function gangHud(t, x0, top) {
+  const G = D.gang, x1 = V.W - 29, w = x1 - x0, mx = Math.round(x0 + w / 2), kort = T(GANGAR[Object.keys(GANGAR).find((k) => GANGAR[k].uppdrag === G.uppdrag)].kort);
+  skylt(x0, top - 1, w, 24);
+  const s = `${kort} ${G.n}/${G.mal}`;
+  skriv(textW(s) <= w - 6 ? s : `${G.n}/${G.mal}`, mx, top + 2, { align: 'c', color: PAL.lampa });
+  if (G.uppdrag === 'kistor') skriv(tid(Math.ceil(G.tid)), mx, top + 12, { align: 'c', color: G.tid < 15 && Math.floor(t * 3) % 2 ? PAL.rod0 : PAL.vit });
+  else if (D.total > GANG.maxTid[G.steg - 1] - 60 && !G.klar) skriv(tid(Math.ceil(GANG.maxTid[G.steg - 1] - D.total)), mx, top + 12, { align: 'c', color: Math.floor(t * 3) % 2 ? PAL.rod0 : PAL.vit });
+  else stapel(x0 + 6, top + 13, w - 12, 6, G.n / G.mal, G.uppdrag === 'stenar' ? PAL.gul1 : G.uppdrag === 'kranar' ? PAL.kri2 : PAL.rod1);
+  stromPil(G, t);
+  if (!G.klar && G.narmast) vaktPil(G.narmast, t, true);
+  // namnet och regeln de första sekunderna, sedan bara när gången är klar
+  const mitt = (s2, y, c) => skriv(s2, V.W / 2, y, { align: 'c', color: c, outline: PAL.natt, scale: textW(s2) * 2 <= V.W - 12 ? 2 : 1 });
+  if (G.klar) mitt(G.vann ? T(['Tunnel cleared!', 'Gången klar!']) : T(["Time's up!", 'Tiden är slut!']), V.top + 84, G.vann ? PAL.gul0 : PAL.rod0);
+  else if (D.total < 4) { mitt(T(G.namn), V.top + 40, PAL.gul0); stycke(T(GANGAR[G.typ].text), 14, V.top + 60, V.W - 28, { align: 'c', color: PAL.vit, outline: PAL.natt }); }
 }
 // texterna mitt på skärmen: NIVÅ! (a3), kistan (m4), utvecklat vapen (s2), relik (s6), första glimret (m2)
 function texterMitt(t) {
@@ -370,6 +448,12 @@ function texterMitt(t) {
     const Rl = RELIKER[D.relikText.k], y = V.top + 124;
     skriv(T(['Relic: {0}!', 'Relik: {0}!'], T(Rl.namn)), V.W / 2, y, { align: 'c', color: PAL.kri0, outline: PAL.natt });
     skriv(T(Rl.text), V.W / 2, y + 11, { align: 'c', color: PAL.vit, outline: PAL.natt });
+  }
+  if (D.nyttText?.fossil) {   // en fossilbit: bilden med bitarna man har
+    const f = D.nyttText.fossil, y = V.top + 150, b = RT.fossil(f.k, f.har, f.av), hel = f.har >= f.av;
+    g.drawImage(b, Math.round(V.W / 2 - b.width / 2), y);
+    skriv(hel ? T(['Fossil complete!', 'Fossilet är helt!']) : T(['A fossil piece!', 'En fossilbit!']), V.W / 2, y + 28, { align: 'c', color: PAL.gul0, outline: PAL.natt });
+    skriv(`${T(FOSSIL[f.k].namn)} ${f.har}/${f.av}`, V.W / 2, y + 39, { align: 'c', color: PAL.vit, outline: PAL.natt });
   }
   // m2: det första glimret får en pil och texten «Glimmer!»
   if (D.forstaKorn && D.t < 40) {

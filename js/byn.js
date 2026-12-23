@@ -2,8 +2,8 @@
 // Det viktiga nås direkt: GRÄV, dagens gåva, butiken, kartan, kompisarna (grundregel 2).
 import { g, V, PAL, rect, px, bild, skugga, skriv, textW, zon, knapp, knappRita, prick, stapel, pek, kort, namnskylt } from './skarm.js';
 import * as RT from './ritning.js';
-import { S, bodInne, bodTak, bodFull, gavaKlar, svitNu, kostStuga, kostKok, ladaErbjudande, ager, idag, uppdragKlara, bokKlara } from './lager.js';
-import { STUGOR, KOK, KOP } from './data.js';
+import { S, bodInne, bodTak, bodFull, gavaKlar, svitNu, kostStuga, kostKok, ladaErbjudande, ager, idag, uppdragKlara, bokKlara, fossilOppen, fossilAttMontera, gangarOppna, gangKlarIdag, upplast } from './lager.js';
+import { STUGOR, KOK, KOP, FOSSIL, DUK_LAS, STATY_LAS } from './data.js';
 import { T, tal } from './sprak.js';
 import { priceText } from './shop.js';
 
@@ -15,7 +15,9 @@ export function stugPlatser() {
   // låga skärmar (iPad): raderna dras ihop så att grävhålet inte hamnar bakom GRÄV!-knappen
   const over = Math.max(0, top + 58 + 92 + 78 + 54 - (V.H - V.bot - 66)), o1 = Math.min(13, over), o2 = Math.min(16, over - o1);
   const rad1 = top + 58 - o2, rad2 = rad1 + 92;
+  const hy = rad2 + 78 - o1, fy = hy + 76, plats = fy + 66 <= V.H - V.bot - 66;   // Fossilhyddan under hålet, eller till vänster på låga skärmar
   return {
+    ...(fossilOppen() ? { fossil: plats ? { x: mitt - 32, y: fy } : { x: 4, y: hy + 2 } } : {}),
     kok: { x: Math.round(w * 0.27) - 32, y: rad1 },
     bod: { x: Math.round(w * 0.73) - 32, y: rad1 },
     smedja: { x: Math.round(w * 0.27) - 32, y: rad2 },
@@ -26,6 +28,7 @@ export function stugPlatser() {
 // har stugan något som väntar (röd prick)?
 export function stugPrick(k) {
   if (k === 'bod') return bodInne() >= Math.max(20, bodTak() * 0.5);
+  if (k === 'fossil') return fossilAttMontera().some((f) => S.glimmer >= FOSSIL[f].kost);
   if (k === 'kok') return uppdragKlara() > 0 || Object.keys(KOK).some((n) => { const c = kostKok(n); return c != null && S.glimmer >= c; });
   if (k === 'smedja' || k === 'stall') { const c = kostStuga(k); return S.stugor[k] === 0 && c != null && S.glimmer >= c; }
   return false;
@@ -54,6 +57,13 @@ export function ritaByn(t, oppna, o = {}) {
     if (stugPrick(k)) prick(p.x + 58, p.y + 6);
     zon('stuga_' + k, p.x + 4, p.y + 4, 56, 60, () => oppna('stuga', { k }), { ljud: 'open' });
   }
+  if (P.fossil) {   // Fossilhyddan
+    const p = P.fossil, nere = pek.ner && pek.zon?.id === 'stuga_fossil', namn = T(['Fossil Hut', 'Fossilhyddan']), sw = textW(namn) + 8, sx = Math.max(2, Math.round(p.x + 32 - sw / 2));
+    g.drawImage(RT.stuga('fossil', 1), p.x, p.y + (nere ? 1 : 0));
+    namnskylt(sx - 1, p.y + 52, sw + 2, 12, true); skriv(namn, sx + sw / 2, p.y + 54, { align: 'c', color: PAL.vit, shadow: PAL.tra4 });
+    if (stugPrick('fossil')) prick(p.x + 58, p.y + 6);
+    zon('stuga_fossil', p.x + 4, p.y + 4, 56, 60, () => oppna('fossil'), { ljud: 'open' });
+  }
   // svampbodens fyllnad
   { const p = P.bod, inne = bodInne(), tak = bodTak(), full = bodFull();
     stapel(p.x + 9, p.y - 7, 46, 7, inne / tak, full && Math.floor(t * 3) % 2 ? PAL.gul0 : PAL.gul1);
@@ -71,8 +81,9 @@ export function ritaByn(t, oppna, o = {}) {
     zon('erbj_lada', x, y, w, 20, () => oppna('erbjudande', { k: 'gravarlada' }), { ljud: 'open', nyp: 4 });
   }
   // grävhålet och Pim
-  { const p = P.hal; g.drawImage(RT.stuga('hal'), p.x, p.y);
-    const pf = Math.floor(t * 2) % 4 === 0 ? 1 : 0, pb = RT.pim(pf);
+  { const p = P.hal; if (upplast(STATY_LAS)) { const b = RT.staty(); g.drawImage(b, p.x + 56, p.y + 52 - b.height); }
+    g.drawImage(RT.stuga('hal'), p.x, p.y);
+    const pf = Math.floor(t * 2) % 4 === 0 ? 1 : 0, pb = RT.pim(pf, { duk: upplast(DUK_LAS) });
     if (!o.dold) { skugga(p.x - 2, p.y + 47, 9, 2); bild(pb, p.x - 2 - RT.PIM.ox, p.y + 47 - RT.PIM.fot); }
     zon('hal', p.x + 8, p.y + 14, 48, 40, () => oppna('forbered'), { ljud: 'open' }); }
   // lysmaskar
@@ -103,11 +114,18 @@ export function ritaByn(t, oppna, o = {}) {
 
   // ---------- nederdelen: GRÄV, dagens dykning och flikarna ----------
   const bot = H - V.bot - 4, fh = 28, fy = bot - fh;
-  const gy = fy - 34, gw = Math.min(150, W - 70);
+  const gy = fy - 34, tunnlar = gangarOppna(), gw = Math.min(150, W - 70);
   // u5: GRÄV! visar bästa lager, Dagens har en text
-  const gx = Math.round(W / 2 - gw / 2) - 16, gNere = pek.ner && pek.zon?.id === 'grav';
-  knapp('grav', gx, gy, gw, 30, S.basta.lager ? '' : T(['DIG!', 'GRÄV!']), () => oppna('forbered'), { farg: 'gul', ljud: 'open' });
-  if (S.basta.lager) { skriv(T(['DIG!', 'GRÄV!']), gx + gw / 2, gy + 5 + (gNere ? 1 : 0), { align: 'c', color: PAL.tra4 }); skriv(T(['Best: layer {0}', 'Bäst: lager {0}'], S.djupast || S.basta.lager), gx + gw / 2, gy + 16 + (gNere ? 1 : 0), { align: 'c', color: PAL.tra3 }); }
+  const gx0 = Math.round(W / 2 - gw / 2) - 16, gx = tunnlar.length ? Math.max(gx0, 50) : gx0, gb2 = gx0 + gw - gx, gNere = pek.ner && pek.zon?.id === 'grav';
+  knapp('grav', gx, gy, gb2, 30, S.basta.lager ? '' : T(['DIG!', 'GRÄV!']), () => oppna('forbered'), { farg: 'gul', ljud: 'open' });
+  if (S.basta.lager) { skriv(T(['DIG!', 'GRÄV!']), gx + gb2 / 2, gy + 5 + (gNere ? 1 : 0), { align: 'c', color: PAL.tra4 }); skriv(T(['Best: layer {0}', 'Bäst: lager {0}'], S.djupast || S.basta.lager), gx + gb2 / 2, gy + 16 + (gNere ? 1 : 0), { align: 'c', color: PAL.tra3 }); }
+  if (tunnlar.length) {   // sidogångarna: egen knapp bredvid GRÄV!
+    const x = 5, w = gx - 8, nere = pek.ner && pek.zon?.id === 'gangar', s = T(['Tunnel', 'Gångar']);
+    knappRita(x, gy, w, 30, '', { farg: 'lila', nere }); g.drawImage(RT.ikon('gangar'), Math.round(x + w / 2 - 7), gy + 2 + (nere ? 2 : 0));
+    skriv(s, x + w / 2, gy + 17 + (nere ? 2 : 0), { align: 'c', color: PAL.vit, shadow: 'rgba(0,0,0,0.3)' });
+    zon('gangar', x, gy, w, 30, () => oppna('gangar'), { ljud: 'open' });
+    if (tunnlar.some((k) => !gangKlarIdag(k))) prick(x + w - 3, gy + 1);
+  }
   const dx = Math.round(W / 2 + gw / 2) - 10, dg = S.dagens.datum === idag() && S.dagens.gjord, dNere = pek.ner && pek.zon?.id === 'dagens';
   knappRita(dx, gy, 36, 30, '', { farg: 'bla', nere: dNere });
   g.drawImage(RT.ikon('dagens'), dx + 11, gy + 2 + (dNere ? 2 : 0));

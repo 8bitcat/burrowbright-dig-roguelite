@@ -132,7 +132,7 @@ export function lykta(f = 0) { return gor(`lykta${f % 2}`, 12, 24, (P) => { P.re
 // ---------- bakgrunden i genomskärning ----------
 let sparad = null, sparadNyckel = '';
 export function bynBild(W, H0, top, S) {
-  const nyckel = `${W}x${H0}x${top}`;
+  const FO = S.fossil, nyckel = `${W}x${H0}x${top}${FO ? 'f' : ''}`, under = FO && FO.y > S.hal.y + 30;
   if (nyckel === sparadNyckel) return sparad;
   const P = A().Pix(W, H0), hs = A().hash, jt = top + 42, gx = Math.round(W / 2);
   // himlen i platta band, molnen ritas levande ovanpå
@@ -170,7 +170,12 @@ export function bynBild(W, H0, top, S) {
   rum(S.kok.x + 32, S.kok.y - 7, f1, rx); rum(S.bod.x + 32, S.bod.y - 17, f1, rx); rum(S.smedja.x + 32, S.smedja.y - 6, f2, rx); rum(S.stall.x + 32, S.stall.y - 6, f2, rx); rum(gx, S.hal.y + 2, fh, 58);
   gang(S.kok.x + 40, S.bod.x + 24, f1 - 26, f1); gang(S.smedja.x + 40, S.stall.x + 24, f2 - 26, f2);
   for (let y = f1 - 4; y <= fh; y++) for (let x = gx - 8 + Math.round(Math.sin(y * 0.18)); x <= gx + 8 + Math.round(Math.cos(y * 0.15)); x++) satt(x, y);
-  const lj = [[gx - 17, f1 - 14], [gx + 17, f2 - 14], [gx + 19, S.hal.y + 21], [S.kok.x + 32, f1 - 12], [S.bod.x + 32, f1 - 12], [S.smedja.x + 32, f2 - 8], [S.stall.x + 32, f2 - 12]];
+  if (FO) {   // Fossilhyddans rum: under grävhålet, eller till vänster om det på låga skärmar
+    rum(FO.x + 32, FO.y - 6, FO.y + 50, 41);
+    if (under) { for (let y = fh - 4; y <= FO.y + 50; y++) for (let x = gx + 34 + Math.round(Math.sin(y * 0.2)); x <= gx + 47 + Math.round(Math.cos(y * 0.16)); x++) satt(x, y); }
+    else gang(FO.x + 40, gx - 30, FO.y + 26, FO.y + 50);
+  }
+  const lj = [...(FO ? [[FO.x + 32, FO.y + 36], [FO.x + 60, FO.y + 20]] : []), [gx - 17, f1 - 14], [gx + 17, f2 - 14], [gx + 19, S.hal.y + 21], [S.kok.x + 32, f1 - 12], [S.bod.x + 32, f1 - 12], [S.smedja.x + 32, f2 - 8], [S.stall.x + 32, f2 - 12]];
   const vagg = ['#7c5038', '#5e3c2c', '#472d25', '#36221f'].map(H), ar = (x, y) => (x >= 0 && y >= 0 && x < W && y < H0 ? M[y * W + x] : 0);
   for (let y = jt; y < H0; y++) for (let x = 0; x < W; x++) {
     if (!M[y * W + x]) {   // jordkanten runt rummen: ljus golvkant och mörk ram
@@ -188,6 +193,7 @@ export function bynBild(W, H0, top, S) {
   for (const [x, g] of [[gx - 26, f1], [gx + 26, f1], [gx - 26, f2], [gx + 26, f2]]) { P.rect(x - 2, g - 24, 4, 25, R.tra[2]); P.rect(x - 2, g - 24, 1, 25, R.tra[0]); P.rect(x + 1, g - 24, 1, 25, R.tra[4]); P.rect(x - 6, g - 26, 12, 3, R.tra[1]); P.rect(x - 6, g - 26, 12, 1, R.tra[0]); P.rect(x - 6, g - 24, 12, 1, R.tra[4]); }
   // stegen i schaktet
   for (let y = f1 - 2; y < S.hal.y + 26; y++) { P.px(gx - 5, y, R.tra[1]); P.px(gx - 4, y, R.tra[3]); P.px(gx + 4, y, R.tra[2]); P.px(gx + 5, y, R.tra[4]); if ((y - f1) % 5 === 2) for (let x = -3; x <= 3; x++) P.px(gx + x, y, R.tra[0]); if ((y - f1) % 5 === 3) for (let x = -3; x <= 3; x++) P.px(gx + x, y, R.tra[3]); }
+  if (under) for (let y = fh; y < FO.y + 50; y++) { P.px(gx + 37, y, R.tra[1]); P.px(gx + 44, y, R.tra[3]); if ((y - fh) % 5 === 2) for (let x = 38; x <= 43; x++) P.px(gx + x, y, R.tra[0]); }
   for (const g of [f1, f2]) { P.rect(gx - 9, g, 19, 2, R.tra[1]); P.rect(gx - 9, g, 19, 1, R.tra[0]); P.rect(gx - 9, g + 2, 19, 1, R.tra[4]); }
   // fynd i djupet under hålet: kristallfickor, lyssvampar och fossil
   const lagg = (c, x, y) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let j = 0; j < c.height; j++) for (let i = 0; i < c.width; i++) { const k = (j * c.width + i) * 4; if (d[k + 3] > 128) P.px(x + i, y + j, (d[k] << 16) | (d[k + 1] << 8) | d[k + 2]); } };
@@ -196,8 +202,8 @@ export function bynBild(W, H0, top, S) {
   if (y1 - y0 > 10) {
     ficka(Math.round(W * 0.2), y0 + 6, 25, 19, dekor('kristall', 0), [H('#2e5878'), H('#2a3c58')]);
     ficka(Math.round(W * 0.8), y0 + 10, 25, 18, dekor('svamp', 0), [H('#3c6440'), H('#2e4434')]);
-    lagg(dekor('ben', 1), gx - 11, y0 + 8);
-    if (y1 - y0 > 46) { ficka(gx + 6, y0 + 52, 24, 17, dekor('kristall', 2), [H('#5c4078'), H('#3c2c54')]); lagg(dekor('ben', 2), Math.round(W * 0.14), y0 + 48); lagg(dekor('ben', 0), Math.round(W * 0.78), y0 + 50); }
+    if (!under) lagg(dekor('ben', 1), gx - 11, y0 + 8);
+    if (y1 - y0 > 46) { if (!under) ficka(gx + 6, y0 + 52, 24, 17, dekor('kristall', 2), [H('#5c4078'), H('#3c2c54')]); lagg(dekor('ben', 2), Math.round(W * 0.14), y0 + 48); lagg(dekor('ben', 0), Math.round(W * 0.78), y0 + 50); }
   }
   for (const [fx, y] of [[0.05, f1 + 26], [0.95, f2 + 24]]) { const x = fx * W; spets(P, x, y, 4, 8, fx < 0.5 ? 2 : -2); spets(P, x + (fx < 0.5 ? 4 : -4), y + 1, 3, 5, 0); }
   { const x = Math.round(W * 0.5) + 30, y = f1 + 17; kedja(P, [[x, y], [x + 5, y - 2], [x + 10, y + 1], [x + 15, y - 1]], 1.9, 1.7, R.rosa); P.px(x + 16, y - 2, MORK); }

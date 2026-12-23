@@ -12,6 +12,8 @@ const ALIAS = {
   lampa: 'lamp', gnista: 'spark', mat: 'collect', magnet: 'collect', kista: 'gift', 'sköld': 'unlock', kop: 'buy', bygg: 'build',
   gava: 'gift', glad: 'pim_glad', vinst: 'win', forlust: 'lose',
   faller: 'hurt', niva: 'crystal', vaktFaller: 'quake', evo: 'unlock', relik: 'unlock', hopp: 'dig',
+  // utbyggnaden 23 dec
+  rop: 'quake', kast: 'plop', small: 'hit', lak: 'collect', gangsteg: 'unlock', strom: 'warn', kran: 'dig', gangvann: 'win', gangslut: 'lose', fossil: 'gift',
 };
 // hur ofta samma ljud får spelas (sekunder) – så att hundra kryp som dör inte blir ett vrål
 const SPARR = { pop: 0.05, plop: 0.04, hit: 0.07, lamp: 0.25, spark: 0.08, crystal: 0.08, collect: 0.12, hurt: 0.3 };
