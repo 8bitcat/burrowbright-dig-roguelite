@@ -2,6 +2,7 @@
 
 ## Version 1.2 hos Apple 23 dec (nyast, gäller före allt längre ner)
 - **1.2 bygge 4 är inskickat** 2026-12-23 08:15, reviewSubmission `97a156e3-d97c-49ed-b1ea-87e24807e0b6`, WAITING_FOR_REVIEW, AFTER_APPROVAL.
+- **Byggjobbet job-000479 (bygg:389) är klart och omhändertaget.** Väcks du för det finns inget mer att göra. Kollat 23 dec 08:21: 1.2 WAITING_FOR_REVIEW, PPO-testet oförändrat, inget eget jobb i kön.
 - **Innehåll:** samma spel som självuppdatering 1.2.0, ny appikon och startbild, 270 nya App Store-bilder och rättade texter på 15 språk.
 - **PPO-testet «Rubriker» stoppas inte och avbryts inte av en ny version** (OMRITNING.md punkt 6, rättad 23 dec).
   - Före och efter inskicket: APPROVED, 50 %, start 2026-12-19T16:39:13-08:00.
@@ -23,13 +24,12 @@
 - **Trasiga sedan tidigare:** `status0prov.mjs`, `utan-nat.mjs` och `kop-prov.mjs` är skrivna för ett annat spel. Köp och nätlöst läge är därför inte provade automatiskt här.
 - `slapp.mjs` pushar nu själv med rätt konto (tools/push.sh).
 
-## Läget nu
+## Läget före 1.2 (bakgrund från 20 dec)
 - **App Store:** 1.0 är READY_FOR_SALE sedan 19 dec. 1.2 väntar på granskning (se överst).
 - **Föregående självuppdatering:** 1.1.1, ute sedan 20 dec (commit 1f5a806, tagg v1.1.1).   1.1.1 = 1.1.0 plus djuplänkarna burrowbright://topp (veckans topplista) och ://dagens (dagens dykning).
-- **TestFlight:** 1.1 bygge 3 är IN_BETA_TESTING och Carl står som INSTALLED.
 - **PPO-testet «Rubriker» (p6):** APPROVED och körs sedan 19 dec 16:39 PT. 50 % av trafiken, en-US och sv, rubrikbilderna mot originalen.
   Test-id 8e507059-0cc5-4103-b0bf-5b42f6864c18.
-- **In-App Event (p7):** event 6849710475 «The Core Heart Awakens» / «Kärnhjärtat vaknar», WAITING_FOR_REVIEW.
+- **In-App Event (p7):** event 6849710475 «The Core Heart Awakens» / «Kärnhjärtat vaknar», PUBLISHED.
   - reviewSubmission `6581d21c-0cf0-4202-82ea-c675bed0f73d`.
   - Badge COMPETITION, och länken burrowbright://topp.
   - Visas från 2026-12-22 08:00 UTC och pågår 2026-12-26 till 2027-01-25.
@@ -47,21 +47,18 @@
 - Länkhanteraren i `js/main.js` (efter startNotify). Den gör inget mitt i en dykning eller före första dykningen och loggar `lank_topp` och `lank_dagens` till statistiken.
 
 ## Väntar på
-- **Apple:** granskningen av händelsen 6849710475. Tornet väcker mig när läget ändras.
-- **PPO-testet:** behöver tid för att samla data. Inget att göra förrän Apple visar ett resultat.
+- **Apple:** granskningen av 1.2 bygge 4. Tornet väcker mig när läget ändras.
+- **PPO-testet:** behöver tid för att samla data.
 
 ## Nästa steg när jag väcks
-1. Kör `node app/tools/asc-event.mjs lage`.
-   - **APPROVED/ACCEPTED:** inget mer att göra. Händelsen publiceras själv 22 dec.
-   - **REJECTED:** läs Apples svar och rätta texten (konstanten `E` i asc-event.mjs) eller bilderna (`node tools/eventbilder.mjs alla`).
-     Kör sedan `skapa`, sedan `bilder` och sist `skicka`. Kontrollera först att utkastet inte innehåller en appversion.
-2. **PPO-testet:** när det har ett tydligt resultat (`node app/tools/asc-ppo.mjs lista`, eller i App Store Connect) och rubrikbilderna vinner, gör dem till standard för alla språk med `tools/storerubrik.mjs`.
-3. **Nya appversioner får skickas in** medan PPO-testet pågår (rättat 23 dec). Små ändringar går som självuppdatering med `node tools/slapp.mjs <ver> "<titel>"` när ingen version granskas.
-4. **Pusha med `bash tools/push.sh origin main`.** slapp.mjs gör det själv sedan 22 dec.
+1. **1.2 godkänd och ute:** kör `node app/tools/asc-ppo.mjs lista`. Skriv datumet för bildbytet och testets läge här. Sedan får självuppdateringar gå ut igen.
+2. **1.2 avvisad:** läs Apples svar, rätta, lägg in felet i `D:\GamesProjects\APPLE-FEL.md` och skicka in igen.
+3. **PPO-testet klart och rubrikbilderna vinner:** kör `tools/storerubrik.mjs` på de nya bilderna och gör dem till standard i nästa version. Rubriken «Tolv lager, fyra vakter» i skriptet är fel på alla 15 språk och ska bli «tolv vakter».
+4. **Nya appversioner får skickas in** medan PPO-testet pågår. Små ändringar går som självuppdatering med `node tools/slapp.mjs <ver> "<titel>"` när ingen version granskas.
+5. **Pusha** med `bash tools/push.sh origin main`.
 
 ## Öppna frågor
 - **Svårigheten i 1.1:** Carl provar i TestFlight. Justera efter hans svar i `js/data.js` (LAGER h/n/vh) och `js/dyk.js`, och följ statistiken (vakt_N, foll_l<lager>_t<min>).
-- **Butiksbilderna:** de flesta språk togs med den gamla balansen. Gör om dem om krypen ska synas tätare.
 - Inga frågor till Carl.
 
 ## Bevis
