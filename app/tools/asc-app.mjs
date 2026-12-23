@@ -436,6 +436,12 @@ async function asn() {
   console.log(`✓ serveraviseringar: ${a.subscriptionStatusUrl} (${a.subscriptionStatusUrlVersion}), sandlåda ${a.subscriptionStatusUrlForSandbox}`);
 }
 
-const K = { asn, inskick, push, film, koll, info, version, bilder, granskning, pris, bygge, skicka, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node app/tools/asc-app.mjs skicka'); } };
+// bara läsning: Kina ska vara avstängt
+async function kina() {
+  const av = await call('GET', `/v2/appAvailabilities/${(await appen()).id}/territoryAvailabilities?include=territory&limit=200`);
+  const c = av.data.find((t) => t.relationships?.territory?.data?.id === 'CHN');
+  console.log(`Kina: ${c?.attributes.available ? '✗ TILLGÄNGLIG' : '✓ avstängt'} · ${av.data.filter((t) => t.attributes.available).length} länder`);
+}
+const K = { asn, kina, inskick, push, film, koll, info, version, bilder, granskning, pris, bygge, skicka, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node app/tools/asc-app.mjs skicka'); } };
 if (!K[cmd]) { console.log('okänt kommando', cmd); process.exit(1); }
 await K[cmd]();

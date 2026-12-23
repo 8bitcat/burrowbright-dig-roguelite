@@ -46,3 +46,12 @@
 - 2026-12-22 All grafik omritad av Opus 5.6 enligt OMRITNING.md, släppt som självuppdatering 1.2.0 (4b2a376). Före och efter: https://kingensdator.taildec823.ts.net/rapport/burrowbright-dig-roguelite-omritning/
 - 2026-12-22 Appikonen och App Store-bilderna byts inte nu: det kräver en ny appversion, och den skulle avbryta PPO-testet «Rubriker». Nya ikonen finns ritad i koden (`ikonBild` i js/ritning.js).
 - 2026-12-22 Ingen balans, inga priser och inga texter i spelet är ändrade.
+
+## 23 dec
+- 2026-12-23 Rättelse av beslutet 22 dec: ikonen och butiksbilderna behövde inte vänta på PPO-testet. En ny version avbryter inte testet (kollat hos Apple i Imperium och Computer Store Tycoon). 1.2 skickades därför in direkt.
+- 2026-12-23 1.2 bygge 4 inskickat: 97a156e3-d97c-49ed-b1ea-87e24807e0b6, AFTER_APPROVAL, Kina avstängt, inga priser ändrade.
+- 2026-12-23 Texterna sa «fyra vakter» och nämnde Glödkungen, som inte finns i spelet. Nu: tolv vakter och Kärnhjärtat, på 15 språk.
+- 2026-12-23 «gratis» och «grátis» togs bort ur de italienska och portugisiska nyckelorden (APPLE-FEL 2.3.7) och ersattes av «mostri» och «mina».
+- 2026-12-23 Butiksbild 1 och 2: krypen står i en ring runt Pim i stället för ovanpå. Scenen är riktigt spel men uppställd av tools/storebilder.mjs.
+- 2026-12-23 Originalbilderna är utan rubrik, som förut, så att PPO-testet fortfarande jämför med och utan rubrik.
+- 2026-12-23 Kontroller före inskick: inskickskoll 0 fel, likhetskoll högst 7 %, WebKit utan fel, NAMNVAL.md nämner inte spelet (namnet behålls).

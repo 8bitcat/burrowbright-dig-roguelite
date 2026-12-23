@@ -1,16 +1,30 @@
-# Burrowbright: Dig Roguelite – överlämning (2026-12-22, omritningen klar)
+# Burrowbright: Dig Roguelite – överlämning (2026-12-23, 1.2 hos Apple)
 
-## Omritningen 22 dec (nyast, gäller före det som står längre ner)
+## Version 1.2 hos Apple 23 dec (nyast, gäller före allt längre ner)
+- **1.2 bygge 4 är inskickat** 2026-12-23 08:15, reviewSubmission `97a156e3-d97c-49ed-b1ea-87e24807e0b6`, WAITING_FOR_REVIEW, AFTER_APPROVAL.
+- **Innehåll:** samma spel som självuppdatering 1.2.0, ny appikon och startbild, 270 nya App Store-bilder och rättade texter på 15 språk.
+- **PPO-testet «Rubriker» stoppas inte och avbryts inte av en ny version** (OMRITNING.md punkt 6, rättad 23 dec).
+  - Före och efter inskicket: APPROVED, 50 %, start 2026-12-19T16:39:13-08:00.
+  - Originalbilderna byts när 1.2 går ut. Siffror före och efter det datumet går inte att jämföra rakt av.
+  - Testets variant visar fortfarande den gamla grafiken med rubriker.
+- **När 1.2 är ute:** kör `node app/tools/asc-ppo.mjs lista` och skriv datumet för bildbytet och testets läge här.
+- **Medan 1.2 granskas:** ingen självuppdatering. Ändringar byggs som 1.2 med nästa byggnummer till TestFlight, och inskicket rörs inte.
+- **TestFlight:** 1.2 bygge 4 är IN_BETA_TESTING, Carl INSTALLED.
+- **Spelet har inget Game Center**, så det finns inga Game Center-bilder att byta.
+- **Verktyg:** `asc-app.mjs bilder --om` byter hela set med få anrop och fortsätter efter ett avbrott. ASC-verktygen (asc-app, asc-xtool) väntar ut `_lock/asc-paus.json`.
+- **Gammal grafik finns kvar** i händelsens bilder (6849710475, redan publicerad) och i köpens granskningsbild, som bara Apple ser.
+
+## Omritningen 22 dec
 - All grafik är omritad av Opus 5.6. Ute som **självuppdatering 1.2.0** (4b2a376, tagg v1.2.0). Zip-filen på Pages har rätt sha256.
 - Tornsidan med före och efter: https://kingensdator.taildec823.ts.net/rapport/burrowbright-dig-roguelite-omritning/ (görs om med `python tools/tornsida.py <version>`).
-- Händelsen 6849710475 är PUBLISHED. App Store-versionen är 1.0 READY_FOR_SALE, ingen version granskas.
-- **Väntar tills PPO-testet är klart:** ny appikon (`ikonBild` i js/ritning.js) och nya App Store-bilder, i nästa appversion.
+- Händelsen 6849710475 är PUBLISHED. App Store-versionen är 1.0 READY_FOR_SALE.
+- Ny appikon och nya App Store-bilder: med i 1.2 (se ovan).
 - **Prov:** `prov.mjs <språk> --del=ny|rutor|dyk` (kör delarna samtidigt), `prov-nytt.mjs`, `www-prov.mjs` (paketet), `fps.mjs`, `omritning.mjs`, `ark.mjs`.
 - **Trasiga sedan tidigare:** `status0prov.mjs`, `utan-nat.mjs` och `kop-prov.mjs` är skrivna för ett annat spel. Köp och nätlöst läge är därför inte provade automatiskt här.
 - `slapp.mjs` pushar nu själv med rätt konto (tools/push.sh).
 
 ## Läget nu
-- **App Store:** 1.0 är READY_FOR_SALE sedan 19 dec. Ingen ny version är inskickad.
+- **App Store:** 1.0 är READY_FOR_SALE sedan 19 dec. 1.2 väntar på granskning (se överst).
 - **Föregående självuppdatering:** 1.1.1, ute sedan 20 dec (commit 1f5a806, tagg v1.1.1).   1.1.1 = 1.1.0 plus djuplänkarna burrowbright://topp (veckans topplista) och ://dagens (dagens dykning).
 - **TestFlight:** 1.1 bygge 3 är IN_BETA_TESTING och Carl står som INSTALLED.
 - **PPO-testet «Rubriker» (p6):** APPROVED och körs sedan 19 dec 16:39 PT. 50 % av trafiken, en-US och sv, rubrikbilderna mot originalen.
@@ -42,7 +56,7 @@
    - **REJECTED:** läs Apples svar och rätta texten (konstanten `E` i asc-event.mjs) eller bilderna (`node tools/eventbilder.mjs alla`).
      Kör sedan `skapa`, sedan `bilder` och sist `skicka`. Kontrollera först att utkastet inte innehåller en appversion.
 2. **PPO-testet:** när det har ett tydligt resultat (`node app/tools/asc-ppo.mjs lista`, eller i App Store Connect) och rubrikbilderna vinner, gör dem till standard för alla språk med `tools/storerubrik.mjs`.
-3. **Skicka ingen ny appversion till App Review medan PPO-testet pågår**, eftersom den avbryter testet. Kodändringar går som självuppdatering med `node tools/slapp.mjs <ver> "<titel>"`.
+3. **Nya appversioner får skickas in** medan PPO-testet pågår (rättat 23 dec). Små ändringar går som självuppdatering med `node tools/slapp.mjs <ver> "<titel>"` när ingen version granskas.
 4. **Pusha med `bash tools/push.sh origin main`.** slapp.mjs gör det själv sedan 22 dec.
 
 ## Öppna frågor
