@@ -4,6 +4,7 @@ import { gor, R, H, MORK, ell, lem, kedja, poly, spets } from './form.js';
 import { dekor } from './mark.js';
 const A = () => window.ARK;
 
+const HALLSTEN = [H('#c8b8a0'), H('#ac9a84'), H('#8c7a68'), H('#6a5a4e')];
 // ---------- byggdelar ----------
 function tegel(P, x0, y0, x1, y1, kant, ramp) {   // takpannor i förskjutna rader inom kant(y) → [vänster, höger]
   for (let y = y0; y < y1; y++) { const [a, b] = kant(y), rad = Math.floor((y - y0) / 4), i = (y - y0) % 4; for (let x = Math.max(x0, Math.round(a)); x < Math.min(x1, Math.round(b)); x++) { const k = (x + rad * 3) % 6; P.px(x, y, i === 3 ? ramp[3] : k === 5 ? ramp[2] : i === 0 ? ramp[0] : k > 3 ? ramp[2] : ramp[1]); } }
@@ -93,6 +94,26 @@ const STUGA = {
     P.rect(54, 16, 2, 24, R.tra[2]); P.rect(55, 16, 1, 24, R.tra[4]); P.rect(50, 15, 7, 2, R.tra[1]); P.rect(47, 17, 6, 1, R.sten[2]); P.rect(48, 18, 5, 6, R.gul[1]); P.rect(49, 19, 2, 3, R.gul[0]); P.rect(47, 24, 7, 1, R.sten[3]); P.rect(50, 16, 1, 1, R.sten[3]);
     // jordhögen bredvid
     ell(P, 6, 45, 5.4, 4, R.jord.slice(0, 5)); ell(P, 58, 46, 4.4, 3, R.jord.slice(0, 5));
+  },
+  // Fossilhyddan: ett litet museum av sandsten under ett valv av mammutbetar, ammonit i gaveln och fossil i montrarna
+  fossil: (P) => {
+    const sand = [H('#f6dca4'), H('#dcb878'), H('#b88c50'), H('#8a6238')], ben = [H('#fffaf0'), H('#f0dcb4'), H('#d0b080'), H('#987448')];
+    mur(P, 8, 25, 48, 24, sand); P.rect(8, 25, 48, 2, sand[3]);
+    P.rect(4, 48, 56, 3, R.sten[2]); P.rect(4, 48, 56, 1, R.sten[0]); P.rect(4, 50, 56, 1, R.sten[3]);
+    // taket av skifferplattor med gavel
+    tegel(P, 2, 10, 62, 27, (y) => { const t = (y - 10) / 17; return [22 - t * 19, 42 + t * 19]; }, [H('#8cb0c0'), H('#6a8ea4'), H('#4e6e86'), H('#364e68')]);
+    poly(P, [[17, 27], [32, 8], [47, 27]], (x, y) => (x < 26 ? sand[0] : x < 38 ? sand[1] : sand[2])); lem(P, 32, 7, 16, 27, 1.5, 1.5, R.tra); lem(P, 32, 7, 48, 27, 1.5, 1.5, R.tra.slice(1));
+    // ammoniten i gaveln
+    ell(P, 32, 20, 5.2, 5, [H('#ffe8a8'), H('#f0c060'), H('#c89038'), H('#8a5c24')]);
+    { let q = null; for (let i = 0; i < 22; i++) { const v = i * 0.55, r = 4.4 - i * 0.2, x = 32 + Math.cos(v) * r, y = 20 + Math.sin(v) * r; if (q) P.linje(Math.round(q[0] - 0.5), Math.round(q[1] - 0.5), Math.round(x - 0.5), Math.round(y - 0.5), H('#74502c')); q = [x, y]; } }
+    // porten mellan två betar
+    rundDorr(P, 32, 48, 7, R.kri.slice(2, 6), sand);
+    for (const s of [-1, 1]) kedja(P, [[32 + s * 11, 49], [32 + s * 13.4, 41], [32 + s * 10, 33.4], [32 + s * 2, 29.4]], 3.3, 1.8, sand[3]);
+    kedja(P, [[21, 49], [18.6, 41], [22, 33.4], [30, 29.4]], 2.2, 0.8, ben); kedja(P, [[43, 49], [45.4, 41], [42, 33.4], [34, 29.4]], 2.2, 0.8, ben);
+    // montrarna: ett kranium och en trilobit
+    fonster(P, 11, 34, 6, 7); fonster(P, 47, 34, 6, 7); ell(P, 14, 39, 1.8, 1.6, ben[0]); P.px(14, 38, MORK); ell(P, 50, 38.4, 1.6, 2.2, R.jord[2]);
+    // en grävlåda med ben och en skylt
+    P.rect(53, 44, 9, 5, R.tra[2]); P.rect(53, 44, 9, 1, R.tra[0]); P.rect(53, 48, 9, 1, R.tra[4]); lem(P, 55, 43, 60, 40, 0.8, 0.8, ben); ell(P, 60.6, 39.6, 1.2, 1.2, ben[0]); ell(P, 3.6, 47, 3, 2.4, HALLSTEN);
   },
   // en tom tomt med skylt (inte byggd än); priset skrivs på skylten
   tomt: (P) => {

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#6b4128"><script src="../js/kit.js"></script><canvas id="c"></canvas>
+<script type="module">
+// Arket med utbyggnadens grafik bredvid spelets gamla figurer i samma skala: tools/ark-ny.mjs
+import * as RT from '../js/ritning.js';
+const c = document.getElementById('c'), S = 4; c.width = 1560; c.height = 1500; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = '#6b4128'; g.fillRect(0, 0, c.width, c.height);
+let x = 8, y = 6, rad = 0;
+const ny = () => { x = 8; y += rad + 8; rad = 0; };
+const rub = (s) => { if (x > 8) ny(); g.fillStyle = '#f2d58a'; g.font = '16px sans-serif'; g.fillText(s, 8, y + 14); y += 20; };
+const l = (b) => { if (x + b.width * S > c.width) ny(); g.drawImage(b, x, y, b.width * S, b.height * S); x += b.width * S + 10; rad = Math.max(rad, b.height * S); };
+const F = ['ammonit', 'trilobit', 'fjader', 'mygga', 'tand', 'ormbunke', 'agg', 'fisk', 'bete', 'drake'], AV = [2, 3, 3, 4, 4, 4, 4, 5, 5, 6];
+rub('Gammalt: Pim, skalbaggar, kryp'); l(RT.pim(0)); for (const b of ['bumle', 'skrapa', 'pansar', 'stjarnis', 'glodis']) l(RT.bagge(b, 0)); for (const f of ['mask', 'svampis', 'snigel']) l(RT.fiende(f, 0)); l(RT.kista(0)); l(RT.dekor('ben', 1)); l(RT.dekor('kristall', 0));
+rub('Nytt: Guldhalsduken, Benborren, Prick, Tordis och kulan, Molly, puffbomben, lyssten, kran öppen/halv/stängd, fossilbit, staty'); l(RT.pim(0, { duk: 1 })); l(RT.pim(0, { duk: 1, borr: 'ben', slag: 1 })); for (const b of ['prick', 'tordis']) for (const f of [0, 1]) l(RT.bagge(b, f)); l(RT.kula(0)); l(RT.molly(0)); l(RT.molly(1)); l(RT.bombSkott(0)); l(RT.lyssten(0)); l(RT.lyssten(1)); l(RT.kran(0, 0)); l(RT.kran(0.5, 1)); l(RT.kran(1)); l(RT.fossilbit(1)); l(RT.staty());
+rub('Fossilen färdiga'); F.forEach((k) => l(RT.fossil(k)));
+rub('Fossilen halvfärdiga'); F.forEach((k, i) => l(RT.fossil(k, Math.ceil(AV[i] / 2), AV[i])));
+rub('Stugorna: gamla och Fossilhyddan'); l(RT.stuga('kok', 1)); l(RT.stuga('bod', 2)); l(RT.stuga('smedja', 3)); l(RT.stuga('stall', 1)); l(RT.stuga('fossil', 1));
+rub('Ikoner: gamla, sedan nya'); for (const k of ['borr', 'lampa', 'sten', 'skalv', 'sporer', 'kraft', 'takt', 'laka', 'tur', 'gava', 'karta', 'bok']) l(RT.ikon(k)); ny(); for (const k of ['rop', 'bomb', 'langa', 'blick', 'borr_ben', 'lampa_mane', 'g_mork', 'g_vatten', 'g_kist', 'g_svarm', 'g_bland', 'gangar', 'macka', 'paj', 'te', 'soppa', 'kort', 'matsack', 'fossil', 'duk']) l(RT.ikon(k));
+ny(); rub('Mot grottans riktiga mark: ljust, i mörkerkanten och i Mörka gången (jord, kristall, svamp, kärna)');
+{ const x0 = 8; ['rot', 'kri', 'svp', 'glo'].forEach((m, mi) => { const q = document.createElement('canvas'); q.width = 94; q.height = 90; const h = q.getContext('2d'), gm = RT.golv(m);
+    for (let ty = 0; ty < 90; ty += RT.GOLV_RUTA) for (let tx = 0; tx < 94; tx += RT.GOLV_RUTA) h.drawImage(gm, tx, ty);
+    [0, 1, 2].forEach((r) => { const yy = r * 30; h.drawImage(RT.bagge('tordis', 0), 2, yy + 9); h.drawImage(RT.kula(0), 18, yy + 9); h.drawImage(RT.lyssten(0), 35, yy + 5); h.drawImage(RT.fossilbit(1), 56, yy + 10); h.drawImage(RT.bagge('prick', 0), 72, yy + 9); if (r) { h.globalAlpha = r === 1 ? 0.45 : 0.7; h.fillStyle = '#1b1420'; h.fillRect(0, yy, 94, 30); h.globalAlpha = 1; } });
+    g.drawImage(q, x0 + mi * 386, y, 94 * S, 90 * S); }); }
+window.__klar = true;
+</script>

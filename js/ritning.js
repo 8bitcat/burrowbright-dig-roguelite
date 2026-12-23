@@ -2,17 +2,19 @@
 // en bildpunkt per spelpixel, ljus uppifrån vänster, 3–5 platta toner, sel-out-kontur, varmt. Inga bildfiler.
 // Marken och dekoren ligger i mark.js, byn och stugorna i hus.js (båda nås härifrån).
 import { gor, R, H, MORK, ell, lem, kedja, poly, spets, skalad } from './form.js';
+import { NYIKON, sockel } from './nyrit.js';
+export { fossil, fossilbit, molly, lyssten, kran, kula, bombSkott } from './nyrit.js';
 export { golv, dekor, LYSER, GOLV_RUTA } from './mark.js';
 export { stuga, bynBild, moln, lykta } from './hus.js';
 const A = () => window.ARK;
 const TAU = Math.PI * 2;
-const BORRFARG = { stal: R.sten, rot: R.svamp, glod: R.glod, kristall: R.kri };
+const BORRFARG = { ben: R.puts, stal: R.sten, rot: R.svamp, glod: R.glod, kristall: R.kri };
 
 // ================= PIM, mullvaden =================
 // 36×26, vänd åt höger, mitten x 18 och fötterna på rad 23. f = 0–3 gångcykel, slag = borrens stöt, ont = röd blink
 export const PIM = { ox: 18, oy: 16, fot: 23 };
 export function pim(f = 0, o = {}) {
-  const k = `pim${f}${o.slag ? 's' : ''}${o.ont ? 'o' : ''}${o.borr || 'stal'}`;
+  const k = `pim${f}${o.slag ? 's' : ''}${o.ont ? 'o' : ''}${o.duk ? 'g' : ''}${o.borr || 'stal'}`, duk = o.duk ? R.gul : R.rod;
   return gor(k, 36, 26, (P) => {
     const st = [0, 1, 0, -1][f % 4], upp = f % 2 ? -1 : 0, y = upp;
     // svansen
@@ -39,8 +41,8 @@ export function pim(f = 0, o = {}) {
     for (let x = 15; x <= 24; x++) { const yy = Math.round(8.4 - Math.sqrt(Math.max(0, 1 - ((x - 19.5) / 6.4) ** 2)) * 2 + (x > 21 ? (x - 21) * 0.4 : 0)); P.px(x, yy + y, R.jord[4]); P.px(x, yy + 1 + y, R.jord[5]); }
     ell(P, 23, 5.6 + y, 2.6, 2.6, [R.gul[1], R.gul[2], R.gul[3]]); ell(P, 23.7, 5.6 + y, 1.5, 1.6, H('#fff8d8')); P.px(24, 6 + y, R.gul[1]);
     // röda halsduken runt halsen
-    kedja(P, [[14.6, 12.4 + y], [16.4, 16 + y], [20, 17.4 + y]], 1.5, 1.3, R.rod); P.px(16, 14 + y, R.rod[0]); P.px(18, 18 + y, R.rod[3]);
-    kedja(P, [[14.4, 12 + y], [10.6, 9.4 + y - st * 0.6], [6.6, 9.6 + y + st]], 1.5, 1.2, R.rod); P.px(6, 11 + y + st, R.rod[2]);
+    kedja(P, [[14.6, 12.4 + y], [16.4, 16 + y], [20, 17.4 + y]], 1.5, 1.3, duk); P.px(16, 14 + y, duk[0]); P.px(18, 18 + y, duk[3]);
+    kedja(P, [[14.4, 12 + y], [10.6, 9.4 + y - st * 0.6], [6.6, 9.6 + y + st]], 1.5, 1.2, duk); P.px(6, 11 + y + st, duk[2]);
     // borren och grävtassen
     const bx = o.slag ? 4 : [0, 0, 1, 0][f % 4], by = o.slag ? -1 : 0, b = BORRFARG[o.borr] || R.sten, n = b.length - 1;
     P.rect(19 + bx, 18 + y + by, 4, 3, R.tra[2]); P.rect(19 + bx, 18 + y + by, 4, 1, R.tra[1]); P.px(19 + bx, 20 + y + by, R.tra[4]);
@@ -52,7 +54,7 @@ export function pim(f = 0, o = {}) {
 }
 
 // ================= skalbaggarna (husdjur), 16×13 =================
-const BAGGFARG = { bumle: R.gul, skrapa: R.jord.slice(0, 4), pansar: R.gras.slice(0, 4), stjarnis: R.kri.slice(1, 5), glodis: R.glod.slice(0, 4) };
+const BAGGFARG = { prick: R.rod, tordis: [H('#c8c0f8'), H('#9088d8'), H('#6860a8'), H('#443c78')], bumle: R.gul, skrapa: R.jord.slice(0, 4), pansar: R.gras.slice(0, 4), stjarnis: R.kri.slice(1, 5), glodis: R.glod.slice(0, 4) };
 function baggeRita(K, typ, f) {
   const skal = BAGGFARG[typ] || R.gul, u = f % 2 ? -0.5 : 0, n = [R.natt[0], R.natt[1], R.natt[2]];
   for (let i = 0; i < 3; i++) { const x = 4 + i * 3, s = (i + f) % 2 ? 0.8 : -0.8; K.lem(x, 9, x + s, 11.4, 0.5, 0.5, R.natt[2]); }
@@ -64,6 +66,8 @@ function baggeRita(K, typ, f) {
   if (typ === 'bumle') for (const x of [4, 10]) K.lem(x, 4 + u, x, 9.4 + u, 0.5, 0.5, R.jord[5]);
   else if (typ === 'skrapa') { K.lem(3, 5 + u, 5, 9 + u, 0.4, 0.4, skal[3]); K.lem(13.6, 9 + u, 15, 8 + u, 0.5, 0.4, R.tra[1]); }
   else if (typ === 'pansar') { K.lem(3, 6 + u, 11, 6 + u, 0.4, 0.4, skal[3]); K.lem(3.4, 8.6 + u, 10.6, 8.6 + u, 0.4, 0.4, skal[3]); }
+  else if (typ === 'prick') { for (const [x, y] of [[4.4, 5.2], [9, 4.6], [5.4, 8.6], [9.6, 8.2]]) K.ell(x, y + u, 0.95, 0.95, R.natt[3]); }
+  else if (typ === 'tordis') { K.lem(13.4, 5 + u, 13.8, 2 + u, 0.9, 0.4, skal[1]); for (const x of [4.4, 9.8]) K.lem(x, 4.4 + u, x, 9.4 + u, 0.35, 0.35, skal[3]); K.px(5.6, 4.4 + u, skal[0], 2, 0.8); }
   else for (const [x, y] of [[4.6, 5], [9.4, 6], [5.4, 8.4]]) K.px(x, y + u, typ === 'glodis' ? R.gul[0] : R.vit[0]);
   K.px(4.4, 3.8 + u, skal[0], 1.6, 0.9);
   K.oga(12.6, 6 + u, R.vit[0], 1, 1.6, null); K.px(13, 6.8 + u, MORK, 0.6, 0.8);
@@ -221,6 +225,23 @@ const FRITA = {
 };
 
 // ================= vakterna: fyra sorter × tre utseenden, så att alla tolv lagren har en egen vakt =================
+// Pims staty (dag 24): Pims egen figur i brons med guldhalsduken kvar i guld, på en sockel
+let statyBild = null;
+export function staty() {
+  if (statyBild) return statyBild;
+  const b = pim(0, { duk: 1 }), so = sockel(), c = document.createElement('canvas'); c.width = 36; c.height = PIM.fot + 18;
+  const cg = c.getContext('2d'); cg.drawImage(so, 0, PIM.fot - 1); cg.drawImage(b, 1, 0);
+  const guld = new Set(R.gul), d = cg.getImageData(0, 0, 36, PIM.fot), a = d.data, brons = [0x3e2418, 0x6c3e20, 0x9c6230, 0xc88a48, 0xecba78, 0xffe8b8];
+  const src = b.getContext('2d').getImageData(0, 0, Math.min(35, b.width), Math.min(PIM.fot, b.height)), q = src.data;
+  for (let y = 0; y < src.height; y++) for (let x = 0; x < src.width; x++) {
+    const i = (y * src.width + x) * 4, o = (y * 36 + x + 1) * 4; if (!q[i + 3]) continue;
+    if (guld.has((q[i] << 16) | (q[i + 1] << 8) | q[i + 2])) continue;
+    const L = (q[i] * 0.4 + q[i + 1] * 0.45 + q[i + 2] * 0.15) / 255, n = brons[L < 0.17 ? 0 : L < 0.32 ? 1 : L < 0.44 ? 2 : L < 0.6 ? 3 : L < 0.85 ? 4 : 5];
+    a[o] = n >> 16; a[o + 1] = (n >> 8) & 255; a[o + 2] = n & 255;
+  }
+  cg.putImageData(d, 0, 0); statyBild = c;
+  return c;
+}
 export const vaktSort = (lager) => (Math.max(1, lager) - 1) % 3;
 export function vakt(typ, f = 0, v = 0) {
   if (!VRITA[typ]) typ = 'jattemask';
@@ -386,13 +407,13 @@ export function kopBild(k) {
 
 // ================= ikoner (14×14) för val, butik och knappar =================
 export function ikon(namn) {
-  const I = ICON[namn];
+  const I = ICON[namn] || NYIKON[namn];
   return gor(`ik_${namn}`, 14, 14, (P) => { if (I) I(P); else ell(P, 7, 7, 5, 5, R.sten); });
 }
 const borrIkon = (b) => (P) => { const n = b.length - 1; lem(P, 2.8, 11.4, 5.4, 8.8, 1.9, 1.9, R.tra); lem(P, 6, 8, 6.6, 7.4, 2.6, 2.6, R.gul); for (let i = 0; i < 14; i++) { const t = i / 14, r = 2.5 * (1 - t) + 0.3; for (let j = -4; j <= 4; j++) { const o = j / 4 * r; P.px(7.4 + t * 5.2 + o * 0.7, 6.8 - t * 5.2 + o * 0.7, Math.floor(t * 6 + 0.4) % 2 ? b[n - 1] : j < 0 ? b[0] : b[1]); } } };
 const ruta = (P, x, y, w, h, c) => { P.rect(x, y, w, h, c[1]); P.rect(x, y, w, 1, c[0]); P.rect(x, y + h - 1, w, 1, c[2]); };
 const ICON = {
-  borr: borrIkon(R.sten), borr_stal: borrIkon(R.sten), borr_rot: borrIkon(R.svamp), borr_glod: borrIkon(R.glod), borr_kristall: borrIkon(R.kri),
+  borr: borrIkon(R.sten), borr_stal: borrIkon(R.sten), borr_rot: borrIkon(R.svamp), borr_glod: borrIkon(R.glod), borr_kristall: borrIkon(R.kri), borr_ben: borrIkon(R.puts),
   lampa: (P) => { P.rect(1, 9, 9, 2, R.jord[3]); P.rect(1, 9, 9, 1, R.jord[1]); ell(P, 5.6, 6.6, 3.8, 3.8, R.gul.slice(1)); ell(P, 6.6, 6.6, 2.3, 2.4, [H('#fffbe0'), R.gul[0], R.gul[1]]); for (const [x, y] of [[11, 3], [12, 6], [11, 9]]) { P.px(x, y, R.gul[0]); P.px(x - 1, y, R.gul[1]); } },
   sten: (P) => { lem(P, 7, 12, 7, 8, 1.2, 1.1, R.tra); lem(P, 7, 8, 3, 3.4, 1.1, 0.9, R.tra); lem(P, 7, 8, 11, 3.4, 1.1, 0.9, R.tra.slice(1)); P.linje(3, 3, 7, 5, R.rod[2]); P.linje(11, 3, 7, 5, R.rod[2]); ell(P, 7, 4.4, 2.1, 2, R.sten.slice(0, 4)); },
   rotter: (P) => { for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; ell(P, 7 + Math.cos(a) * 3.8, 7 + Math.sin(a) * 3.8, 1.3, 1.3, [R.tra[0], R.tra[1], R.tra[3]]); } for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; P.px(7 + Math.cos(a) * 5.7, 7 + Math.sin(a) * 5.7, R.tra[i > 0 && i < 5 ? 3 : 1]); } P.px(4, 4, R.gras[1]); P.px(10, 9, R.gras[2]); },
