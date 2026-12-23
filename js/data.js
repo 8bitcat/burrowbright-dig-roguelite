@@ -186,9 +186,10 @@ export const TID = { lager: 180, forsta: 95, dagens: 90 };
 // de tre första nivåerna går fort (m3): nivå 2 efter ungefär 9 s, nivå 3 efter 20 s, nivå 4 efter 35 s
 export const xpTill = (niva) => (niva <= 3 ? [0, 2, 5, 9][niva] : Math.round(5 + niva * 5 + niva * niva * 0.5));
 // glimmer man tar hem: varje lager ger 22 % mer än lager 1. Krypen är 2–3 gånger fler längre ner och släpper fler korn, så kornets
-// värde delas med det (balansrundan 23 dec: förut gav en enda djup dykning mer än hela byn kostade). Första dykningen är som förut.
-export const GLIMMER = 0.18;
+// värde delas med det (balansrundan 23 dec: förut gav en enda djup dykning mer än hela byn kostade). Första dykningen är som förut
+// och de tre nästa trappas ner, så att början inte blir långsammare.
+export const GLIMMER = 0.18, GLIMMER_START = [1, 0.6, 0.4, 0.28];
 export const lagerLon = (lager) => 1 + (lager - 1) * 0.22;
-export const glimmerFaktor = (lager, miljo = lagerInfo(lager).m) => GLIMMER * lagerLon(lager) / ((lagerInfo(lager).n / LAGER[1].n) * MILJO[miljo].korn);
+export const glimmerFaktor = (lager, miljo = lagerInfo(lager).m, korn = GLIMMER) => korn * lagerLon(lager) / ((lagerInfo(lager).n / LAGER[1].n) * MILJO[miljo].korn);
 // gratiskorten när man börjar djupare: ungefär så många som den som grävt hela vägen har hunnit få, utan kistorna
 export const gratisKort = (lager) => (lager > 1 ? Math.min(40, Math.round(12 + lager * 3.5)) : 0);

@@ -1,7 +1,7 @@
 // Burrowbright – dykningen: Pim, krypen, vakten, vapnen, glimret och nivåerna. Bara simulering, ritas i dykvy.js.
 // Ett lager tar 3 minuter (första dykningen 95 s, dagens dykning 90 s per lager). Sedan kommer lagrets vakt.
 // Besegrad vakt: gå djupare eller vänd hem med fynden. Faller Pim flyr den hem och tappar 40 % av fynden.
-import { LAGER, MILJO, FIENDE, VAKT, VAPEN, EGEN, MAXNIVA, PLATSER, TID, LAMPOR, xpTill, glimmerFaktor, gratisKort, ANTAL_LAGER, lagerInfo, EVO, RELIKER, RELIK_VAR, SPOTT } from './data.js';
+import { LAGER, MILJO, FIENDE, VAKT, VAPEN, EGEN, MAXNIVA, PLATSER, TID, LAMPOR, xpTill, GLIMMER, GLIMMER_START, glimmerFaktor, gratisKort, ANTAL_LAGER, lagerInfo, EVO, RELIKER, RELIK_VAR, SPOTT } from './data.js';
 import { S, vapenPool, egenPool, extraVal, harRelik, baggSteg } from './lager.js';
 
 export const D = { aktiv: false };
@@ -27,7 +27,7 @@ export function startaDyk({ lager = 1, dagens = false, forsta = false, borr = nu
   rnd = dagens ? seedRng(dagNr() * 7919 + 17) : Math.random;
   const kok = S.kok, lampa = LAMPOR[S.val.lampa] || LAMPOR.sprackla;
   Object.assign(D, {
-    aktiv: true, lager, startLager: lager, dagens, dagNr: dagNr(), forsta, laget: 'spel',
+    aktiv: true, lager, startLager: lager, dagens, korn: (!dagens && GLIMMER_START[S.dyk]) || GLIMMER, dagNr: dagNr(), forsta, laget: 'spel',
     t: 0, total: 0, kryp: 0, fynd: 0, rad: 0, vaktBesegrad: 0, lagerTid: (forsta ? TID.forsta : dagens ? TID.dagens : TID.lager) + (harRelik('tid') ? 10 : 0),
     pim: { x: 0, y: 0, vx: 0, vy: 0, dir: 0, fx: 1, hp: 0, max: 0, skydd: 0, f: 0, ft: 0, ont: 0, slag: 0, sk: 0 },
     bas: { liv: 100 + kok.liv * 10, skada: 1 + kok.skada * 0.06, fart: 44 * (1 + kok.fart * 0.04), nos: 22 * (1 + kok.nos * 0.15), glimmer: 1 + kok.glimmer * 0.08, ljus: 70 * (1 + kok.ljus * 0.06) * lampa.r, bran: lampa.bran },
@@ -520,7 +520,7 @@ function plockUppdatera(dt) {
 }
 function ta(pl) {
   if (pl.typ === 'gl') {
-    D.fynd += pl.v * (D.forsta ? 1 : glimmerFaktor(D.lager, miljoFor(D.lager))) * D.tur;
+    D.fynd += pl.v * glimmerFaktor(D.lager, miljoFor(D.lager), D.korn) * D.tur;
     D.rad += pl.v;
     D.xp += pl.v;
     hand('plopp');
