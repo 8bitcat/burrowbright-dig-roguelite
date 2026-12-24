@@ -215,9 +215,9 @@ const RUTA = {
   slut(d, t) {
     const res = d.res || {};
     const GG = res.gang, titel = GG && res.hemma ? (GG.vann ? T(['Tunnel cleared!', 'Gången klar!']) : T(["Time's up!", 'Tiden är slut!'])) : res.karnan ? T(['The core!', 'Kärnan!']) : res.hemma ? T(['Home again!', 'Hemma igen!']) : T(['Pim fled home', 'Pim flydde hem']);
-    const rad3 = radMed(), kan = rad3.filter((x) => x.c <= S.glimmer).slice(0, 3);
+    const rad3 = radMed(), kan = rad3.filter((x) => x.c <= S.glimmer).slice(0, V.H - V.top - V.bot < 330 ? 1 : 3);
     const tips = !res.hemma ? fallTips() : null, nyheter = d.nyheter || [];
-    const r = ram(232, 130 + (res.hemma ? 0 : 38) + (kan.length ? 14 + kan.length * 24 : 14) + nyheter.length * 11 + (d.rekord ? 14 : 0), titel, { stang: false });
+    const r = ram(232, 130 + (res.hemma ? 0 : 38) + (kan.length ? 14 + kan.length * 24 : 14) + (nyheter.length + (d.nasta ? 1 : 0)) * 11 + (d.rekord ? 14 : 0), titel, { stang: false });
     let y = r.iy + 2;
     if (!res.hemma) y += stycke(T(['The critters got too close, so Pim scurried home and dropped some glimmer on the way.', 'Krypen kom för nära, så Pim skuttade hem och tappade lite glimmer på vägen.']), r.ix, y, r.iw, { color: ink2 }) + 2;
     const rader = [
@@ -239,6 +239,7 @@ const RUTA = {
     if (d.rekord && upp >= 1) { const b = Math.max(0, 1 - (sek - 1.1) / 0.25); skriv(T(['New record!', 'Nytt rekord!']), V.W / 2, y - Math.round(Math.sin(Math.min(1, (sek - 1.1) / 0.25) * Math.PI) * 4) * (b > 0 ? 1 : 0), { align: 'c', color: PAL.rod2 }); }
     if (d.rekord) y += 14;
     for (const s2 of nyheter) { skriv(s2, V.W / 2, y, { align: 'c', color: PAL.gras3 }); y += 11; }
+    if (d.nasta) { skriv(d.nasta, V.W / 2, y, { align: 'c', color: PAL.kri3 }); y += 11; }
     // u2: «Nu har du råd med» med köpknapp direkt i resultatet, annars vad nästa sak kostar
     if (kan.length) {
       skriv(T(['Now you can afford', 'Nu har du råd med']), r.ix, y, { color: ink }); y += 12;

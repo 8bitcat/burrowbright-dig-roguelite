@@ -15,11 +15,12 @@ const avEsc = (s) => s.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g
 
 function samla() {
   const ut = new Map();
-  for (const f of fs.readdirSync(JS).filter((f) => f.endsWith('.js') && !['stats8.js', 'flerspel8.js', 'kit.js', 'font.js', 'i18n'].includes(f))) {
+  for (const f of fs.readdirSync(JS).filter((f) => f.endsWith('.js') && !['stats8.js', 'kopskydd.js', 'flerspel8.js', 'kit.js', 'font.js', 'i18n'].includes(f))) {
     const src = fs.readFileSync(path.join(JS, f), 'utf8');
     for (const m of src.matchAll(PAR)) {
       const en = avEsc(m[1] ?? m[2]), sv = avEsc(m[3] ?? m[4]);
       if (!/[A-Za-z]/.test(en) || /^\d+$/.test(en)) continue;
+      if (/^[a-z]+$/.test(en) && /^[a-z]+$/.test(sv) && en !== 'glimmer') continue;   // nycklar i data (t.ex. BLANDNING), inte texter
       if (f === 'main.js' && /^\d{10}$/.test(en)) continue;
       if (!ut.has(en)) ut.set(en, { en, sv, fil: f });
     }

@@ -153,7 +153,7 @@ export const BAGGAR = {
   pansar: { namn: ['Shellby', 'Pansarn'], text: ['Blocks one hit each layer.', 'Stoppar en träff per lager.'], las: 'svit7' },
   stjarnis: { namn: ['Twinkle', 'Stjärnis'], text: ['Shoots little stars.', 'Skjuter små stjärnor.'], las: 'svit14' },
   prick: { namn: ['Dot', 'Prick'], text: ['Heals Pim now and then.', 'Läker Pim då och då.'], las: 'svit8' },
-  tordis: { namn: ['Roly', 'Tordis'], text: ['Rolls a ball that bowls critters over.', 'Rullar en kula som välter kryp.'], las: 'svit17' },
+  tordis: { namn: ['Roly', 'Tordis'], text: ['Rolls a ball into critters.', 'Rullar en kula som välter kryp.'], las: 'svit17' },
   glodis: { namn: ['Glowy', 'Glödis'], text: ['Zaps critters with bright sparks.', 'Zappar kryp med klara gnistor.'], las: 'kop' },
 };
 
@@ -212,10 +212,10 @@ export const GANGAR = {
 export const BLANDNING = [['mork', 'vagor'], ['strom', 'kistor'], ['mork', 'kranar'], ['strom', 'vagor'], ['mork', 'kistor'], ['strom', 'stenar']];
 // liv/antal/bett = krypen jämfört med lagret de hämtas från, kort = uppgraderingar man börjar med, per steg
 export const GANG = {
-  liv: [0.42, 0.55], antal: [0.62, 0.72], bett: [0.7, 0.85], kort: 10, bonus: 160,
+  liv: [0.4, 0.46], antal: [0.6, 0.66], bett: [0.58, 0.68], kort: 10, bonus: 160,
   falna: 16, svagast: 0.38,                       // mörkret: sekunder från fullt sken till det svagaste
-  strom: 21, stromByte: 7, stromVarsel: 1.5,       // vattnet: bildpunkter/s, hur ofta den vänder
-  avstand: [130, 185], kranTid: 2.4, kranRadie: 20, kistaAvstand: [190, 270], kistTid: [85, 110], kistRing: 9,
+  strom: 18, stromByte: 7, stromVarsel: 1.5,       // vattnet: bildpunkter/s, hur ofta den vänder
+  avstand: [130, 185], kranTid: 1.8, kranRadie: 20, kistaAvstand: [190, 270], kistTid: [85, 110], kistRing: 9,
   maxTid: [300, 360],                             // ingen gång varar längre än så (Kistjakten har sin egen klocka)
   vagPaus: 1.6, vagTid: 15, vagAntal: [9, 4],     // svärmen: första vågens kryp och hur många fler per våg
 };

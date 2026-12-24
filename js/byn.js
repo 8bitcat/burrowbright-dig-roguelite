@@ -18,7 +18,7 @@ export function stugPlatser() {
   const hy = rad2 + 78 - o1, fy = hy + 76, plats = fy + 66 <= V.H - V.bot - 66;   // Fossilhyddan under hålet, eller till vänster på låga skärmar
   return {
     ...(upplast(STATY_LAS) ? { staty: true } : {}),
-    ...(fossilOppen() ? { fossil: plats ? { x: mitt - 32, y: fy } : { x: 4, y: hy + 2 } } : {}),
+    ...(fossilOppen() ? { fossil: plats ? { x: mitt - 32, y: fy } : { x: 4, y: Math.min(hy + 2, V.H - V.bot - 66 - 66) } } : {}),
     kok: { x: Math.round(w * 0.27) - 32, y: rad1 },
     bod: { x: Math.round(w * 0.73) - 32, y: rad1 },
     smedja: { x: Math.round(w * 0.27) - 32, y: rad2 },

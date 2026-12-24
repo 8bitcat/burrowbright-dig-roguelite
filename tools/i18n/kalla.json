@@ -1,15 +1,15 @@
 [
  {
-  "en": "1 day in a row",
-  "sv": "1 dag i rad"
+  "en": "Fossil Hut",
+  "sv": "Fossilhyddan"
  },
  {
-  "en": "{0} days in a row",
-  "sv": "{0} dagar i rad"
+  "en": "1 day dug",
+  "sv": "1 grävd dag"
  },
  {
-  "en": "Start a streak",
-  "sv": "Börja en svit"
+  "en": "{0} days dug",
+  "sv": "{0} grävda dagar"
  },
  {
   "en": "Gift",
@@ -26,6 +26,10 @@
  {
   "en": "Best: layer {0}",
   "sv": "Bäst: lager {0}"
+ },
+ {
+  "en": "Tunnel",
+  "sv": "Gångar"
  },
  {
   "en": "Daily",
@@ -228,6 +232,22 @@
   "sv": "Skärvor flyger framför Pim."
  },
  {
+  "en": "Mole Call",
+  "sv": "Mullvadsropet"
+ },
+ {
+  "en": "A loud squeak shoves critters back.",
+  "sv": "Ett högt pip knuffar bort krypen."
+ },
+ {
+  "en": "Puff Bomb",
+  "sv": "Puffbomben"
+ },
+ {
+  "en": "Throws a mushroom that goes boom.",
+  "sv": "Kastar en svamp som smäller."
+ },
+ {
   "en": "Big Heart",
   "sv": "Stort hjärta"
  },
@@ -300,6 +320,22 @@
   "sv": "+12 % glimmer."
  },
  {
+  "en": "Long Arms",
+  "sv": "Långa armar"
+ },
+ {
+  "en": "Weapons reach 7% further.",
+  "sv": "Vapnen når 7 % längre."
+ },
+ {
+  "en": "Sharp Eyes",
+  "sv": "Skarp blick"
+ },
+ {
+  "en": "8% chance of double damage.",
+  "sv": "8 % chans till dubbel skada."
+ },
+ {
   "en": "Thorn Mantle",
   "sv": "Törnemantel"
  },
@@ -362,6 +398,22 @@
  {
   "en": "The drill spins all the way round.",
   "sv": "Borren snurrar hela varvet runt."
+ },
+ {
+  "en": "Mole Choir",
+  "sv": "Mullvadskören"
+ },
+ {
+  "en": "The call rings out in every direction.",
+  "sv": "Ropet hörs åt alla håll."
+ },
+ {
+  "en": "Thunder Puff",
+  "sv": "Dundersvampen"
+ },
+ {
+  "en": "More bombs with a much bigger boom.",
+  "sv": "Fler bomber som smäller mycket större."
  },
  {
   "en": "Guardian Tooth",
@@ -492,6 +544,14 @@
   "sv": "Varje träff splittras i skärvor."
  },
  {
+  "en": "Bone Drill",
+  "sv": "Benborren"
+ },
+ {
+  "en": "Every fifth jab is a giant swing.",
+  "sv": "Var femte stöt är en jättesväng."
+ },
+ {
   "en": "Sharper tip",
   "sv": "Vassare spets"
  },
@@ -536,6 +596,14 @@
   "sv": "Mindre ljus som bränner hårt."
  },
  {
+  "en": "Moon Lamp",
+  "sv": "Månlampan"
+ },
+ {
+  "en": "Its glow pulls glimmer from afar.",
+  "sv": "Skenet drar till sig glimmer."
+ },
+ {
   "en": "No beetle",
   "sv": "Ingen skalbagge"
  },
@@ -574,6 +642,22 @@
  {
   "en": "Shoots little stars.",
   "sv": "Skjuter små stjärnor."
+ },
+ {
+  "en": "Dot",
+  "sv": "Prick"
+ },
+ {
+  "en": "Heals Pim now and then.",
+  "sv": "Läker Pim då och då."
+ },
+ {
+  "en": "Roly",
+  "sv": "Tordis"
+ },
+ {
+  "en": "Rolls a ball into critters.",
+  "sv": "Rullar en kula som välter kryp."
  },
  {
   "en": "Glowy",
@@ -668,8 +752,8 @@
   "sv": "Hela grytet"
  },
  {
-  "en": "Everything below in one bundle: Glowy, 1,500 glimmer, an extra upgrade choice, the double shed and the Crystal Drill.",
-  "sv": "Allt nedan i ett paket: Glödis, 1 500 glimmer, ett extra uppgraderingsval, dubbel svampbod och Kristallborren."
+  "en": "Everything in one bundle: Glowy, 1,500 glimmer, an extra upgrade choice, the double shed and the Crystal Drill.",
+  "sv": "Allt i ett paket: Glödis, 1 500 glimmer, ett extra uppgraderingsval, dubbel svampbod och Kristallborren."
  },
  {
   "en": "Digger's Crate",
@@ -696,8 +780,8 @@
   "sv": "Skattkistan"
  },
  {
-  "en": "40,000 glimmer: enough for almost every upgrade in the village.",
-  "sv": "40 000 glimmer: räcker till nästan varje förbättring i byn."
+  "en": "40,000 glimmer for the kitchen, the shed and the smithy.",
+  "sv": "40 000 glimmer till köket, svampboden och smedjan."
  },
  {
   "en": "Glimmer Pouch",
@@ -706,6 +790,182 @@
  {
   "en": "2,000 glimmer for the kitchen or the smithy.",
   "sv": "2 000 glimmer till köket eller smedjan."
+ },
+ {
+  "en": "The Dark Tunnel",
+  "sv": "Mörka gången"
+ },
+ {
+  "en": "Your lamp is dying. Glow stones light it again.",
+  "sv": "Lampan falnar. Lysstenar tänder den igen."
+ },
+ {
+  "en": "Glow stones",
+  "sv": "Lysstenar"
+ },
+ {
+  "en": "The Flooded Tunnel",
+  "sv": "Översvämmade gången"
+ },
+ {
+  "en": "The current pushes everyone. Shut the taps.",
+  "sv": "Strömmen knuffar alla. Stäng kranarna."
+ },
+ {
+  "en": "Taps",
+  "sv": "Kranar"
+ },
+ {
+  "en": "The Chest Hunt",
+  "sv": "Kistjakten"
+ },
+ {
+  "en": "Find the chests before the time is up.",
+  "sv": "Hitta kistorna innan tiden är slut."
+ },
+ {
+  "en": "Chests",
+  "sv": "Kistor"
+ },
+ {
+  "en": "The Swarm",
+  "sv": "Svärmen"
+ },
+ {
+  "en": "Hold out against wave after wave.",
+  "sv": "Håll ut mot våg efter våg."
+ },
+ {
+  "en": "Waves",
+  "sv": "Vågor"
+ },
+ {
+  "en": "The Mixed Tunnel",
+  "sv": "Blandgången"
+ },
+ {
+  "en": "Two rules at once. A new mix every day.",
+  "sv": "Två regler på en gång. Ny blandning varje dag."
+ },
+ {
+  "en": "Today",
+  "sv": "I dag"
+ },
+ {
+  "en": "Ammonite",
+  "sv": "Ammonit"
+ },
+ {
+  "en": "+5% health.",
+  "sv": "+5 % hälsa."
+ },
+ {
+  "en": "Trilobite",
+  "sv": "Trilobit"
+ },
+ {
+  "en": "Take 4% less damage.",
+  "sv": "Tål 4 % mer."
+ },
+ {
+  "en": "Ancient Feather",
+  "sv": "Urfågelns fjäder"
+ },
+ {
+  "en": "+3% speed.",
+  "sv": "+3 % fart."
+ },
+ {
+  "en": "Amber Fly",
+  "sv": "Bärnstensflugan"
+ },
+ {
+  "en": "+5% glimmer.",
+  "sv": "+5 % glimmer."
+ },
+ {
+  "en": "Shark Tooth",
+  "sv": "Hajtanden"
+ },
+ {
+  "en": "+4% damage.",
+  "sv": "+4 % skada."
+ },
+ {
+  "en": "Stone Fern",
+  "sv": "Stenbunken"
+ },
+ {
+  "en": "Heal 10% when a guardian falls.",
+  "sv": "Läk 10 % när en vakt faller."
+ },
+ {
+  "en": "Dino Egg",
+  "sv": "Dinoägget"
+ },
+ {
+  "en": "Beetles grow 50% faster.",
+  "sv": "Skalbaggar växer 50 % fortare."
+ },
+ {
+  "en": "Stone Fish",
+  "sv": "Stenfisken"
+ },
+ {
+  "en": "Weapons are 3% faster.",
+  "sv": "Vapnen är 3 % snabbare."
+ },
+ {
+  "en": "Mammoth Tusk",
+  "sv": "Mammutbeten"
+ },
+ {
+  "en": "+8% damage to guardians.",
+  "sv": "+8 % skada på vakter."
+ },
+ {
+  "en": "Little Dragon",
+  "sv": "Lilla draken"
+ },
+ {
+  "en": "Hot soup",
+  "sv": "Varm soppa"
+ },
+ {
+  "en": "Heals 40%",
+  "sv": "Läker 40 %"
+ },
+ {
+  "en": "A card",
+  "sv": "Ett kort"
+ },
+ {
+  "en": "One more pick",
+  "sv": "Ett val till"
+ },
+ {
+  "en": "Pepper Roll",
+  "sv": "Pepparmacka"
+ },
+ {
+  "en": "+15% damage",
+  "sv": "+15 % skada"
+ },
+ {
+  "en": "Berry Pie",
+  "sv": "Bärpaj"
+ },
+ {
+  "en": "+25% health",
+  "sv": "+25 % hälsa"
+ },
+ {
+  "en": "Clover Tea",
+  "sv": "Klöverte"
+ },
+ {
+  "en": "+20% glimmer",
+  "sv": "+20 % glimmer"
  },
  {
   "en": "LAYER {0}",
@@ -722,6 +982,14 @@
  {
   "en": "LV {0}",
   "sv": "NIV {0}"
+ },
+ {
+  "en": "Tunnel cleared!",
+  "sv": "Gången klar!"
+ },
+ {
+  "en": "Time's up!",
+  "sv": "Tiden är slut!"
  },
  {
   "en": "Cave-in! Keep moving!",
@@ -752,6 +1020,14 @@
   "sv": "Relik: {0}!"
  },
  {
+  "en": "Fossil complete!",
+  "sv": "Fossilet är helt!"
+ },
+ {
+  "en": "A fossil piece!",
+  "sv": "En fossilbit!"
+ },
+ {
   "en": "Glimmer!",
   "sv": "Glimmer!"
  },
@@ -774,6 +1050,30 @@
  {
   "en": "The Mushroom Shed grows glimmer while you are away. Tap it. Tap Harvest to collect the glimmer. Then dig again and go deeper!",
   "sv": "Svampboden odlar glimmer medan du är borta. Tryck på den. Tryck på Skörda för att ta glimret. Gräv sedan igen och kom djupare!"
+ },
+ {
+  "en": "This is Molly! She sells hot soup or an extra card for glimmer from this dive.",
+  "sv": "Det här är Molly! Hon säljer varm soppa eller ett extra kort för glimmer från den här dykningen."
+ },
+ {
+  "en": "A side tunnel has opened! It has its own rules. Tap here to see it.",
+  "sv": "En sidogång har öppnat! Den har egna regler. Tryck här för att se den."
+ },
+ {
+  "en": "No guardian here, just a task. Tap Enter to try it!",
+  "sv": "Här finns ingen vakt, bara ett uppdrag. Tryck på Gå in och prova!"
+ },
+ {
+  "en": "You have found every piece of a fossil! Tap the Fossil Hut.",
+  "sv": "Du har hittat alla bitar till ett fossil! Tryck på Fossilhyddan."
+ },
+ {
+  "en": "Tap here to put it together. Pim gets its skill for good.",
+  "sv": "Tryck här för att sätta ihop det. Pim får dess förmåga för alltid."
+ },
+ {
+  "en": "New! Pack one treat for the next dive. It costs a little glimmer.",
+  "sv": "Nytt! Packa en rätt till nästa dykning. Den kostar lite glimmer."
  },
  {
   "en": "Skip guide",
@@ -808,6 +1108,18 @@
   "sv": "Köp något i köket"
  },
  {
+  "en": "Today's bonus: +{0} glimmer",
+  "sv": "Dagens bonus: +{0} glimmer"
+ },
+ {
+  "en": "{0} is complete! Take it to the hut.",
+  "sv": "{0} är hel! Ta den till hyddan."
+ },
+ {
+  "en": "Fossil: {0} {1}/{2}",
+  "sv": "Fossil: {0} {1}/{2}"
+ },
+ {
   "en": "{0} grew to stage {1}!",
   "sv": "{0} växte till steg {1}!"
  },
@@ -816,12 +1128,92 @@
   "sv": "Mormors uppdrag klart! Hämta det i köket."
  },
  {
+  "en": "Build the stable to meet it.",
+  "sv": "Bygg stallet för att träffa den."
+ },
+ {
+  "en": "The Fossil Hut!",
+  "sv": "Fossilhyddan!"
+ },
+ {
+  "en": "Guardians now drop fossil pieces. Whole fossils make Pim stronger. And Molly waits with her backpack after each guardian!",
+  "sv": "Vakterna tappar nu fossilbitar. Hela fossil gör Pim starkare. Och Molly väntar med sin ryggsäck efter varje vakt!"
+ },
+ {
   "en": "New beetle friend!",
   "sv": "Ny skalbaggsvän!"
  },
  {
-  "en": "{0} days in a row! A new beetle has moved into the stable.",
-  "sv": "{0} dagar i rad! En ny skalbagge har flyttat in i stallet."
+  "en": "A side tunnel opens!",
+  "sv": "En sidogång öppnar!"
+ },
+ {
+  "en": "A deeper tunnel!",
+  "sv": "En djupare gång!"
+ },
+ {
+  "en": "{0} level II: tougher critters and a bigger bonus. Win level I first.",
+  "sv": "{0} nivå II: tuffare kryp och större bonus. Klara nivå I först."
+ },
+ {
+  "en": "The lunch box!",
+  "sv": "Matsäcken!"
+ },
+ {
+  "en": "Lunch box",
+  "sv": "Matsäck"
+ },
+ {
+  "en": "Pack a roll, a pie or some tea before you dig. It lasts for one dive.",
+  "sv": "Packa en macka, en paj eller lite te innan du gräver. Det räcker i en dykning."
+ },
+ {
+  "en": "A new weapon!",
+  "sv": "Ett nytt vapen!"
+ },
+ {
+  "en": "Look for the card when you level up.",
+  "sv": "Kortet kan komma när du når en ny nivå."
+ },
+ {
+  "en": "A new skill!",
+  "sv": "En ny egenskap!"
+ },
+ {
+  "en": "A new lamp!",
+  "sv": "En ny lampa!"
+ },
+ {
+  "en": "A new drill!",
+  "sv": "En ny borr!"
+ },
+ {
+  "en": "The Golden Scarf!",
+  "sv": "Guldhalsduken!"
+ },
+ {
+  "en": "Golden Scarf",
+  "sv": "Guldhalsduken"
+ },
+ {
+  "en": "Granny knitted it from golden thread. Pim will never take it off.",
+  "sv": "Mormor har stickat den av guldtråd. Pim tänker aldrig ta av sig den."
+ },
+ {
+  "en": "A statue of Pim!",
+  "sv": "En staty av Pim!"
+ },
+ {
+  "en": "Statue of Pim",
+  "sv": "Statyn av Pim"
+ },
+ {
+  "en": "The whole village is proud of its bravest digger.",
+  "sv": "Hela byn är stolt över sin modigaste grävare."
+ },
+ {
+  "en": "Next day you dig: {0}",
+  "sv": "Nästa dag du gräver: {0}"
  },
  {
   "en": "Try the Crystal Drill!",
@@ -862,6 +1254,10 @@
  {
   "en": "Not enough glimmer yet.",
   "sv": "Inte tillräckligt med glimmer än."
+ },
+ {
+  "en": "Pim is not hurt.",
+  "sv": "Pim är inte skadad."
  },
  {
   "en": "glimmer",
@@ -964,10 +1360,6 @@
   "sv": "Svampboden är full: {0} glimmer väntar på dig."
  },
  {
-  "en": "You have dug {0} days in a row. One dive tonight keeps the streak going.",
-  "sv": "Du har grävt {0} dagar i rad. En dykning i kväll håller sviten vid liv."
- },
- {
   "en": "The shed is overflowing and the critters are getting bold. Pim misses you!",
   "sv": "Boden svämmar över och krypen blir kaxiga. Pim saknar dig!"
  },
@@ -1002,6 +1394,10 @@
  {
   "en": "Beetle",
   "sv": "Skalbagge"
+ },
+ {
+  "en": "Lunch box, one dive",
+  "sv": "Matsäck, en dykning"
  },
  {
   "en": "Chest cards",
@@ -1064,8 +1460,8 @@
   "sv": "Lager {0}"
  },
  {
-  "en": "+{0}% glimmer per grain",
-  "sv": "+{0} % glimmer per korn"
+  "en": "{0}% more glimmer than layer 1",
+  "sv": "{0} % mer glimmer än lager 1"
  },
  {
   "en": "If Pim falls you keep {0}%",
@@ -1078,6 +1474,14 @@
  {
   "en": "Next guardian: {0}",
   "sv": "Nästa vakt: {0}"
+ },
+ {
+  "en": "Molly: Good luck, dear!",
+  "sv": "Molly: Lycka till, vännen!"
+ },
+ {
+  "en": "Molly: Pick one!",
+  "sv": "Molly: Ta en sak!"
  },
  {
   "en": "Into the Deep: layer {0}",
@@ -1134,6 +1538,10 @@
  {
   "en": "Next: {0} for {1} glimmer",
   "sv": "Nästa: {0} för {1} glimmer"
+ },
+ {
+  "en": "Tunnels",
+  "sv": "Sidogångar"
  },
  {
   "en": "Dig again",
@@ -1196,12 +1604,12 @@
   "sv": "Dag {0}"
  },
  {
-  "en": "{0} days in a row: +{1}% on gifts",
-  "sv": "{0} dagar i rad: +{1} % på gåvorna"
+  "en": "{0} days dug: +{1}% on gifts",
+  "sv": "{0} grävda dagar: +{1} % på gåvorna"
  },
  {
-  "en": "A new beetle friend joins at {0} days in a row. One missed day is forgiven.",
-  "sv": "En ny skalbaggsvän kommer vid {0} dagar i rad. En missad dag förlåts."
+  "en": "A new beetle friend joins after {0} days of digging. A missed day costs nothing.",
+  "sv": "En ny skalbaggsvän kommer efter {0} grävda dagar. En missad dag kostar inget."
  },
  {
   "en": "Open gift",
@@ -1226,6 +1634,50 @@
  {
   "en": "Critter Book",
   "sv": "Krypboken"
+ },
+ {
+  "en": "Every day, the first win in each tunnel gives a bonus. If Pim falls you keep {0}% of the glimmer.",
+  "sv": "Varje dag ger första segern i varje gång en bonus. Faller Pim behåller du {0} % av glimret."
+ },
+ {
+  "en": "Side tunnels",
+  "sv": "Sidogångarna"
+ },
+ {
+  "en": "Opens after {0} days dug",
+  "sv": "Öppnar efter {0} grävda dagar"
+ },
+ {
+  "en": "Enter",
+  "sv": "Gå in"
+ },
+ {
+  "en": "{0} of {1} pieces",
+  "sv": "{0} av {1} bitar"
+ },
+ {
+  "en": "On display! Pim has this skill now.",
+  "sv": "Monterad! Pim har förmågan nu."
+ },
+ {
+  "en": "Assemble for {0}",
+  "sv": "Montera för {0}"
+ },
+ {
+  "en": "Guardians and side tunnels hide the pieces.",
+  "sv": "Vakter och sidogångar gömmer bitarna."
+ },
+ {
+  "en": "Every fossil is found!",
+  "sv": "Alla fossil är hittade!"
+ },
+ {
+  "en": "Pieces to find right now: {0}",
+  "sv": "Bitar att hitta just nu: {0}"
+ },
+ {
+  "en": "No more pieces today. Dig tomorrow for new ones!",
+  "sv": "Inga fler bitar i dag. Gräv i morgon så finns nya!"
  },
  {
   "en": "Your friend code",
@@ -1388,8 +1840,8 @@
   "sv": "Relikhyllan"
  },
  {
-  "en": "Found in every tenth elite chest.",
-  "sv": "Finns i var tionde elitkista."
+  "en": "Found in elite chests.",
+  "sv": "Finns i elitkistor."
  },
  {
   "en": "Keep it?",
@@ -1402,10 +1854,6 @@
  {
   "en": "You dug with it for free. Keep it?",
   "sv": "Du grävde gratis med den. Behålla den?"
- },
- {
-  "en": "Offer ends in {0}",
-  "sv": "Erbjudandet slutar om {0}"
  },
  {
   "en": "Buy for {0}",
@@ -1446,6 +1894,10 @@
  {
   "en": "Nice!",
   "sv": "Toppen!"
+ },
+ {
+  "en": "What's new in the cave",
+  "sv": "Nytt i grottan"
  },
  {
   "en": "Granny's tasks today",
@@ -1546,6 +1998,10 @@
  {
   "en": "{0}: next level",
   "sv": "{0}: nästa nivå"
+ },
+ {
+  "en": "Assemble: {0}",
+  "sv": "Montera: {0}"
  },
  {
   "en": "Drill: {0}",

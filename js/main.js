@@ -4,7 +4,7 @@ import { T, tal } from './sprak.js';
 import { g, V, PAL, anpassa, rect, panel, skriv, textW, zonerKlara, pekskarm, pek, zonAv, zonLista, zon, bild } from './skarm.js';
 import * as RT from './ritning.js';
 import { S, nySpelare, spara, markeraDag, speldagar, svitDyk, idag, bodFull, ladaErbjudande, ager, uppdragNotera, uppdragKlara, baggSteg, startlager, harBorr, harLampa, harBagge, gangNotera, baggXpNotera, dagnyttNu, matsackOppen, gangarOppna, fossilLage } from './lager.js';
-import { MILJO, KOP, BAGGAR, BORRAR, LAMPOR, GANGAR, FOSSIL, VAPEN, EGEN } from './data.js';
+import { MILJO, KOP, BAGGAR, BORRAR, LAMPOR, GANGAR, FOSSIL, VAPEN, EGEN, DAGNYTT } from './data.js';
 import { D, vidHandelse, startaDyk, uppdatera, styr, djupare, slut, avsluta, paus, miljoFor, valjBasta } from './dyk.js';
 import { ritaDyk } from './dykvy.js';
 import { ritaByn, stugPlatser } from './byn.js';
@@ -121,7 +121,7 @@ function slutet(res) {
   if (S.dyk > 1 && !kanKopa()) window.balans8?.ingetAttKopa();
   if (rekord && S.dyk > 1 && res.lager >= 3) happyMoment('rekord', speldagar());
   guideHandelse('slut');
-  visa('slut', { res, rekord: rekord && S.dyk > 1, nyheter });
+  visa('slut', { res, rekord: rekord && S.dyk > 1, nyheter, nasta: nastaDag() });
 }
 function tillByn() {
   avsluta(); G.var = 'byn'; musikNu();
@@ -147,6 +147,11 @@ function nyhetText(x) {
     case 'duk': return { titel: T(['The Golden Scarf!', 'Guldhalsduken!']), namn: T(['Golden Scarf', 'Guldhalsduken']), bild: RT.pim(0, { duk: 1 }), text: T(['Granny knitted it from golden thread. Pim will never take it off.', 'Mormor har stickat den av guldtråd. Pim tänker aldrig ta av sig den.']) };
     default: return { titel: T(['A statue of Pim!', 'En staty av Pim!']), namn: T(['Statue of Pim', 'Statyn av Pim']), bild: RT.staty(), text: T(['The whole village is proud of its bravest digger.', 'Hela byn är stolt över sin modigaste grävare.']) };
   }
+}
+// nästa mål: vad nästa grävda dag öppnar (visas i resultatet)
+function nastaDag() {
+  const x = DAGNYTT.filter((y) => y.n === (S.svit.bast || 0) + 1 && !(y.sort === 'gang2' && !S.gangar[y.k]?.v1)).at(-1);
+  return x ? T(['Next day you dig: {0}', 'Nästa dag du gräver: {0}'], nyhetText(x).namn) : null;
 }
 function nyheterna() {
   const l = dagnyttNu();
