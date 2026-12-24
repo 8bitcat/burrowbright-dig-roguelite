@@ -216,10 +216,11 @@ const RUTA = {
     const res = d.res || {};
     const GG = res.gang, titel = GG && res.hemma ? (GG.vann ? T(['Tunnel cleared!', 'Gången klar!']) : T(["Time's up!", 'Tiden är slut!'])) : res.karnan ? T(['The core!', 'Kärnan!']) : res.hemma ? T(['Home again!', 'Hemma igen!']) : T(['Pim fled home', 'Pim flydde hem']);
     const rad3 = radMed(), kan = rad3.filter((x) => x.c <= S.glimmer).slice(0, V.H - V.top - V.bot < 330 ? 1 : 3);
-    const tips = !res.hemma ? fallTips() : null, nyheter = d.nyheter || [];
-    const r = ram(232, 130 + (res.hemma ? 0 : 38) + (kan.length ? 14 + kan.length * 24 : 14) + (nyheter.length + (d.nasta ? 1 : 0)) * 11 + (d.rekord ? 14 : 0), titel, { stang: false });
+    const tips = !res.hemma ? (d.tips ||= fallTips()) : null, nyheter = d.nyheter || [], flydde = T(['The critters got too close, so Pim scurried home and dropped some glimmer on the way.', 'Krypen kom för nära, så Pim skuttade hem och tappade lite glimmer på vägen.']);
+    const fallH = res.hemma ? 0 : wrap(flydde, 212).length * LINE + 2 + (res.tappat ? 14 + (tips ? wrap(tips, 212).length * LINE : 0) : 0);   // texterna när Pim föll, olika långa på olika språk
+    const r = ram(232, 130 + fallH + (kan.length ? 14 + kan.length * 24 : 14) + (nyheter.length + (d.nasta ? 1 : 0)) * 11 + (d.rekord ? 14 : 0), titel, { stang: false });
     let y = r.iy + 2;
-    if (!res.hemma) y += stycke(T(['The critters got too close, so Pim scurried home and dropped some glimmer on the way.', 'Krypen kom för nära, så Pim skuttade hem och tappade lite glimmer på vägen.']), r.ix, y, r.iw, { color: ink2 }) + 2;
+    if (!res.hemma) y += stycke(flydde, r.ix, y, r.iw, { color: ink2 }) + 2;
     const rader = [
       GG ? [T(GANGAR[GG.typ].namn) + (GG.steg === 2 ? ' II' : ''), `${GG.n}/${GG.mal}`] : [T(['Deepest layer', 'Djupaste lager']), String(res.lager)],
       [T(['Time', 'Tid']), tid(res.tid)],
