@@ -1,7 +1,7 @@
 // Burrowbright – start, bildrutan, styrspaken och allt som binder ihop byn, dykningen, rutorna, ljudet och appen.
 import { VERSION, WEB, APP_STORE_ID, BUNDLE, STATS_APP } from './config.js';
 import { T, tal } from './sprak.js';
-import { g, V, PAL, anpassa, rect, panel, skriv, textW, zonerKlara, pekskarm, pek, zonAv, zon, bild } from './skarm.js';
+import { g, V, PAL, anpassa, rect, panel, skriv, textW, zonerKlara, pekskarm, pek, zonAv, zonLista, zon, bild } from './skarm.js';
 import * as RT from './ritning.js';
 import { S, nySpelare, spara, markeraDag, speldagar, svitDyk, idag, bodFull, ladaErbjudande, ager, uppdragNotera, uppdragKlara, baggSteg, startlager, harBorr, harLampa, harBagge, gangNotera, baggXpNotera, dagnyttNu, matsackOppen, gangarOppna, fossilLage } from './lager.js';
 import { MILJO, KOP, BAGGAR, BORRAR, LAMPOR, GANGAR, FOSSIL, VAPEN, EGEN } from './data.js';
@@ -168,7 +168,7 @@ function erbjudanden() {
   if (ledigt && S.prov && S.prov.kvar === 0 && !S.prov.visad && !ager('kristallborr')) { G.erbjPass = true; S.prov.visad = true; spara(); st8('erbjudande_visat'); st8('erbj_borr'); visa('erbjudande', { k: 'kristallborr', prov: true }); return; }
   if (ledigt && S.dyk >= 2 && bodFull() && !S.erbj.bod && !ager('dubbelbod')) { G.erbjPass = true; S.erbj.bod = true; st8('erbjudande_visat'); st8('erbj_bod'); visa('erbjudande', { k: 'dubbelbod' }); }
 }
-window.__visa = visa; window.__stang = stang; window.__dyk = (o) => dykNu(o); window.__V = V; window.__zon = zonAv;
+window.__visa = visa; window.__stang = stang; window.__dyk = (o) => dykNu(o); window.__V = V; window.__zon = zonAv; window.__zoner = zonLista;
 window.__platser = () => { if (G.var === 'dyk' && D.laget === 'spel' && !oppen()) visa('platser'); };
 window.__paus = () => { if (D.laget !== 'spel' || oppen()) return; paus(true); visa('paus'); };
 
@@ -211,7 +211,7 @@ handlingar({
     toast(T(['Not enough glimmer yet.', 'Inte tillräckligt med glimmer än.']), PAL.rod0);
   },
   erbjNej: (k) => st8('erbj_nej_' + k),
-  gravIgen: (vart = 'forbered') => { tillByn(); if (!oppen()) oppna(vart); },
+  gravIgen: (vart = 'forbered') => { tillByn(); if (!oppen() || vart === 'gangar' || forberedBehovs()) oppna(vart); },
   monterat: (k) => { ljud.spela('evo'); st8('fossil_monterad_' + k); toast(T(FOSSIL[k].text), PAL.gul0); },
   mollyKopt: (k) => { ljud.spela('buy'); st8('molly_' + k); },
   mollyNej: (k) => { ljud.spela('warn'); toast(k === 'soppa' && D.pim.hp >= D.pim.max ? T(['Pim is not hurt.', 'Pim är inte skadad.']) : T(['Not enough glimmer yet.', 'Inte tillräckligt med glimmer än.']), PAL.rod0); },
@@ -307,6 +307,7 @@ startNotify((djup) => { if (G.var !== 'byn') return; if (djup === 'bod') visa('s
 const visaInfo = () => appinfo().then((i) => { G.info = `Burrowbright ${i.spel}` + (i.app ? ` · app ${i.app}` : '') + (i.vantar ? ` · ${T(['update ready', 'uppdatering klar'])}` : ''); }).catch(() => {});
 vidAppinfo(visaInfo); visaInfo();
 if (nySpelare) st8('ny_spelare');
+if (S.dyk > 0 && !guideAktiv()) { nyheterna(); spara(); }   // den som uppdaterar appen får se det som öppnat direkt
 if (borta >= 3 && S.dyk > 0) {
   const gava = borta >= 14 ? 1500 : borta >= 7 ? 800 : 400;
   S.glimmer += gava; S.glimmerTot += gava; spara(true); st8('valkommen_tillbaka');

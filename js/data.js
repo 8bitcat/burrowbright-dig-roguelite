@@ -217,7 +217,7 @@ export const GANG = {
   strom: 21, stromByte: 7, stromVarsel: 1.5,       // vattnet: bildpunkter/s, hur ofta den vänder
   avstand: [130, 185], kranTid: 2.4, kranRadie: 20, kistaAvstand: [190, 270], kistTid: [85, 110], kistRing: 9,
   maxTid: [300, 360],                             // ingen gång varar längre än så (Kistjakten har sin egen klocka)
-  vagPaus: 1.6, vagTid: 15, vagAntal: [12, 3],     // svärmen: första vågens kryp och hur många fler per våg
+  vagPaus: 1.6, vagTid: 15, vagAntal: [9, 4],     // svärmen: första vågens kryp och hur många fler per våg
 };
 
 // ---------- Fossilhyddan: bitar från vakter och sidogångar, monteras för glimmer, varsin bestående förmåga ----------

@@ -303,9 +303,9 @@ function stromRita(G, t) {
   if (G.klar) return;
   const c = Math.cos(G.stromA), s = Math.sin(G.stromA), RUT = 44, fram = (G.strack || 0) * 2.2;
   for (let i = Math.floor((kx - 40) / RUT); i * RUT < kx + V.W + 40; i++) for (let j = Math.floor((ky - 40) / RUT); j * RUT < ky + V.H + 40; j++) {
-    const h = A().hash(i, j, 91), l = 9 + Math.floor(h * 9), f = (fram + h * 88) % 88 - 44, x = sx(i * RUT + h * 40 + c * f), y = sy(j * RUT + A().hash(i, j, 92) * 40 + s * f);
-    g.globalAlpha = 0.5 * Math.sin((f + 44) / 88 * Math.PI);
-    for (let q = 0; q < l; q++) { const X = Math.round(x + c * q), Y = Math.round(y + s * q + Math.sin((q + fram * 0.2) * 0.6)); rect(X, Y, 1, 1, q > l - 4 ? PAL.kri0 : PAL.kri1); }
+    const h = A().hash(i, j, 91), l = 14 + Math.floor(h * 12), f = (fram + h * 88) % 88 - 44, x = sx(i * RUT + h * 40 + c * f), y = sy(j * RUT + A().hash(i, j, 92) * 40 + s * f);
+    g.globalAlpha = 0.95 * Math.sin((f + 44) / 88 * Math.PI);
+    for (let q = 0; q < l; q++) { const X = Math.round(x + c * q), Y = Math.round(y + s * q + Math.sin((q + fram * 0.2) * 0.6)); rect(X, Y, 1, 1, q > l - 6 ? PAL.vit : PAL.kri1); if (q > l - 5) rect(X, Y + 1, 1, 1, PAL.kri1); }
   }
   g.globalAlpha = 1;
 }

@@ -17,6 +17,7 @@ export function stugPlatser() {
   const rad1 = top + 58 - o2, rad2 = rad1 + 92;
   const hy = rad2 + 78 - o1, fy = hy + 76, plats = fy + 66 <= V.H - V.bot - 66;   // Fossilhyddan under hålet, eller till vänster på låga skärmar
   return {
+    ...(upplast(STATY_LAS) ? { staty: true } : {}),
     ...(fossilOppen() ? { fossil: plats ? { x: mitt - 32, y: fy } : { x: 4, y: hy + 2 } } : {}),
     kok: { x: Math.round(w * 0.27) - 32, y: rad1 },
     bod: { x: Math.round(w * 0.73) - 32, y: rad1 },
@@ -81,7 +82,7 @@ export function ritaByn(t, oppna, o = {}) {
     zon('erbj_lada', x, y, w, 20, () => oppna('erbjudande', { k: 'gravarlada' }), { ljud: 'open', nyp: 4 });
   }
   // grävhålet och Pim
-  { const p = P.hal; if (upplast(STATY_LAS)) { const b = RT.staty(); g.drawImage(b, p.x + 56, p.y + 52 - b.height); }
+  { const p = P.hal; if (upplast(STATY_LAS)) { const b = RT.staty(); g.drawImage(b, p.x + 57, p.y + 51 - b.height); }
     g.drawImage(RT.stuga('hal'), p.x, p.y);
     const pf = Math.floor(t * 2) % 4 === 0 ? 1 : 0, pb = RT.pim(pf, { duk: upplast(DUK_LAS) });
     if (!o.dold) { skugga(p.x - 2, p.y + 47, 9, 2); bild(pb, p.x - 2 - RT.PIM.ox, p.y + 47 - RT.PIM.fot); }

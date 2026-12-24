@@ -132,7 +132,7 @@ export function lykta(f = 0) { return gor(`lykta${f % 2}`, 12, 24, (P) => { P.re
 // ---------- bakgrunden i genomskärning ----------
 let sparad = null, sparadNyckel = '';
 export function bynBild(W, H0, top, S) {
-  const FO = S.fossil, nyckel = `${W}x${H0}x${top}${FO ? 'f' : ''}`, under = FO && FO.y > S.hal.y + 30;
+  const FO = S.fossil, nyckel = `${W}x${H0}x${top}${FO ? 'f' : ''}${S.staty ? 's' : ''}`, under = FO && FO.y > S.hal.y + 30;
   if (nyckel === sparadNyckel) return sparad;
   const P = A().Pix(W, H0), hs = A().hash, jt = top + 42, gx = Math.round(W / 2);
   // himlen i platta band, molnen ritas levande ovanpå
@@ -167,7 +167,7 @@ export function bynBild(W, H0, top, S) {
   const rum = (cx, tak, golv, rx) => { for (let x = -rx; x <= rx; x++) { const b = Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(x) / rx, 3))), t = Math.round(golv - (golv - tak) * b + (hs((cx + x) >> 2, 31) - 0.5) * 2.4); for (let y = t; y <= golv; y++) satt(cx + x, y); } };
   const gang = (x0, x1, tak, golv) => { for (let x = x0; x <= x1; x++) for (let y = Math.round(tak + Math.sin(x * 0.2) * 1.3); y <= golv; y++) satt(x, y); };
   const f1 = S.kok.y + 50, f2 = S.smedja.y + 50, fh = S.hal.y + 50, rx = Math.min(43, Math.round(W * 0.2));
-  rum(S.kok.x + 32, S.kok.y - 7, f1, rx); rum(S.bod.x + 32, S.bod.y - 17, f1, rx); rum(S.smedja.x + 32, S.smedja.y - 6, f2, rx); rum(S.stall.x + 32, S.stall.y - 6, f2, rx); rum(gx, S.hal.y + 2, fh, 58);
+  rum(S.kok.x + 32, S.kok.y - 7, f1, rx); rum(S.bod.x + 32, S.bod.y - 17, f1, rx); rum(S.smedja.x + 32, S.smedja.y - 6, f2, rx); rum(S.stall.x + 32, S.stall.y - 6, f2, rx); rum(gx, S.hal.y + (S.staty ? -4 : 2), fh, S.staty ? 76 : 58);
   gang(S.kok.x + 40, S.bod.x + 24, f1 - 26, f1); gang(S.smedja.x + 40, S.stall.x + 24, f2 - 26, f2);
   for (let y = f1 - 4; y <= fh; y++) for (let x = gx - 8 + Math.round(Math.sin(y * 0.18)); x <= gx + 8 + Math.round(Math.cos(y * 0.15)); x++) satt(x, y);
   if (FO) {   // Fossilhyddans rum: under grävhålet, eller till vänster om det på låga skärmar

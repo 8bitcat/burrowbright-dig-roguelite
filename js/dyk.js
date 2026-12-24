@@ -128,7 +128,7 @@ export function uppdatera(dt) {
   // vakten kommer när tiden är slut
   if (!D.gang && !D.vakt && !D.vaktKommer && D.t >= D.lagerTid - 3) { D.vaktKommer = true; D.varning = 3; hand('varning'); }
   if (D.varning > 0) { D.varning -= dt; if (D.varning <= 0 && !D.vakt) skapaVakt(); }
-  if (D.valKo > 0 && D.laget === 'spel' && !(D.nivaFx > 0) && !(D.kistaText > 0.5)) oppnaVal();
+  if (D.valKo > 0 && !D.gang?.klar && D.laget === 'spel' && !(D.nivaFx > 0) && !(D.kistaText > 0.5)) oppnaVal();
   if (p.hp <= 0) { D.laget = 'faller'; D.fallT = 0; p.hp = 0; D.skak = 1.2; hand('faller'); }
 }
 // Ras (Carl 19 dec: «klarar sig genom att bara stå still i mitten»): från lager 2 faller stenar där Pim står.

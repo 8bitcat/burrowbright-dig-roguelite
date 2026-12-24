@@ -177,7 +177,7 @@ export const skriv = (s, x, y, o) => text(g, s, x, y, o);
 // fingret (det som ritats överst). Ytor kan vara större än det som syns, så att små knappar blir 44 pt att träffa.
 let zoner = [], nyaZoner = [];
 export const pek = { ner: false, x: 0, y: 0, x0: 0, y0: 0, t0: 0, zon: null, drag: false, blockerad: false, rullar: false };
-export function zon(id, x, y, w, h, gor, o = {}) { nyaZoner.push({ id, x, y, w, h, gor, nyp: o.nyp ?? 4, ljud: o.ljud ?? 'tap' }); }
+export function zon(id, x, y, w, h, gor, o = {}) { nyaZoner.push({ id, x, y, w, h, gor, nyp: o.nyp ?? 5, ljud: o.ljud ?? 'tap' }); }
 export function zonerKlara() { zoner = nyaZoner; nyaZoner = []; }
 // guiden: den här bildrutans yta med ett id som börjar med prefixet (eller null)
 // rullande listor: ytor som ritats sedan `fran` och hamnar utanför [y0, y1) tas bort, resten klipps
@@ -186,7 +186,7 @@ export function klippZoner(fran, y0, y1) {
   const kvar = nyaZoner.slice(0, fran);
   for (const z of nyaZoner.slice(fran)) {
     const a = Math.max(z.y, y0), b = Math.min(z.y + z.h, y1);
-    if (b - a >= 4) kvar.push({ ...z, y: a, h: b - a, nyp: Math.min(z.nyp, 2) });
+    if (b - a >= 4) kvar.push({ ...z, y: a, h: b - a, nyp: Math.min(z.nyp, 5) });
   }
   nyaZoner = kvar;
 }
@@ -194,9 +194,17 @@ export const nyaZonerMed = (pre) => nyaZoner.filter((z) => z.id.startsWith(pre) 
 // guiden: allt annat blir otryckbart, bara ytorna i listan går att trycka på
 export function baraZon(lista, ovrigt) { nyaZoner.push({ id: 'guide_block', x: -99, y: -99, w: 9999, h: 9999, gor: ovrigt, nyp: 0, ljud: null }); for (const z of lista || []) nyaZoner.push(z); }
 export const harZon = (id) => zoner.some((z) => z.id === id);
+export const zonLista = () => zoner;
 export const zonAv = (id) => zoner.find((z) => z.id === id) || null;
 function traff(x, y) {
-  for (let i = zoner.length - 1; i >= 0; i--) { const z = zoner[i], n = z.nyp; if (x >= z.x - n && x < z.x + z.w + n && y >= z.y - n && y < z.y + z.h + n) return z; }
+  // ytorna växer några bildpunkter runt om. Träffar fingret bara kanten av en yta men mitt i en annan bredvid vinner den andra.
+  const inne = (z, n) => x >= z.x - n && x < z.x + z.w + n && y >= z.y - n && y < z.y + z.h + n;
+  for (let i = zoner.length - 1; i >= 0; i--) {
+    const z = zoner[i];
+    if (!inne(z, z.nyp)) continue;
+    if (z.gor && !inne(z, 0)) for (let j = i - 1; j >= 0 && zoner[j].gor; j--) if (inne(zoner[j], 0)) return zoner[j];
+    return z;
+  }
   return null;
 }
 let vidTryck = null, vidLjud = null, spar = null;
