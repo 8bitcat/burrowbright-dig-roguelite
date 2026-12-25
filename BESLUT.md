@@ -55,3 +55,13 @@
 - 2026-12-23 Butiksbild 1 och 2: krypen står i en ring runt Pim i stället för ovanpå. Scenen är riktigt spel men uppställd av tools/storebilder.mjs.
 - 2026-12-23 Originalbilderna är utan rubrik, som förut, så att PPO-testet fortfarande jämför med och utan rubrik.
 - 2026-12-23 Kontroller före inskick: inskickskoll 0 fel, likhetskoll högst 7 %, WebKit utan fel, NAMNVAL.md nämner inte spelet (namnet behålls).
+
+## 23–25 dec: balansen och utbyggnaden (grenen balans)
+- 2026-12-23 Glimret trappas ner och räcker i veckor, köket har tio steg, en missad dag kostar inget, nedräkningen på Grävarlådan är borta. Inga priser eller innehåll på köpen är ändrade.
+- 2026-12-24 Utbyggnaden för «något nytt varje dag i 14 dagar» (balansplanen dag 1–24 står i KONCEPT.md): sidogångar, Fossilhyddan, Molly, matsäcken, två vapen, två egenskaper, två skalbaggar, Månlampan, Benborren, guldhalsduken och statyn. «Dag» är en grävd dag, så ingen straffas för en missad dag.
+- 2026-12-24 Den som redan har grävt många dagar får allt upp till sin dag direkt, samlat i en ruta («Nytt i grottan»). Inget låses igen. Fossilbitarna räknas från uppdateringen, så att hyddan inte är färdig på en gång.
+- 2026-12-24 Sidogångarna gjordes lättare än i första utkastet: krypen biter mindre, strömmen är svagare och en kran stängs på 1,8 s i stället för 2,4. Boten klarade annars Översvämmade gången 1–4 gånger av 8.
+- 2026-12-24 «Nästa mål»: resultatrutan säger vad nästa grävda dag öppnar («Nästa dag du gräver: Mörka gången»).
+- 2026-12-24 Texterna finns på alla 15 språk. `node tools/bredd.mjs` mäter att de får plats.
+- 2026-12-24 origin/main (1.2.1 med köpskyddet) är sammanslagen. kopskydd.js är version 3, och den engelska integritetstexten nämner nu köp och felmeddelanden.
+- 2026-12-25 Mätningen: «I BALANS: Burrowbright: Dig Roguelite – 15 av 20 mål klaras (mätt 2026-12-25 00:35 UTC)». De fem övriga är inte aktuella (ingen väntan och ingen särskild köpvaluta).

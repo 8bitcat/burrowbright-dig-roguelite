@@ -1,6 +1,16 @@
-# Burrowbright: Dig Roguelite – överlämning (2026-12-23, 1.2 hos Apple)
+# Burrowbright: Dig Roguelite – överlämning (2026-12-25, utbyggnaden klar på grenen balans)
 
-## Version 1.2 hos Apple 23 dec (nyast, gäller före allt längre ner)
+## Grenen balans, 25 dec (nyast, gäller före allt längre ner)
+- **App Store:** 1.2 är ute (READY_FOR_DISTRIBUTION) och självuppdateringen 1.2.1. Inget ligger hos Apple.
+- **Grenen balans** (worktree `C:/GamesProjects/_balans/burrowbright`) är klar men **inte pushad och inte släppt**. Den innehåller hela origin/main (1.2.1).
+- **Innehåll:** balansen från 23 dec och utbyggnaden dag 2–24. Se BESLUT.md «23–25 dec» och balansplanen i KONCEPT.md.
+- **Släpp:** bara js, html och texter är ändrade, så det går som självuppdatering med `tools/slapp.mjs` (förslag 1.3.0). VERSION och version.json är inte ändrade än.
+- **Balansen:** `cd C:/GamesProjects/balansagenten && node krav.mjs burrowbright`. Ändras något i js/ måste koden kopieras till `kopior/burrowbright-balans/js` och mätas om.
+- **Efter sammanslagningen:** ändra `kalla` i `spel/burrowbright.json` från `_balans/burrowbright/js` till `burrowbright-dig-roguelite/js`.
+- **Nya prov:** `prov-utbyggnad.mjs <språk> [bredd höjd]` (byn, rutorna, gångarna, Molly, gammal sparfil), `prov-kop.mjs` (alla sex köp mot en låtsad App Store), `bredd.mjs` (texterna får plats).
+- **Att följa efter släppet:** statistiken `gang_vann_*`, `gang_forlor_*` och `gang_foll_*`. Översvämmade gången och nivå II är svårast. Siffrorna står i `GANG` i js/data.js.
+
+## Före 24 dec: version 1.2 hos Apple
 - **1.2 bygge 4 är inskickat** 2026-12-23 08:15, reviewSubmission `97a156e3-d97c-49ed-b1ea-87e24807e0b6`, WAITING_FOR_REVIEW, AFTER_APPROVAL.
 - **Byggjobbet job-000479 (bygg:389) är klart och omhändertaget.** Väcks du för det finns inget mer att göra. Kollat 23 dec 08:21: 1.2 WAITING_FOR_REVIEW, PPO-testet oförändrat, inget eget jobb i kön.
 - **Innehåll:** samma spel som självuppdatering 1.2.0, ny appikon och startbild, 270 nya App Store-bilder och rättade texter på 15 språk.
