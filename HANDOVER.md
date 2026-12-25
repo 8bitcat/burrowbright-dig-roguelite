@@ -1,6 +1,7 @@
 # Burrowbright: Dig Roguelite – överlämning (2026-12-25, utbyggnaden klar på grenen balans)
 
 ## Grenen balans, 25 dec (nyast, gäller före allt längre ner)
+- **25 dec: självuppdatering 1.3.0 är släppt** (1dfc4ef) med utbyggnaden och balansen. Raderna nedan om släppet är gjorda. Följ `gang` i statistiken: översvämmad gång II och svärm II är svåra för tillfälliga spelare.
 - **App Store:** 1.2 är ute (READY_FOR_DISTRIBUTION) och självuppdateringen 1.2.1. Inget ligger hos Apple.
 - **Grenen balans** (worktree `C:/GamesProjects/_balans/burrowbright`) är klar men **inte pushad och inte släppt**. Den innehåller hela origin/main (1.2.1).
 - **Innehåll:** balansen från 23 dec och utbyggnaden dag 2–24. Se BESLUT.md «23–25 dec» och balansplanen i KONCEPT.md.
