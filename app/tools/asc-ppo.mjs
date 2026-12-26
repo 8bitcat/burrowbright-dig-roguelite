@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // 📈 p6: Product Page Optimization (PPO) för Burrowbright via App Store Connect API. Testet «Rubriker»: samma
 // skärmbilder som originalet men med en rubrik i spelets pixeltypsnitt (app/store/rubrik, tools/storerubrik.mjs).
 // Hälften av besökarna i en-US och sv ser varianten; övriga språk visar originalet. Apple granskar varianten först.

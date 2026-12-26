@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Händelsen i App Store (In-App Event, rapporten p7) för Burrowbright via API. Händelsen syns på produktsidan och i sökresultaten.
 // Mönster: mobilfabriken/app/tools/asc-event.mjs. Länken burrowbright://topp öppnar veckans topplista (js/main.js, självuppdatering 1.1.1;
 // URL-schemat finns i Info.plist sedan 1.0, äldre spelpaket öppnar bara appen).

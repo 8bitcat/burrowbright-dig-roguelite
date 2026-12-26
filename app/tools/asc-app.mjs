@@ -1,3 +1,4 @@
+try { await import('file:///C:/GamesProjects/_lock/asc-vakt.mjs'); } catch { /* gemensam spärr för Apples timkvot, se APPSTORE-AUTOMATION.md */ }
 // Burrowbright i App Store Connect via App Store Connect API – kopierad från combhollow-hive 2026-12-18 och anpassad:
 // stående skärmbilder iPhone 6,9" + 6,5" + iPad 13", kategori Games → Action, Role Playing. Texterna läses ur app/appstore-en.md (en-US, huvudspråk) och app/appstore.md (sv).
 //   node app/tools/asc-app.mjs koll        finns appen? versioner, språk, bygge, pris, granskning, åldersgräns
